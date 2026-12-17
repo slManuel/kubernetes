@@ -12,7 +12,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 4:** Glosario Visual: Los 15 términos imprescindibles de Kubernetes — [📂 Recursos del episodio](./episodios/04-glosario-visual-los-15-terminos-impres)
 - **Episodio 5:** Montaje de Entorno Local 100% Gratuito: kubectl y Minikube en Windows, macOS y Linux
 - **Episodio 6:** Píldora rápida: ¿Qué es kubectl y cómo se pronuncia? — [📂 Recursos del episodio](./episodios/06-que-es-kubectl-y-como-se-pronuncia-rea)
-- **Episodio 7:** Ruta de Estudio y Promesa del Curso: Calendario hasta el Examen CKA
+- **Episodio 7:** Ruta de Estudio y Promesa del Curso: Calendario hasta el Examen CKA — [📂 Recursos del episodio](./episodios/07-ruta-de-estudio-y-promesa-del-curso-ca)
 ### Módulo 2: Capa A & B — Objetos Básicos y Trabajo Imperativo con Pods
 
 - **Episodio 8:** ¿Qué es un Pod realmente? La unidad mínima de despliegue
