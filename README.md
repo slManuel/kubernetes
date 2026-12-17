@@ -11,7 +11,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 3:** Mapa Mental del Curso y Anatomía del Examen CKA — [📂 Recursos del episodio](./episodios/03-mapa-mental-del-curso-y-anatomia-del-e)
 - **Episodio 4:** Glosario Visual: Los 15 términos imprescindibles de Kubernetes — [📂 Recursos del episodio](./episodios/04-glosario-visual-los-15-terminos-impres)
 - **Episodio 5:** Montaje de Entorno Local 100% Gratuito: kubectl y Minikube en Windows, macOS y Linux
-- **Episodio 6:** Píldora rápida: ¿Qué es kubectl y cómo se pronuncia?
+- **Episodio 6:** Píldora rápida: ¿Qué es kubectl y cómo se pronuncia? — [📂 Recursos del episodio](./episodios/06-que-es-kubectl-y-como-se-pronuncia-rea)
 - **Episodio 7:** Ruta de Estudio y Promesa del Curso: Calendario hasta el Examen CKA
 ### Módulo 2: Capa A & B — Objetos Básicos y Trabajo Imperativo con Pods
 
