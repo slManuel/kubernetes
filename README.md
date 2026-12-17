@@ -15,7 +15,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 7:** Ruta de Estudio y Promesa del Curso: Calendario hasta el Examen CKA — [📂 Recursos del episodio](./episodios/07-ruta-de-estudio-y-promesa-del-curso-ca)
 ### Módulo 2: Capa A & B — Objetos Básicos y Trabajo Imperativo con Pods
 
-- **Episodio 8:** ¿Qué es un Pod realmente? La unidad mínima de despliegue
+- **Episodio 8:** ¿Qué es un Pod realmente? La unidad mínima de despliegue — [📂 Recursos del episodio](./episodios/08-que-es-un-pod-realmente-la-unidad-mini)
 - **Episodio 9:** Tu primer Pod imperativo con kubectl run
 - **Episodio 10:** Píldora rápida: kubectl get vs kubectl describe vs kubectl logs
 - **Episodio 11:** Inspección profunda de Pods: describe y logs
