@@ -8,7 +8,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 
 - **Episodio 1:** Bienvenida y Hoja de Ruta del Curso: Tu Camino de Cero a CKA
 - **Episodio 2:** ¿Qué problema real resuelve Kubernetes? El dolor antes de la solución — [📂 Recursos del episodio](./episodios/02-que-problema-real-resuelve-kubernetes)
-- **Episodio 3:** Mapa Mental del Curso y Anatomía del Examen CKA
+- **Episodio 3:** Mapa Mental del Curso y Anatomía del Examen CKA — [📂 Recursos del episodio](./episodios/03-mapa-mental-del-curso-y-anatomia-del-e)
 - **Episodio 4:** Glosario Visual: Los 15 términos imprescindibles de Kubernetes
 - **Episodio 5:** Montaje de Entorno Local 100% Gratuito: kubectl y Minikube en Windows, macOS y Linux
 - **Episodio 6:** Píldora rápida: ¿Qué es kubectl y cómo se pronuncia?
