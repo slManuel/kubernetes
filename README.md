@@ -58,6 +58,27 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 38:** Simulacro Cronometrado Nivel Examen Oficial (Parte 1: Retos de Troubleshooting y Objetos)
 - **Episodio 39:** Simulacro Cronometrado Nivel Examen Oficial (Parte 2: Redes, Ingress y RBAC Avanzado)
 - **Episodio 40:** Cierre del Curso: Siguientes pasos en el Ecosistema Cloud Native (Helm, ArgoCD, Prometheus, EKS/GKE)
+### Módulo 8: Observabilidad, Telemetría y Diagnóstico Avanzado en Producción
+
+- **Episodio 41:** #41: Métricas de Sistema: Metrics Server, cgroups y consumo Kernel-Level
+- **Episodio 42:** #42: Píldora: Debugging de Pods en vivo con Ephemeral Containers (kubectl debug)
+- **Episodio 43:** #43: Monitoreo Avanzado con Prometheus Operator y Grafana Dashboards
+- **Episodio 44:** #44: Centralización de Logs a Escala: Promtail, Loki y agregación de Eventos
+- **Episodio 45:** #45: Checkpoint Módulo 8: Diagnóstico de Observabilidad y Alertas en Producción
+### Módulo 9: Seguridad Avanzada, Hardening y Aislamiento de Red (Zero Trust)
+
+- **Episodio 46:** #46: Aislamiento de Red con NetworkPolicies: Calico, Cilium y eBPF/iptables
+- **Episodio 47:** #47: Pod Security Admission (PSA) y SecurityContext: Restricted vs Baseline
+- **Episodio 48:** #48: Píldora: Escaneo de Vulnerabilidades en Imágen y Manifiestos con Trivy
+- **Episodio 49:** #49: Detección de Amenazas en Tiempo Real con Falco e Inspección de llamadas al Kernel
+- **Episodio 50:** #50: Checkpoint Módulo 9: Reto de Hardening de Cluster y Preguntas CKS
+### Módulo 10: Ecosistema GitOps, Helm, Operadores y Managed Kubernetes (AWS EKS / GCP GKE)
+
+- **Episodio 51:** #51: Gestión de Paquetes con Helm v3: Customizing Charts, Templates y Values
+- **Episodio 52:** #52: GitOps en Producción con ArgoCD: Despliegues Declarativos y Sync Automático
+- **Episodio 53:** #53: Píldora: CRDs (Custom Resource Definitions) y el Patron Operator
+- **Episodio 54:** #54: Despliegue Real en Nube Gestionada: AWS EKS / GCP GKE con Terraform
+- **Episodio 55:** #55: Checkpoint Módulo 10 y Cierre Senior: Certificación, Empleabilidad y Siguientes Pasos
 
 ---
 _Generado y sincronizado automáticamente por Fábrica de Contenido._
