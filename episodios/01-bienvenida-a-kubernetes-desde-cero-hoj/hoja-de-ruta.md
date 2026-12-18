@@ -1,38 +1,23 @@
-# Kubernetes desde cero · 12 módulos y 79 episodios
+# Tu ruta en Kubernetes · 15 módulos y 147 episodios
 
-El proyecto del curso es una tienda en línea. Imagina que una de sus réplicas deja de funcionar mientras alguien confirma una compra. ¿Qué puede recuperar Kubernetes por sí solo y qué debes preparar tú?
+En cada módulo conserva una evidencia de aprendizaje. Para elegir la siguiente práctica usa el [índice del curso](../../README.md).
 
-En el [índice del curso](../../README.md) encontrarás cada episodio. Usa este mapa para identificar qué aprenderás y qué evidencia guardar al terminar cada módulo.
-
-## Primera etapa · Ejecutar y conectar
-
-| Módulo | Qué harás | Cómo comprobarlo |
+| Módulo | Episodios | Evidencia de aprendizaje |
 |---|---|---|
-| 1 · Entorno | Preparar un clúster local y reconocer el vocabulario. | Identifica el contexto activo y comprueba la conexión con el clúster. |
-| 2 · Pods y CLI | Crear un Pod y observar su ciclo de vida. | Explica su estado con los eventos y registros. |
-| 3 · Arquitectura | Seguir una solicitud desde la API hasta el nodo. | Identifica qué componente decide dónde ejecutar el Pod y cuál lo inicia. |
-| 4 · Redes | Conectar la tienda mediante un Service. | Comprueba que el cliente sigue usando el mismo nombre aunque cambien los Pods. |
+| 1. Puerta de Entrada a Kubernetes desde Cero | 1–7 | Verifica que tu nodo local esté listo. |
+| 2. Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods | 8–20 | Identifica qué contenedor falló y consulta sus registros. |
+| 3. Arquitectura Interna, Reconciliación y Scheduling | 21–28 | Explica por qué un Pod no se asigna a un nodo. |
+| 4. Workloads, Configuración, Recursos y Despliegues Seguros | 29–40 | Despliega una nueva versión y practica un rollback. |
+| 5. Redes de Kubernetes, Services, Gateway API, DNS y HTTPS | 41–51 | Prueba el acceso a dos servicios mediante HTTPS. |
+| 6. Almacenamiento Persistente, StatefulSets y Recuperación de Datos | 52–60 | Reemplaza un Pod y verifica que conserve los datos. |
+| 7. Administración Profesional de Clústeres con kubeadm, Alta Disponibilidad y etcd | 61–72 | Ensaya la restauración de etcd en un clúster de laboratorio. |
+| 8. Kustomize, Helm, GitOps, CI/CD y Desarrollo de Operadores | 73–82 | Reproduce una entrega con GitOps y comprueba el estado real. |
+| 9. Observabilidad, Rendimiento, Autoscaling y Diagnóstico de Producción | 83–96 | Relaciona la latencia de la tienda con métricas y trazas. |
+| 10. Seguridad de Kubernetes, Zero Trust, Secretos y Políticas de Admisión | 97–107 | Prueba un acceso permitido y otro denegado. |
+| 11. Kubernetes Gestionado con Terraform, AWS EKS y Google GKE | 108–113 | Compara EKS y GKE y elimina los recursos de prueba. |
+| 12. FinOps, Karpenter, Service Mesh y Entrega Progresiva con Istio | 114–123 | Mide el consumo y comprueba la distribución del tráfico. |
+| 13. Disaster Recovery, Alta Disponibilidad Multiclúster y Gobierno de Flotas | 124–132 | Mide el tiempo de recuperación de una copia aislada. |
+| 14. Proyecto Integrador Profesional de Portfolio y Operación SRE | 133–139 | Documenta un incidente de la tienda y su solución. |
+| 15. Preparación Oficial CKAD y CKA, Simulacros Independientes y Cierre Profesional | 140–147 | Resuelve por separado los simulacros de desarrollo y administración. |
 
-## Segunda etapa · Operar con seguridad
-
-| Módulo | Qué harás | Cómo comprobarlo |
-|---|---|---|
-| 5 · Almacenamiento | Separar la vida de los datos de la vida de un Pod. | Recupera un dato de prueba tras reemplazar el Pod. |
-| 6 · Despliegues | Configurar réplicas, actualizaciones y sondas. | Despliega una versión y practica la vuelta a la anterior. |
-| 7 · Observabilidad | Relacionar eventos, registros y métricas. | Documenta la causa de un fallo y la señal que confirmó su solución. |
-| 8 · Seguridad | Limitar permisos y comunicaciones. | Prueba una acción autorizada y otra que deba rechazarse. |
-
-## Tercera etapa · Automatizar y recuperar
-
-| Módulo | Qué harás | Cómo comprobarlo |
-|---|---|---|
-| 9 · GitOps y Helm | Describir despliegues reproducibles. | Compara la configuración declarada con el estado real. |
-| 10 · Proyecto integrador | Reunir los servicios de la tienda y resolver tareas prácticas. | Repite el despliegue y explica cómo diagnosticarlo sin consultar la solución. |
-| 11 · FinOps e Istio | Medir consumo y controlar tráfico. | Compara el comportamiento antes y después de un cambio. |
-| 12 · Recuperación | Diseñar y ensayar una restauración en un entorno aislado. | Mide el tiempo de recuperación y verifica la integridad de los datos. |
-
-## Comprueba tu primera hipótesis
-
-Dibuja tres réplicas de la tienda administradas por un Deployment. Tacha una. Si el clúster tiene capacidad y las dependencias están disponibles, el controlador intentará recuperar el número deseado. Eso no restaura por sí solo una base de datos perdida. Guarda el dibujo para revisarlo en los módulos 5 y 12.
-
-[Volver a la práctica de bienvenida](./README.md) · [Conceptos de Kubernetes](https://kubernetes.io/es/docs/concepts/)
+**Primer reto.** Dibuja tres réplicas de la tienda y elimina una. ¿Cómo se recupera la tercera réplica? ¿Por qué esa recuperación no sustituye al respaldo de una base de datos? Revisa tu respuesta en los módulos 4, 6 y 13.

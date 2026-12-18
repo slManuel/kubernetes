@@ -1,8 +1,8 @@
 # Kubernetes desde cero #1 | Bienvenida y hoja de ruta del curso completo
 
-**ManolitoAprende · Módulo 1 · Episodio 1 de 79**
+**ManolitoAprende · Módulo 1 · Episodio 1 de 147**
 
-¡Bienvenido al curso de Kubernetes desde cero! Durante 12 módulos construiremos una tienda en línea y aprenderemos a mantenerla funcionando, incluso cuando alguna de sus partes falle.
+¡Bienvenido al curso de Kubernetes desde cero! Durante 15 módulos construiremos una tienda en línea y aprenderemos a mantenerla funcionando, incluso cuando alguna de sus partes falle.
 
 Nuestra primera pregunta será muy sencilla: ¿qué debería ocurrir si una de las máquinas que ejecuta nuestra aplicación se apaga?
 
@@ -48,39 +48,7 @@ La recuperación requiere una configuración adecuada y recursos disponibles. Pu
 
 ## 2. Hoja de ruta del curso
 
-Recorreremos **12 módulos y 79 episodios**, organizados en cuatro capas de aprendizaje.
-
-### Capa 1 · Fundamentos
-
-| Módulo | Tema | ¿Qué aprenderemos? |
-|---|---|---|
-| 01 | Introducción | El problema que resuelve Kubernetes, vocabulario, certificaciones, entorno local y rutina de estudio. |
-| 02 | Primera aplicación | Contenedores, Pods, uso de `kubectl` y diagnóstico de problemas de arranque. |
-| 03 | Arquitectura | Clústeres, plano de control, nodos de trabajo y distribución de aplicaciones. |
-
-### Capa 2 · Aplicación
-
-| Módulo | Tema | ¿Qué aprenderemos? |
-|---|---|---|
-| 04 | Redes | Direcciones estables mediante Service, acceso externo, Ingress y recorrido de las solicitudes. |
-| 05 | Datos | Almacenamiento persistente y conservación de información al sustituir Pods. |
-| 06 | Despliegues | Deployment, actualizaciones progresivas, configuración, información sensible, salud y escalabilidad. |
-
-### Capa 3 · Operación
-
-| Módulo | Tema | ¿Qué aprenderemos? |
-|---|---|---|
-| 07 | Observabilidad | Métricas, registros y eventos para investigar problemas. |
-| 08 | Seguridad | Permisos, control de acceso y comunicación entre componentes. |
-| 09 | Automatización | Helm, GitOps, operadores y Kubernetes gestionado en AWS EKS y Google Cloud GKE. |
-
-### Capa 4 · Integración y continuidad
-
-| Módulo | Tema | ¿Qué aprenderemos? |
-|---|---|---|
-| 10 | Proyecto integrador | Aplicación de varias capas, pruebas de demanda, diagnóstico y retos de preparación para CKAD y CKA. |
-| 11 | Optimización | Costes con FinOps, capacidad de nodos con Karpenter y distribución de tráfico con Istio. |
-| 12 | Recuperación | Respaldos y restauraciones con Velero, arquitecturas multiclúster y evaluación final en el episodio 79. |
+Recorreremos **15 módulos y 147 episodios**. Sigue la [hoja de ruta](./hoja-de-ruta.md) y marca tu progreso en el [temario](../../README.md).
 
 ### ¿Dónde estamos ahora?
 
@@ -92,6 +60,7 @@ El primer módulo seguirá este recorrido:
 - [ ] Glosario inicial.
 - [ ] Preparación del entorno local.
 - [ ] Ruta de estudio.
+- [ ] Comprobación del laboratorio local.
 
 ## 3. El proyecto que construiremos
 

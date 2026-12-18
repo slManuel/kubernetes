@@ -1,140 +1,65 @@
-# Episodio 03: Mapa Mental de Kubernetes y Certificación Oficial CKA / CKAD
+# Episodio 3 · Mapa del curso y certificaciones
 
-Repositorio del curso **Kubernetes** (`slManuel/kubernetes`) — **Módulo 1: Puerta de Entrada a Kubernetes (Sin Jerga)**.
+**Objetivo.** Ubica tu meta en los 15 módulos y 147 episodios. Para esta actividad solo necesitas el navegador y una libreta.
 
-## Objetivos del episodio
+1. Abre el [temario](../../README.md) y localiza el módulo 7, dedicado a la administración de clústeres.
+2. Compara un fallo de configuración de una aplicación con un nodo que deja de responder. ¿Qué comprobarías primero en cada caso?
+3. Consulta la [guía CKAD y CKA](./docs/guia-certificacion-cka-ckad.md) y elige una práctica para cada perfil.
+4. Guarda dos evidencias en tu libreta. Para la aplicación, describe qué evento o registro consultarías. Para el nodo, explica cómo verificarías su estado.
 
-- Evitar estudiar Kubernetes con tutoriales sueltos y comandos sin contexto mediante un **mapa mental completo**.
-- Comprender la estructura progresiva de los **4 módulos del curso** (rama cian): desde la puerta de entrada sin jerga hasta redes y exposición de servicios.
-- Conocer las reglas y datos clave de las certificaciones oficiales **CKA** y **CKAD** de la Linux Foundation y la Cloud Native Computing Foundation (CNCF) (rama ámbar).
-- Comparar tu ruta de estudio con un **plan de vuelo**: el mapa del curso como ruta aérea y la certificación como la lista de maniobras evaluadas en cabina.
+**Comprobación opcional.** Desde esta carpeta ejecuta `bash scripts/verificar-ruta.sh` en una terminal con Bash. Debe reconocer los 15 módulos. No modifica el clúster ni requiere una cuenta de nube.
 
-## Requisitos
-
-- `git` para clonar el repositorio.
-- Terminal compatible con `bash` (Linux, macOS o WSL2 en Windows) para ejecutar el script de verificación del episodio.
-- Opcional: cualquier visor compatible con Mermaid (GitHub, VS Code con extensión Markdown Preview Mermaid Support o [mermaid.live](https://mermaid.live)) para renderizar el diagrama.
-
-> **Nota:** En este episodio todavía no necesitas tener Docker ni Kubernetes instalado; el montaje paso a paso del laboratorio local gratuito se prepara al cierre del Módulo 1.
-
-## Mapa Mental del Curso y Certificación (Cian / Ámbar)
+## Mapa de aprendizaje
 
 ```mermaid
-flowchart LR
-  Centro(("Plan de Vuelo Kubernetes"))
-
-  subgraph Curso["Rama Cian: Ruta del Curso"]
-    direction TB
-    M1["Módulo 1: Puerta de Entrada (Sin Jerga)"]
-    M2["Módulo 2: Fundamentos Básicos, Pods y CLI"]
-    M3["Módulo 3: Arquitectura Interna del Clúster"]
-    M4["Módulo 4: Redes y Exposición de Servicios"]
-    M1 --> M2 --> M3 --> M4
-  end
-
-  subgraph Cert["Rama Ámbar: Certificación Oficial LF y CNCF"]
-    direction TB
-    C1["Códigos: CKA y CKAD"]
-    C2["Formato: Práctico en Terminal PSI"]
-    C3["Alcance: 15-20 Tareas"]
-    C4["Duración: 2 Horas"]
-    C5["Nota de aprobado: 66%"]
-    C6["Coste: $395 USD a $445 USD y Validez 3 años"]
-  end
-
-  Centro --> M1
-  Centro --> C1
-
-  classDef cian fill:#083344,stroke:#22d3ee,stroke-width:2px,color:#ecfeff
-  classDef ambar fill:#451a03,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
-  classDef hub fill:#0f172a,stroke:#e2e8f0,stroke-width:2px,color:#f8fafc
-
-  class Centro hub
-  class M1,M2,M3,M4 cian
-  class C1,C2,C3,C4,C5,C6 ambar
+flowchart TD
+    M1["1. Puerta de Entrada a Kubernetes desde Cero"]
+    M2["2. Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods"]
+    M1 --> M2
+    M3["3. Arquitectura Interna, Reconciliación y Scheduling"]
+    M2 --> M3
+    M4["4. Workloads, Configuración, Recursos y Despliegues Seguros"]
+    M3 --> M4
+    M5["5. Redes de Kubernetes, Services, Gateway API, DNS y HTTPS"]
+    M4 --> M5
+    M6["6. Almacenamiento Persistente, StatefulSets y Recuperación de Datos"]
+    M5 --> M6
+    M7["7. Administración Profesional de Clústeres con kubeadm, Alta Disponibilidad y etcd"]
+    M6 --> M7
+    M8["8. Kustomize, Helm, GitOps, CI/CD y Desarrollo de Operadores"]
+    M7 --> M8
+    M9["9. Observabilidad, Rendimiento, Autoscaling y Diagnóstico de Producción"]
+    M8 --> M9
+    M10["10. Seguridad de Kubernetes, Zero Trust, Secretos y Políticas de Admisión"]
+    M9 --> M10
+    M11["11. Kubernetes Gestionado con Terraform, AWS EKS y Google GKE"]
+    M10 --> M11
+    M12["12. FinOps, Karpenter, Service Mesh y Entrega Progresiva con Istio"]
+    M11 --> M12
+    M13["13. Disaster Recovery, Alta Disponibilidad Multiclúster y Gobierno de Flotas"]
+    M12 --> M13
+    M14["14. Proyecto Integrador Profesional de Portfolio y Operación SRE"]
+    M13 --> M14
+    M15["15. Preparación Oficial CKAD y CKA, Simulacros Independientes y Cierre Profesional"]
+    M14 --> M15
+    M15 --> CKAD["CKAD · Desarrollo de aplicaciones"]
+    M15 --> CKA["CKA · Administración de clústeres"]
 ```
 
-## Resumen de Módulos vs. Certificación Oficial
-
-### Rama Cian — Los 4 Módulos del Curso
-
-| Módulo | Nombre | Qué resuelve |
-| :--- | :--- | :--- |
-| **Módulo 1** | Puerta de Entrada a Kubernetes (Sin Jerga) | Problema real, mapa mental, glosario visual y montaje gratuito del laboratorio local. |
-| **Módulo 2** | Fundamentos Básicos, Pods y CLI | Lanzar tus primeros Pods reales, entender YAML básico y diagnosticar fallos desde la terminal. |
-| **Módulo 3** | Arquitectura Interna del Clúster | Control Plane y Worker Nodes: quién programa los Pods, dónde se guarda su estado y cómo rescatar el clúster. |
-| **Módulo 4** | Redes y Exposición de Servicios | Cómo llegan los usuarios a tus aplicaciones mediante `ClusterIP`, `NodePort`, `LoadBalancer` e `Ingress`. |
-
-### Rama Ámbar — Ficha Técnica Oficial (CKA / CKAD)
-
-| Dato oficial | Detalle |
-| :--- | :--- |
-| **Entidad emisora** | Linux Foundation (LF) y Cloud Native Computing Foundation (CNCF) |
-| **Códigos oficiales** | `CKA` (Certified Kubernetes Administrator) y `CKAD` (Certified Kubernetes Application Developer) |
-| **Formato del examen** | 100% práctico en entorno **Terminal PSI** |
-| **Número de preguntas / tareas** | **15 a 20 tareas** prácticas |
-| **Duración** | **2 horas** (120 minutos) |
-| **Nota de aprobado** | **66%** |
-| **Coste de referencia** | **$395 USD** (base del curso) / **$445 USD** (tarifa actualizada en el tablero visual) |
-| **Vigencia** | **3 años** (según tablero del episodio; confirmar condiciones vigentes en Linux Foundation al inscribirte) |
-
-## Archivos del episodio
-
-- `README.md`: Guía principal del episodio, mapa mental y pasos de verificación.
-- `docs/mapa-mental.mmd`: Código fuente del diagrama Mermaid en tema cian y ámbar.
-- `docs/guia-certificacion-cka-ckad.md`: Plan de vuelo detallado comparando CKA vs. CKAD y su conexión con los 4 módulos.
-- `scripts/verificar-ruta.sh`: Script en Bash que valida los archivos del episodio, imprime el tablero cian/ámbar en terminal e inspecciona herramientas base (`git`, `docker`, `kubectl`).
-
-## Pasos para usar este episodio
-
-1. Clona el repositorio y entra en la carpeta del episodio:
-
-```bash
-git clone https://github.com/slManuel/kubernetes.git
-cd kubernetes/episodios/03-mapa-mental-de-kubernetes-y-certificac
-```
-
-2. Revisa la guía detallada de certificación:
-
-```bash
-cat docs/guia-certificacion-cka-ckad.md
-```
-
-3. Da permisos de ejecución al script de verificación y ejecútalo:
-
-```bash
-chmod +x scripts/verificar-ruta.sh
-./scripts/verificar-ruta.sh
-```
-
-## Verificación esperada
-
-Al ejecutar `./scripts/verificar-ruta.sh`, deberías ver una salida similar a la siguiente:
-
-```text
-============================================================
-  EPISODIO 03: MAPA MENTAL DE KUBERNETES Y CKA / CKAD
-============================================================
-[OK] Archivo encontrado: README.md
-[OK] Archivo encontrado: docs/mapa-mental.mmd
-[OK] Archivo encontrado: docs/guia-certificacion-cka-ckad.md
-
---- RAMA CIAN: 4 MODULOS PROGRESIVOS ---
-  1. Modulo 1: Puerta de Entrada a Kubernetes (Sin Jerga)
-  2. Modulo 2: Fundamentos Basicos, Pods y CLI
-  3. Modulo 3: Arquitectura Interna del Cluster
-  4. Modulo 4: Redes y Exposicion de Servicios
-
---- RAMA AMBAR: CERTIFICACION OFICIAL ---
-  * Codigos: CKA / CKAD (Linux Foundation + CNCF)
-  * Formato: Practico en Terminal PSI (15-20 Tareas)
-  * Duracion: 2 Horas | Aprobado: 66%
-  * Coste: $395 USD - $445 USD | Validez: 3 anos
-
---- ESTADO DE HERRAMIENTAS PARA PROXIMOS EPISODIOS ---
-  * git     : ...
-  * docker  : ...
-  * kubectl : ...
-
-Verificacion del Episodio 03 completada.
-```
+| Módulo | Episodios | Evidencia de aprendizaje |
+|---|---|---|
+| 1. Puerta de Entrada a Kubernetes desde Cero | 1–7 | Verifica que tu nodo local esté listo. |
+| 2. Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods | 8–20 | Identifica qué contenedor falló y consulta sus registros. |
+| 3. Arquitectura Interna, Reconciliación y Scheduling | 21–28 | Explica por qué un Pod no se asigna a un nodo. |
+| 4. Workloads, Configuración, Recursos y Despliegues Seguros | 29–40 | Despliega una nueva versión y practica un rollback. |
+| 5. Redes de Kubernetes, Services, Gateway API, DNS y HTTPS | 41–51 | Prueba el acceso a dos servicios mediante HTTPS. |
+| 6. Almacenamiento Persistente, StatefulSets y Recuperación de Datos | 52–60 | Reemplaza un Pod y verifica que conserve los datos. |
+| 7. Administración Profesional de Clústeres con kubeadm, Alta Disponibilidad y etcd | 61–72 | Ensaya la restauración de etcd en un clúster de laboratorio. |
+| 8. Kustomize, Helm, GitOps, CI/CD y Desarrollo de Operadores | 73–82 | Reproduce una entrega con GitOps y comprueba el estado real. |
+| 9. Observabilidad, Rendimiento, Autoscaling y Diagnóstico de Producción | 83–96 | Relaciona la latencia de la tienda con métricas y trazas. |
+| 10. Seguridad de Kubernetes, Zero Trust, Secretos y Políticas de Admisión | 97–107 | Prueba un acceso permitido y otro denegado. |
+| 11. Kubernetes Gestionado con Terraform, AWS EKS y Google GKE | 108–113 | Compara EKS y GKE y elimina los recursos de prueba. |
+| 12. FinOps, Karpenter, Service Mesh y Entrega Progresiva con Istio | 114–123 | Mide el consumo y comprueba la distribución del tráfico. |
+| 13. Disaster Recovery, Alta Disponibilidad Multiclúster y Gobierno de Flotas | 124–132 | Mide el tiempo de recuperación de una copia aislada. |
+| 14. Proyecto Integrador Profesional de Portfolio y Operación SRE | 133–139 | Documenta un incidente de la tienda y su solución. |
+| 15. Preparación Oficial CKAD y CKA, Simulacros Independientes y Cierre Profesional | 140–147 | Resuelve por separado los simulacros de desarrollo y administración. |
