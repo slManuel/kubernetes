@@ -1,99 +1,166 @@
-# Episodio 2: ¿Qué problema real resuelve Kubernetes?
+# Episodio 2: ¿Qué problema real resuelve Kubernetes? (El dolor antes de la orquestación)
 
-Este laboratorio técnico práctico demuestra los 3 grandes dolores de la gestión de software sin orquestador y cómo Kubernetes los resuelve automáticamente:
+**Módulo 1 · Puerta de Entrada a Kubernetes (Sin Jerga)**
 
-1. **"En mi máquina funciona"** (Incompatibilidad de entornos) $\rightarrow$ *Solución:* Contenedores estandarizados.
-2. **Caídas manuales a las 3 AM** (Falta de resiliencia) $\rightarrow$ *Solución:* Autorreparación (*Self-Healing*).
-3. **Desperdicio de recursos y escalado manual** $\rightarrow$ *Solución:* Declaración de Estado Deseado y escalado dinámico.
+Este laboratorio acompaña al Episodio 2 del curso de Kubernetes de **ManolitoAprende**. Aquí pasarás de los tres dolores clásicos de producción a experimentar en tu máquina los cuatro pilares de la orquestación automática.
+
+## Objetivos
+
+1. **Contenedores portables (adiós al "en mi máquina funciona")**: Empaquetar una aplicación con su runtime y dependencias en una imagen Docker reproducible.
+2. **Auto-recuperación y balanceo de carga (adiós a las caídas a las 3:00 AM)**: Verificar cómo Kubernetes detecta fallos con *probes*, reinicia o reemplaza contenedores caídos y reparte el tráfico entre instancias sanas.
+3. **Escalado y control de costos**: Definir límites de CPU y memoria (`requests` y `limits`) y ajustar réplicas bajo demanda.
+4. **Motor declarativo**: Declarar el estado deseado en manifiestos YAML y comprobar cómo Kubernetes concilia la realidad contra ese estado.
+
+## Requisitos previos
+
+- [Docker](https://docs.docker.com/get-docker/) instalado y en ejecución.
+- [kubectl](https://kubernetes.io/docs/tasks/tools/) instalado.
+- Un clúster local de Kubernetes activo (Docker Desktop con Kubernetes habilitado, `minikube` o `kind`).
+- `curl` para probar los endpoints desde la terminal.
+
+## Estructura del laboratorio
+
+- `app/server.js`: Servidor HTTP ligero en Node.js con endpoints `/`, `/health` y `/crash`.
+- `Dockerfile`: Empaquetado portable de la aplicación.
+- `k8s/deployment.yaml`: Estado deseado declarativo (3 réplicas, límites de recursos y *health checks*).
+- `k8s/service.yaml`: Balanceo de carga interno hacia los Pods sanos.
 
 ---
 
-## 🛠️ Requisitos Previos
+## Paso 1: Contenedor vs. caída sin orquestación
 
-- [Docker Desktop](https://www.docker.com/) o `minikube` / `kind` instalado.
-- `kubectl` configurado y apuntando a tu clúster local.
-
----
-
-## 🚀 Paso 1: Entender la App de Ejemplo
-
-En la carpeta `app/` encontrarás `server.js`, una aplicación HTTP simple que expone tres endpoints:
-- `GET /`: Muestra el ID del Pod y el tiempo encendido.
-- `GET /healthz`: Comprobación de salud (*Liveness Probe*).
-- `GET /crash`: **Simula un colapso del sistema a las 3 AM** forzando un `process.exit(1)`.
-
----
-
-## 📦 Paso 2: Desplegar el Estado Deseado en Kubernetes
-
-Aplica el manifiesto completo que incluye un `ConfigMap`, un `Deployment` con 3 réplicas y un `Service`:
+Sitúate dentro de la carpeta del episodio:
 
 ```bash
-kubectl apply -f k8s/deployment.yaml
+cd episodios/02-que-problema-real-resuelve-kubernetes
 ```
 
-Verifica que Kubernetes haya creado automáticamente las 3 instancias (réplicas):
+Construye la imagen del contenedor:
 
 ```bash
-kubectl get pods -l app=app-demo
+docker build -t manolito-ep02-app:1.0 .
 ```
 
-*Resultado esperado:* Verás 3 Pods en estado `Running`.
+Ejecuta un contenedor individual con Docker:
 
----
-
-## 🚨 Paso 3: Simular el Incidente de las 3 AM (Autorreparación / Self-Healing)
-
-En la arquitectura tradicional, si la aplicación colapsaba a medianoche, requería intervención humana para reiniciar el servidor. Vamos a probar cómo lo resuelve Kubernetes sin ayuda de nadie.
-
-1. Inicia la redirección de puertos hacia el servicio:
 ```bash
-kubectl port-forward svc/app-demo-service 8080:80
+docker run -d --name prueba-sola -p 8080:8080 manolito-ep02-app:1.0
 ```
 
-2. En otra terminal, consulta el endpoint principal para ver cuál Pod responde:
+Verifica que responde igual que un paquete sellado:
+
 ```bash
 curl http://localhost:8080/
 ```
 
-3. Simula la caída catastrófica a las 3 AM enviando una petición al endpoint `/crash`:
+Salida esperada:
+
+```json
+{"app":"ManolitoAprende - Ep. 2","message":"¡Aplicación respondiendo correctamente!","host":"...","nodeVersion":"v20...","uptimeSeconds":...}
+```
+
+Ahora simula una caída crítica a las 3:00 AM:
+
 ```bash
 curl http://localhost:8080/crash
 ```
 
-4. Inspecciona los Pods inmediatamente:
-```bash
-kubectl get pods -l app=app-demo
-```
-
-*Resultado esperado:* Notarás que uno de los Pods muestra `RESTARTS: 1`. Kubernetes detectó la muerte del contenedor y levantó un repuesto en milisegundos sin intervención humana.
-
----
-
-## 📈 Paso 4: Ajustar la Demanda (Escalado Automático/Declarativo)
-
-Sin Kubernetes, añadir o quitar servidores requiere aprovisionar máquinas virtuales y configurar balanceadores a mano. Con el estado deseado, basta con ajustar el número de réplicas.
-
-Aumenta las instancias a 5 ante un pico de tráfico:
+Espera un segundo y vuelve a consultar `curl http://localhost:8080/` o revisa `docker ps -a --filter name=prueba-sola`. Verás que el contenedor quedó en estado `Exited (1)` y nadie lo levantó por ti. Limpia este contenedor antes de pasar a Kubernetes:
 
 ```bash
-kubectl scale deployment app-demo --replicas=5
-kubectl get pods -l app=app-demo -w
-```
-
-Reduce las instancias a 2 durante la noche para ahorrar costos:
-
-```bash
-kubectl scale deployment app-demo --replicas=2
-kubectl get pods -l app=app-demo
+docker rm -f prueba-sola
 ```
 
 ---
 
-## 🧹 Limpieza
+## Paso 2: Cargar la imagen en tu clúster local (solo si usas `kind` o `minikube`)
 
-Para eliminar todos los recursos creados en este episodio:
+Si usas **Docker Desktop**, el clúster ya ve la imagen local `manolito-ep02-app:1.0`. Si usas `kind` o `minikube`, cárgala explícitamente:
+
+- Con **kind**:
+  ```bash
+  kind load docker-image manolito-ep02-app:1.0
+  ```
+- Con **minikube**:
+  ```bash
+  minikube image load manolito-ep02-app:1.0
+  ```
+
+---
+
+## Paso 3: Aplicar el motor declarativo en Kubernetes
+
+Despliega el `Deployment` y el `Service` declarados en `k8s/`:
 
 ```bash
-kubectl delete -f k8s/deployment.yaml
+kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
+```
+
+Comprueba que el estado real coincide con las 3 réplicas deseadas:
+
+```bash
+kubectl get deployments,pods,svc -l app=demo-app
+```
+
+Deberías ver `READY 3/3` en el `Deployment` `demo-app` y 3 Pods en estado `Running`.
+
+---
+
+## Paso 4: Balanceo de carga y auto-recuperación (sin despertarte a las 3 AM)
+
+En una terminal, reenvía tráfico local hacia el `Service` (que balancea entre los Pods sanos):
+
+```bash
+kubectl port-forward svc/demo-app-service 8080:80
+```
+
+En otra terminal, haz varias peticiones seguidas y observa cómo cambia el campo `host` (cada Pod responde con su propio nombre):
+
+```bash
+for i in 1 2 3 4 5; do curl -s http://localhost:8080/; echo; done
+```
+
+Ahora vuelve a provocar el fallo de madrugada en una instancia:
+
+```bash
+curl http://localhost:8080/crash
+```
+
+Observa el estado de los Pods:
+
+```bash
+kubectl get pods -l app=demo-app
+```
+
+Verás que el Pod afectado incrementa su contador de `RESTARTS` y se recupera automáticamente, mientras el `Service` sigue atendiendo peticiones sin caída total gracias a las otras réplicas y al `readinessProbe`.
+
+También puedes eliminar un Pod por completo para comprobar cómo el motor declarativo crea uno nuevo de inmediato para mantener `replicas: 3`:
+
+```bash
+kubectl delete pod -l app=demo-app --wait=false
+kubectl get pods -l app=demo-app -w
+```
+
+Presiona `Ctrl+C` para salir del modo `-w` cuando vuelvas a ver 3 Pods `Running`.
+
+---
+
+## Paso 5: Escalado eficiente
+
+Escala a 5 réplicas para absorber un pico de tráfico y luego vuelve a 3 para no inflar costos:
+
+```bash
+kubectl scale deployment demo-app --replicas=5
+kubectl get pods -l app=demo-app
+kubectl scale deployment demo-app --replicas=3
+```
+
+---
+
+## Limpieza
+
+Elimina los recursos del clúster al finalizar el laboratorio:
+
+```bash
+kubectl delete -f k8s/deployment.yaml -f k8s/service.yaml
 ```
