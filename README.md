@@ -2,6 +2,8 @@
 
 Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recursos del curso.
 
+Abre el enlace del episodio, lee su README y comprueba los requisitos antes de ejecutar los comandos. Compara tu resultado con la salida esperada y elimina los recursos temporales al terminar.
+
 ## Temario y recursos por episodio
 
 ### Módulo 1: Puerta de Entrada a Kubernetes (Sin Jerga)
@@ -87,7 +89,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 61:** Estrategia para el Examen Oficial CKAD/CKA: Gestión del tiempo, alias de kubectl y trampas habituales
 - **Episodio 62:** Simulacro Cronometrado Nivel Examen Oficial (Parte 1: Retos de Troubleshooting y Objetos)
 - **Episodio 63:** Simulacro Cronometrado Nivel Examen Oficial (Parte 2: Redes, Ingress y RBAC Avanzado)
-- **Episodio 64:** Cierre del Curso: Siguientes pasos en el Ecosistema Cloud Native (Helm, ArgoCD, Prometheus, EKS/GKE)
+- **Episodio 64:** Del proyecto integrador a la operación avanzada en Kubernetes
 ### Módulo 11: FinOps K8s, Autoscaling Eficiente (Karpenter) y Service Mesh con Istio
 
 - **Episodio 65:** Píldora: ¿Qué es FinOps en Kubernetes y por qué tu factura Cloud se dispara?
