@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: glosario-k8s
+  labels:
+    curso: kubernetes
+    episodio: "04"
