@@ -1,0 +1,7 @@
+{
+  "README.md": "a14a036b26028a828c2ed0d2c36e7c3997ed3e8e",
+  "manifests/01-namespace.yaml": "6d5947e4a6b30ec267e50b3c21a396f28560d358",
+  "manifests/02-pod.yaml": "84f43839f2521338ccc34b5de68e68471b7039c2",
+  "manifests/03-deployment.yaml": "430e22bc571d00b74b05668e563af5c97288d82d",
+  "manifests/04-service.yaml": "dba77bbc4e1ced2d40438cee553dcd1dfdbccb3c"
+}

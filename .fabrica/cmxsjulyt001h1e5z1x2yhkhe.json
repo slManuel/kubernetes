@@ -1,0 +1,6 @@
+{
+  "README.md": "912491cc0167e8952989d19349b399fcd4ba2587",
+  "kind/cluster-config.yaml": "c9c6da720ebef7bf798056fda5a36278d55a5245",
+  "scripts/verify-prereqs.ps1": "3624a3a1d7bb5f237d3df8aea7b3dfa8315cd969",
+  "scripts/verify-prereqs.sh": "455b3a8a01d04c15b0e748deba842f6dea4016d0"
+}

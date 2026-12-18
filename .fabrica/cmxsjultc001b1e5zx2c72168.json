@@ -1,0 +1,8 @@
+{
+  "Dockerfile": "4bda21d0f2fa6fb43d470aeab4f5278fdfb13775",
+  "README.md": "396284c3a84d9a49fd663a58a3f8c96fd38ce54c",
+  "app/main.py": "8f9e5c408712e4bbe26192a2833d85c08f621c41",
+  "app/server.js": "cf4b520e6db1e024220b2c9850f58168d556cbed",
+  "k8s/deployment.yaml": "ffa76157a1eafd8a57d5c44224fd66058c9c9725",
+  "k8s/service.yaml": "a4fd5df352a79cca9d108e5df84ff434917d72d8"
+}
