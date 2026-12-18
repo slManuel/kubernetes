@@ -11,7 +11,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 3:** Mapa Mental del Curso y Certificación Oficial CKAD/CKA — [📂 Recursos del episodio](./episodios/03-mapa-mental-de-kubernetes-y-certificac)
 - **Episodio 4:** Glosario Visual K8s: De la vida real al código — [📂 Recursos del episodio](./episodios/04-glosario-visual-k8s-15-terminos-clave)
 - **Episodio 5:** Montaje de Entorno Local Guiado Paso a Paso (Windows, macOS y Linux) — [📂 Recursos del episodio](./episodios/05-montaje-de-entorno-local-kubernetes-pa)
-- **Episodio 6:** Ruta de Estudio, Calendario y Trucos Free Tier / Entorno Local Gratuito — [📂 Recursos del episodio](./episodios/06-ruta-de-estudio-kubernetes-5-horas-a-l)
+- **Episodio 6:** Ruta de Estudio, Calendario y Trucos Free Tier / Entorno Local Gratuito — [📂 Recursos del episodio](./episodios/06-ruta-de-estudio-kubernetes-5-horas-sem)
 ### Módulo 2: Fundamentos Básicos y Objetos Primarios (Pods y CLI)
 
 - **Episodio 7:** Píldora: ¿Qué es realmente un Pod en Kubernetes?
