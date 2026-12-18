@@ -1,44 +1,38 @@
-# Hoja de Ruta Completa del Curso: Kubernetes desde Cero
+# Kubernetes desde cero · 12 módulos y 79 episodios
 
-Este curso está diseñado para llevarte desde cero absoluto hasta entender cómo orquestar contenedores con criterio profesional, paso a paso y sin miedo.
+El proyecto del curso es una tienda en línea. Imagina que una de sus réplicas deja de funcionar mientras alguien confirma una compra. ¿Qué puede recuperar Kubernetes por sí solo y qué debes preparar tú?
 
-## El corazón del mapa: El Modelo Declarativo
+En el [índice del curso](../../README.md) encontrarás cada episodio. Usa este mapa para identificar qué aprenderás y qué evidencia guardar al terminar cada módulo.
 
-Todo lo que aprenderás en los cuatro módulos gira en torno a un principio clave de Kubernetes: **su modelo declarativo basado en objetos persistentes en la API**.
+## Primera etapa · Ejecutar y conectar
 
-En lugar de dar órdenes manuales paso a paso cada vez que algo falla, tú declaras el **estado deseado** que quieres mantener vivo y el sistema trabaja continuamente para sostenerlo.
+| Módulo | Qué harás | Cómo comprobarlo |
+|---|---|---|
+| 1 · Entorno | Preparar un clúster local y reconocer el vocabulario. | Identifica el contexto activo y comprueba la conexión con el clúster. |
+| 2 · Pods y CLI | Crear un Pod y observar su ciclo de vida. | Explica su estado con los eventos y registros. |
+| 3 · Arquitectura | Seguir una solicitud desde la API hasta el nodo. | Identifica qué componente decide dónde ejecutar el Pod y cuál lo inicia. |
+| 4 · Redes | Conectar la tienda mediante un Service. | Comprueba que el cliente sigue usando el mismo nombre aunque cambien los Pods. |
 
-## Mapa de los 4 Módulos
+## Segunda etapa · Operar con seguridad
 
-```mermaid
-flowchart LR
-    M1["Modulo 1: Puerta de Entrada (Sin Jerga)"] --> M2["Modulo 2: Pods y kubectl"]
-    M2 --> M3["Modulo 3: Control Plane y Nodes"]
-    M3 --> M4["Modulo 4: Redes e Ingress"]
-    M4 --> CERT["Base solida hacia CKAD y CKA"]
-```
+| Módulo | Qué harás | Cómo comprobarlo |
+|---|---|---|
+| 5 · Almacenamiento | Separar la vida de los datos de la vida de un Pod. | Recupera un dato de prueba tras reemplazar el Pod. |
+| 6 · Despliegues | Configurar réplicas, actualizaciones y sondas. | Despliega una versión y practica la vuelta a la anterior. |
+| 7 · Observabilidad | Relacionar eventos, registros y métricas. | Documenta la causa de un fallo y la señal que confirmó su solución. |
+| 8 · Seguridad | Limitar permisos y comunicaciones. | Prueba una acción autorizada y otra que deba rechazarse. |
 
-### 1. Módulo 1: Puerta de Entrada a Kubernetes (Sin Jerga)
-- **Objetivo:** Limpiar el terreno y armar tu caja de herramientas antes de levantar el edificio.
-- **Qué veremos:**
-  - El problema real que existía antes de los orquestadores de contenedores.
-  - Glosario visual de la vida diaria al código.
-  - Instalación paso a paso de un laboratorio local gratuito en Windows, macOS o Linux.
-- **Por qué importa:** Construye tu vocabulario y tu taller local para que el resto del curso sea práctica real y no teoría memorizada.
+## Tercera etapa · Automatizar y recuperar
 
-### 2. Módulo 2: Fundamentos Básicos y Objetos Primarios (`Pods` y `kubectl`)
-- **Objetivo:** Interactuar con el clúster y ejecutar tus primeras cargas de trabajo.
-- **Qué veremos:**
-  - El **Pod**: la unidad mínima en la que Kubernetes empaqueta y ejecuta tus contenedores.
-  - **`kubectl`**: la herramienta oficial de línea de comandos para comunicarte con la API del clúster.
+| Módulo | Qué harás | Cómo comprobarlo |
+|---|---|---|
+| 9 · GitOps y Helm | Describir despliegues reproducibles. | Compara la configuración declarada con el estado real. |
+| 10 · Proyecto integrador | Reunir los servicios de la tienda y resolver tareas prácticas. | Repite el despliegue y explica cómo diagnosticarlo sin consultar la solución. |
+| 11 · FinOps e Istio | Medir consumo y controlar tráfico. | Compara el comportamiento antes y después de un cambio. |
+| 12 · Recuperación | Diseñar y ensayar una restauración en un entorno aislado. | Mide el tiempo de recuperación y verifica la integridad de los datos. |
 
-### 3. Módulo 3: Arquitectura Interna (`Control Plane` y `Nodes`)
-- **Objetivo:** Entender qué ocurre por debajo cuando envías una declaración al clúster.
-- **Qué veremos:**
-  - Cómo se coordinan el **Control Plane** (el cerebro/director) y los **Nodes** (donde corren las aplicaciones).
+## Comprueba tu primera hipótesis
 
-### 4. Módulo 4: Redes y Exposición (`Services` e `Ingress`)
-- **Objetivo:** Conectar tus aplicaciones entre sí y hacia el exterior de forma confiable.
-- **Qué veremos:**
-  - Comunicación interna y publicación de tráfico con **Services** e **Ingress**.
-  - Proyección del conocimiento adquirido hacia certificaciones oficiales como **CKAD** y **CKA**.
+Dibuja tres réplicas de la tienda administradas por un Deployment. Tacha una. Si el clúster tiene capacidad y las dependencias están disponibles, el controlador intentará recuperar el número deseado. Eso no restaura por sí solo una base de datos perdida. Guarda el dibujo para revisarlo en los módulos 5 y 12.
+
+[Volver a la práctica de bienvenida](./README.md) · [Conceptos de Kubernetes](https://kubernetes.io/es/docs/concepts/)
