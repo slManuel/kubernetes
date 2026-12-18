@@ -1,0 +1,46 @@
+flowchart LR
+  Centro(("Plan de Vuelo: Curso Kubernetes"))
+
+  subgraph Curso["Rama Cian: Columna Vertebral del Curso"]
+    direction TB
+    M1["Módulo 1: Puerta de Entrada (Sin Jerga)"]
+    M1D["Problema real, mapa mental, glosario visual y lab local"]
+    M2["Módulo 2: Fundamentos Básicos, Pods y CLI"]
+    M2D["Primeros Pods reales, YAML básico y diagnóstico CLI"]
+    M3["Módulo 3: Arquitectura Interna del Clúster"]
+    M3D["Control Plane, Worker Nodes, estado y rescate"]
+    M4["Módulo 4: Redes y Exposición de Servicios"]
+    M4D["ClusterIP, NodePort, LoadBalancer e Ingress"]
+
+    M1 --- M1D
+    M2 --- M2D
+    M3 --- M3D
+    M4 --- M4D
+    M1 --> M2 --> M3 --> M4
+  end
+
+  subgraph Cert["Rama Ámbar: Certificación Oficial LF y CNCF"]
+    direction TB
+    C1["CKA y CKAD"]
+    C2["Terminal PSI (100% práctico)"]
+    C3["15 a 20 Tareas"]
+    C4["Duración: 2 Horas"]
+    C5["Nota mínima: 66%"]
+    C6["Coste: $395 USD a $445 USD"]
+    C7["Validez: 3 años"]
+
+    C1 --> C2 --> C3 --> C4 --> C5 --> C6 --> C7
+  end
+
+  Centro --> M1
+  Centro --> C1
+
+  classDef cian fill:#083344,stroke:#22d3ee,stroke-width:2px,color:#ecfeff
+  classDef cianSub fill:#0c4a6e,stroke:#06b6d4,stroke-width:1px,color:#cffafe
+  classDef ambar fill:#451a03,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+  classDef hub fill:#0f172a,stroke:#e2e8f0,stroke-width:2px,color:#f8fafc
+
+  class Centro hub
+  class M1,M2,M3,M4 cian
+  class M1D,M2D,M3D,M4D cianSub
+  class C1,C2,C3,C4,C5,C6,C7 ambar
