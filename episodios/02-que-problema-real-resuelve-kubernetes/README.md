@@ -1,115 +1,98 @@
 # Episodio 2: ¿Qué problema real resuelve Kubernetes?
 
-¡Bienvenido al laboratorio práctico del Episodio 2 de **ManolitoAprende**!
+Este laboratorio técnico práctico demuestra los 3 grandes dolores de la gestión de software sin orquestador y cómo Kubernetes los resuelve automáticamente:
 
-En este episodio exploramos los tres grandes dolores del software en producción antes de Kubernetes:
-1. **"En mi máquina funciona"** (diferencias de entorno).
-2. **La llamada de las 3 AM** (caídas del servicio que requieren intervención manual).
-3. **Facturas cloud descontroladas** (falta de escalado y empaquetado eficiente).
-
-En este laboratorio simularemos una caída del servicio ("la llamada de las 3 AM") primero en Docker tradicional y luego en Kubernetes para comprobar en directo la **autocuración (Self-Healing)** y la **orquestación declarativa**.
+1. **"En mi máquina funciona"** (Incompatibilidad de entornos) $\rightarrow$ *Solución:* Contenedores estandarizados.
+2. **Caídas manuales a las 3 AM** (Falta de resiliencia) $\rightarrow$ *Solución:* Autorreparación (*Self-Healing*).
+3. **Desperdicio de recursos y escalado manual** $\rightarrow$ *Solución:* Declaración de Estado Deseado y escalado dinámico.
 
 ---
 
 ## 🛠️ Requisitos Previos
 
-- Docker instalado ([Get Docker](https://docs.docker.com/get-docker/))
-- Un clúster local de Kubernetes (Minikube, Kind o Docker Desktop con Kubernetes activado)
-- `kubectl` configurado y funcionando
+- [Docker Desktop](https://www.docker.com/) o `minikube` / `kind` instalado.
+- `kubectl` configurado y apuntando a tu clúster local.
 
 ---
 
-## 🚀 Paso 1: Construir la imagen Docker de prueba
+## 🚀 Paso 1: Entender la App de Ejemplo
 
-Esta aplicación web incluye un endpoint especial `/crash` que simula un fallo crítico del proceso a medianoche.
-
-Construye la imagen ejecutando en la raíz del episodio:
-
-```bash
-docker build -t demo-app:v1 .
-```
-
-*(Si estás usando Minikube, carga la imagen dentro de su entorno con: `minikube image load demo-app:v1`)*
+En la carpeta `app/` encontrarás `server.js`, una aplicación HTTP simple que expone tres endpoints:
+- `GET /`: Muestra el ID del Pod y el tiempo encendido.
+- `GET /healthz`: Comprobación de salud (*Liveness Probe*).
+- `GET /crash`: **Simula un colapso del sistema a las 3 AM** forzando un `process.exit(1)`.
 
 ---
 
-## ❌ Paso 2: El Dolor - Despliegue Manual con Docker Solo
+## 📦 Paso 2: Desplegar el Estado Deseado en Kubernetes
 
-1. Ejecuta el contenedor manualmente:
-
-```bash
-docker run -d --name app-manual -p 8080:8080 demo-app:v1
-```
-
-2. Verifica que está funcionando:
-
-```bash
-curl http://localhost:8080/
-```
-
-3. **Simula la caída de las 3 AM:**
-
-```bash
-curl http://localhost:8080/crash
-```
-
-4. Intenta acceder de nuevo al servicio:
-
-```bash
-curl http://localhost:8080/
-```
-
-**Resultado:** La conexión fallará con `Connection refused`. El servidor cayó y nadie está ahí para levantarlo a las 3 AM. El negocio está detenido hasta que ejecutes `docker restart app-manual` a mano.
-
-Limpia el contenedor manual:
-
-```bash
-docker rm -f app-manual
-```
-
----
-
-## ✅ Paso 3: La Solución - Orquestación y Autocuración con Kubernetes
-
-Ahora desplegaremos la misma aplicación en Kubernetes declarando nuestro estado deseado: **2 réplicas siempre activas y con monitoreo de salud (LivenessProbe)**.
-
-1. Aplica el manifiesto YAML de Kubernetes:
+Aplica el manifiesto completo que incluye un `ConfigMap`, un `Deployment` con 3 réplicas y un `Service`:
 
 ```bash
 kubectl apply -f k8s/deployment.yaml
 ```
 
-2. Verifica que los Pods estén ejecutándose:
+Verifica que Kubernetes haya creado automáticamente las 3 instancias (réplicas):
 
 ```bash
-kubectl get pods -l app=demo-app
+kubectl get pods -l app=app-demo
 ```
 
-3. Haz un redireccionamiento de puerto para probar la aplicación en tu navegador o terminal:
+*Resultado esperado:* Verás 3 Pods en estado `Running`.
 
+---
+
+## 🚨 Paso 3: Simular el Incidente de las 3 AM (Autorreparación / Self-Healing)
+
+En la arquitectura tradicional, si la aplicación colapsaba a medianoche, requería intervención humana para reiniciar el servidor. Vamos a probar cómo lo resuelve Kubernetes sin ayuda de nadie.
+
+1. Inicia la redirección de puertos hacia el servicio:
 ```bash
-kubectl port-forward deployment/demo-app 8080:8080
+kubectl port-forward svc/app-demo-service 8080:80
 ```
 
-4. Abre otra terminal y provoca la caída en uno de los pods:
+2. En otra terminal, consulta el endpoint principal para ver cuál Pod responde:
+```bash
+curl http://localhost:8080/
+```
 
+3. Simula la caída catastrófica a las 3 AM enviando una petición al endpoint `/crash`:
 ```bash
 curl http://localhost:8080/crash
 ```
 
-5. Observa el estado de los Pods en Kubernetes inmediatamente:
-
+4. Inspecciona los Pods inmediatamente:
 ```bash
-kubectl get pods -l app=demo-app --watch
+kubectl get pods -l app=app-demo
 ```
 
-**Resultado:** Notarás que en la columna `RESTARTS` el contador incrementa a `1`. Kubernetes detectó la muerte del contenedor y lo **reinició de inmediato en milisegundos**, sin llamadas telefónicas ni intervención humana a las 3 AM.
+*Resultado esperado:* Notarás que uno de los Pods muestra `RESTARTS: 1`. Kubernetes detectó la muerte del contenedor y levantó un repuesto en milisegundos sin intervención humana.
+
+---
+
+## 📈 Paso 4: Ajustar la Demanda (Escalado Automático/Declarativo)
+
+Sin Kubernetes, añadir o quitar servidores requiere aprovisionar máquinas virtuales y configurar balanceadores a mano. Con el estado deseado, basta con ajustar el número de réplicas.
+
+Aumenta las instancias a 5 ante un pico de tráfico:
+
+```bash
+kubectl scale deployment app-demo --replicas=5
+kubectl get pods -l app=app-demo -w
+```
+
+Reduce las instancias a 2 durante la noche para ahorrar costos:
+
+```bash
+kubectl scale deployment app-demo --replicas=2
+kubectl get pods -l app=app-demo
+```
 
 ---
 
 ## 🧹 Limpieza
 
-Para eliminar los recursos del laboratorio:
+Para eliminar todos los recursos creados en este episodio:
 
 ```bash
 kubectl delete -f k8s/deployment.yaml
