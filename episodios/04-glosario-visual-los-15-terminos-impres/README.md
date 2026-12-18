@@ -1,97 +1,73 @@
-# Episodio 4 · Glosario Visual: Los 15 Términos Imprescindibles de Kubernetes
+# Episodio 4: Glosario Visual — Los 15 Términos Imprescindibles de Kubernetes
 
-**Curso:** Kubernetes · **Módulo 1:** Puerta de Entrada — De Cero a Tu Primer Clúster sin Miedo
-**Repositorio:** https://github.com/slManuel/kubernetes
-**Carpeta:** `episodios/04-glosario-visual-los-15-terminos-impres`
-
-> **Pregunta del arranque:** ¿Qué pasa si borras un Pod gestionado por un Deployment?
-> **Respuesta en 3 segundos:** el Deployment (a través de su ReplicaSet) crea uno idéntico inmediatamente.
-> En este laboratorio lo vas a comprobar con tus propios ojos en la terminal.
+Bienvenido al laboratorio del **Episodio 4** del curso de Kubernetes en **ManolitoAprende**. En este episodio relacionamos los conceptos clave de Kubernetes con la **analogía canónica del puerto marítimo** y los inspeccionamos visualmente en la terminal mediante `kubectl`.
 
 ---
 
-## 🎯 Objetivos
+## 🗺️ Tabla del Glosario de 15 Términos
 
-Al terminar este laboratorio podrás:
-
-1. Nombrar y explicar los **15 términos imprescindibles** de Kubernetes con la analogía del puerto marítimo.
-2. **Visualizar cada uno en la terminal** con `kubectl` (no solo en teoría).
-3. **Leer cualquier manifiesto YAML** identificando la función exacta de cada componente.
-4. Demostrar la **auto-reparación** (self-healing) y el **escalado** de un Deployment.
-
----
-
-## 🧭 El puerto marítimo: mapa de analogías (los 15 términos)
-
-| # | Término | Analogía del puerto | Qué hace realmente |
-|---|---------|--------------------|--------------------|
-| 1 | **Node** | El **muelle de carga** | Servidor físico o máquina virtual que forma parte del clúster y ejecuta cargas de trabajo. |
-| 2 | **Kubelet** | La **grúa del muelle** | Agente que corre en cada nodo: arranca y monitorea los contenedores que le pide el Control Plane. Sin Kubelet, el muelle queda inoperativo. |
-| 3 | **Container Runtime** (containerd) | El **motor mecánico de la grúa** | Abre y ejecuta las imágenes de contenedor. |
-| 4 | **Pod** | La **caja estandarizada amarrada al piso del muelle** | Unidad mínima desplegable: envuelve uno o varios contenedores acoplados que comparten red y almacenamiento. |
-| 5 | **ReplicaSet** | El **inventario obligatorio de cajas** | Garantiza que un número exacto de Pods idénticos esté siempre activo. |
-| 6 | **Deployment** | El **jefe de operaciones del muelle** | Gestiona ReplicaSets: actualiza versiones sin caídas y escala (de 3 a 20 Pods en Black Friday). |
-| 7 | **Service** | La **ventanilla única de atención** | IP fija y estable que balancea el tráfico entre los Pods sanos. |
-| 8 | **Endpoints** | La **lista viva de cajas disponibles** | Lista en tiempo real de las IPs de los Pods activos detrás de un Service. |
-| 9 | **Ingress** | La **puerta de entrada principal del puerto** | Reglas de acceso HTTP/HTTPS por dominio y ruta. |
-| 10 | **Ingress Controller** | El **guardia real que abre la puerta** | Servidor web (NGINX) que ejecuta esas reglas. Sin él, el Ingress es solo un documento sin efecto. |
-| 11 | **ConfigMap** | El **manifiesto de carga en texto plano** | Configuración no sensible (variables de entorno, ficheros). |
-| 12 | **Secret** | La **caja fuerte del puerto** | Datos sensibles (passwords, tokens) en base64 / cifrados. |
-| 13 | **PersistentVolume (PV)** | La **taquilla física del puerto** | Disco real montado en el clúster. |
-| 14 | **PersistentVolumeClaim (PVC)** | El **contrato de alquiler de la taquilla** | Solicitud formal del Pod para reservar un tamaño de ese disco. |
-| 15 | **Namespace** | El **sector del puerto** (Norte / Sur / Carga) | Divide el clúster físico en áreas virtuales aisladas: dev, staging, producción, sin colisiones de nombres. |
+| # | Término | Analogía del Puerto Marítimo | Función en Kubernetes | Comando de inspección |
+|---|---|---|---|---|
+| **1** | **Control Plane** | Torre de control del puerto | Componentes de gestión (`kube-apiserver`, `etcd`, `scheduler`, `controller-manager`). | `kubectl get nodes -l node-role.kubernetes.io/control-plane` |
+| **2** | **Node (Worker)** | Muelle de carga / Terreno | Máquina física/virtual donde corren los Pods de aplicación. | `kubectl get nodes -o wide` |
+| **3** | **Kubelet** | Capataz del muelle | Agente que corre en cada nodo y reporta el estado a la API. | `systemctl status kubelet` (en el nodo) |
+| **4** | **etcd** | Cuaderno de bitácora central | Base de datos clave-valor con todo el estado deseado del clúster. | `kubectl get pods -n kube-system -l component=etcd` |
+| **5** | **Pod** | Grúa + Contenedor de carga | Unidad mínima desplegable; envoltorio de uno o varios contenedores. | `kubectl get pods -o wide` |
+| **6** | **Container** | Caja metálica estandarizada | Aplicación empaquetada con sus dependencias (vía Docker/containerd). | `kubectl describe pod <pod-name>` |
+| **7** | **ReplicaSet** | Supervisor de existencias | Garantiza que una cantidad N fija de Pods idénticos esté activa. | `kubectl get rs` |
+| **8** | **Deployment** | Jefe de operaciones | Controlador declarativo para desplegar, pausar y actualizar Pods/ReplicaSets. | `kubectl get deployments` |
+| **9** | **Service** | Ventanilla única de recepción | Punto de red estable (IP virtual) que balancea tráfico hacia Pods con selector. | `kubectl get svc` |
+| **10** | **Ingress** | Puerta de entrada del recinto | Enrutador HTTP/HTTPS externo basado en rutas URL y nombres de dominio. | `kubectl get ingress` |
+| **11** | **ConfigMap** | Manual de usuario del puerto | Guarda variables de configuración no confidenciales en texto plano. | `kubectl get configmap` |
+| **12** | **Secret** | Caja fuerte de la oficina | Guarda datos sensibles (contraseñas, tokens) codificados en base64. | `kubectl get secrets` |
+| **13** | **Namespace** | Zonas delimitadas del puerto | Aislamiento lógico/división de recursos dentro del mismo clúster. | `kubectl get namespaces` |
+| **14** | **PersistentVolumeClaim (PVC)** | Contrato de alquiler de almacén | Solicitud de almacenamiento persistente desacoplado del ciclo de vida del Pod. | `kubectl get pvc` |
+| **15** | **ServiceAccount** | Credencial/Carnet del operario | Identidad asignada a Pods para autenticarse contra la API de Kubernetes. | `kubectl get serviceaccount` |
 
 ---
 
-## ✅ Requisitos
+## 🚀 Requisitos Previos
 
-- Un clúster local funcionando (del Episodio 3): **minikube** o **kind**.
-- `kubectl` v1.27+ instalado y apuntando al clúster.
-- Permisos para crear Namespaces, PV y PVC.
+1. Tener un clúster de pruebas local (`minikube`, `kind` o `k3d`).
+2. Herramienta `kubectl` configurada y en funcionamiento.
 
-Comprueba antes de empezar:
+---
 
+## 🛠️ Instrucciones Paso a Paso
+
+### Paso 1: Crear el Namespace de la Aplicación
 ```bash
-kubectl version --short
-kubectl cluster-info
-kubectl get nodes
+kubectl apply -f k8s/01-namespace-config-secret.yaml
 ```
 
-Habilita el **Ingress Controller** (Término #10):
-
+### Paso 2: Desplegar el Deployment y el Service
 ```bash
-# minikube
-minikube addons enable ingress
+kubectl apply -f k8s/02-deployment-service.yaml
+```
 
-# kind (si tu clúster se creó con extraPortMappings 80/443)
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+### Paso 3: Desplegar los Recursos Restantes (Ingress, PVC, ServiceAccount y DaemonSet)
+```bash
+kubectl apply -f k8s/03-demas-recursos.yaml
+```
 
-# Verifica que el controller está vivo
-kubectl get pods -n ingress-nginx
-kubectl get ingressclass
+### Paso 4: Inspección Interactiva en la Terminal
+Ejecuta el script automatizado para visualizar los 15 recursos en acción:
+```bash
+chmod +x scripts/glosario-inspect.sh
+./scripts/glosario-inspect.sh
 ```
 
 ---
 
-## 🚀 Paso a paso
+## 🧪 Verificación y Limpieza
 
-### Paso 0 · Catálogo de términos desde la propia terminal
-
+Para verificar la IP de los Pods y observar cómo el Service abstrae sus direcciones efímeras:
 ```bash
-# Los 15 términos existen como "recursos" de la API. Míralos:
-kubectl api-resources | head -40
-
-# La documentación oficial vive dentro de kubectl:
-kubectl explain pod
-kubectl explain deployment.spec.replicas
-kubectl explain service.spec.type
+kubectl get pods -n puerto-app -o wide
+kubectl get svc api-puerto-svc -n puerto-app
 ```
 
-### Paso 1 · Node, Kubelet y Container Runtime (términos 1, 2 y 3)
-
+Para limpiar todos los recursos creados en este laboratorio:
 ```bash
-# El muelle (Node) y, en la misma salida, la versión del Kubelet y el Runtime
-kubectl get nodes -o wide
-
-# Detalle del nodo: capacidad, condiciones y Container Runtime Version
-kubectl describe node $(kubectl get nodes -o jsonpath='{.items[0].metadata.name}
+kubectl delete namespace puerto-app
+```
