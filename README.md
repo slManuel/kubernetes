@@ -9,7 +9,7 @@ Repositorio oficial con laboratorios, ejemplos de código, manifiestos y recurso
 - **Episodio 1:** Bienvenida y Hoja de Ruta del Curso — [📂 Recursos del episodio](./episodios/01-bienvenida-y-hoja-de-ruta-del-curso-de)
 - **Episodio 2:** ¿Qué problema real resuelve Kubernetes? (El dolor antes de la solución) — [📂 Recursos del episodio](./episodios/02-que-problema-real-resuelve-kubernetes)
 - **Episodio 3:** Mapa Mental del Curso y Certificación Oficial CKAD/CKA — [📂 Recursos del episodio](./episodios/03-mapa-mental-del-curso-y-certificacion)
-- **Episodio 4:** Glosario Visual K8s: De la vida real al código
+- **Episodio 4:** Glosario Visual K8s: De la vida real al código — [📂 Recursos del episodio](./episodios/04-glosario-visual-de-kubernetes-de-la-vi)
 - **Episodio 5:** Montaje de Entorno Local Guiado Paso a Paso (Windows, macOS y Linux)
 - **Episodio 6:** Ruta de Estudio, Calendario y Trucos Free Tier / Entorno Local Gratuito
 ### Módulo 2: Fundamentos Básicos y Objetos Primarios (Pods y CLI)
