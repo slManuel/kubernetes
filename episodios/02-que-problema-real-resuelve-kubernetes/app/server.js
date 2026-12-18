@@ -1,34 +1,45 @@
 const http = require('http');
-const port = process.env.PORT || 3000;
-const hostname = process.env.HOSTNAME || 'pod-desconocido';
+const os = require('os');
+
+const PORT = process.env.PORT || 8080;
+let healthy = true;
 
 const server = http.createServer((req, res) => {
-  if (req.url === '/crash') {
-    console.error(`[🚨 ALERTA 3 AM] Simulación de colapso en el Pod: ${hostname}`);
-    res.writeHead(500, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-      status: 'CRITICAL_ERROR',
-      message: 'Servidor colapsado a las 3 AM. Forzando cierre de proceso...'
-    }));
-    setTimeout(() => process.exit(1), 500);
-    return;
+  if (req.url === '/health') {
+    if (!healthy) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ status: 'unhealthy', host: os.hostname() }));
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ status: 'ok', host: os.hostname() }));
   }
 
-  if (req.url === '/healthz') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ status: 'HEALTHY' }));
+  if (req.url === '/crash') {
+    healthy = false;
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        message: 'Simulando caída crítica a las 3:00 AM...',
+        host: os.hostname(),
+      })
+    );
+    // Finaliza el proceso para demostrar la auto-recuperación de Kubernetes vs. un contenedor aislado.
+    setTimeout(() => process.exit(1), 100);
     return;
   }
 
   res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({
-    message: '¡Hola desde ManolitoAprende! Entorno estandarizado.',
-    pod: hostname,
-    uptime: `${Math.floor(process.uptime())} segundos`,
-    timestamp: new Date().toISOString()
-  }));
+  res.end(
+    JSON.stringify({
+      app: 'ManolitoAprende - Ep. 2',
+      message: '¡Aplicación respondiendo correctamente!',
+      host: os.hostname(),
+      nodeVersion: process.version,
+      uptimeSeconds: Math.floor(process.uptime()),
+    })
+  );
 });
 
-server.listen(port, () => {
-  console.log(`🚀 Aplicación lista en el puerto ${port} (Pod: ${hostname})`);
+server.listen(PORT, () => {
+  console.log(`Servidor escuchando en el puerto ${PORT} (host: ${os.hostname()})`);
 });
