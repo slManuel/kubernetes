@@ -1,13 +1,11 @@
-FROM python:3.11-slim
+FROM node:20-alpine
 
 WORKDIR /app
 
-# Instalación de dependencias mínimas
-RUN pip install --no-cache-dir flask
+COPY app/server.js ./server.js
 
-# Copiar el código fuente de la aplicación
-COPY app/main.py /app/main.py
+USER node
 
 EXPOSE 8080
 
-CMD ["python", "main.py"]
+CMD ["node", "server.js"]
