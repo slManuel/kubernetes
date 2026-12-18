@@ -24,7 +24,7 @@ Entrenar en la nube pagando servidores diarios equivale a rentar un avión real 
 
 - **Laboratorio diario**: `$0 USD/hora` usando Docker + Minikube en tu equipo.
 - **Certificación oficial (CKA / CKAD)**:
-  - Costo de referencia: **$445 USD**
+  - [Consulta la tarifa y las condiciones vigentes de CKA y CKAD](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks)
   - Incluye **1 reintento gratuito (1 Free Retake)** válido por **12 meses**
   - Vigencia de la certificación: **2 años**
 
@@ -127,3 +127,14 @@ chmod +x scripts/check-lab.sh
 ## 📅 Plantilla de Calendario y Escudo Free Tier
 
 Consulta el archivo [calendario-5h-semanales.md](calendario-5h-semanales.md) para organizar tus 5 horas de estudio semanales y aplicar las reglas del escudo anti-facturas.
+
+
+## Cómo usar el calendario en los doce módulos
+
+Abre [el calendario semanal](./calendario-5h-semanales.md). Reserva cinco horas y anota una evidencia que puedas repetir sin mirar la solución.
+
+| Módulos | Práctica | Evidencia |
+|---|---|---|
+| 1 a 4 | Conectar un Pod y un Service | Explica qué ocurre si cambia la IP del Pod. |
+| 5 a 8 | Desplegar con persistencia y permisos mínimos | Reemplaza el Pod y comprueba los datos y los permisos. |
+| 9 a 12 | Automatizar, medir y recuperar | Documenta el coste y el tiempo de restauración del proyecto. |
