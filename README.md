@@ -25,7 +25,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec) — [📂 Recursos del episodio](./episodios/13-cmxsjssf1000c1e5z0dq8p48z)
 - **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations — [📂 Recursos del episodio](./episodios/14-cmxtn1l62000b1eiezxa4ulfs)
 - **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get — [📂 Recursos del episodio](./episodios/15-cmxtn1l66000d1eie8z1b6aec)
-- **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta
+- **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta — [📂 Recursos del episodio](./episodios/16-cmxtn1l6a000f1eiebyrx4jm5)
 - **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio
 - **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars
 - **Episodio 19:** Troubleshooting de Pods: ErrImagePull, ImagePullBackOff y CrashLoopBackOff
