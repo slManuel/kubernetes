@@ -21,7 +21,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 9:** Domina kubeconfig y los contextos sin ejecutar comandos en el clúster equivocado — [📂 Recursos del episodio](./episodios/09-cmxtn1l5h00071eieb07sbihd)
 - **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción — [📂 Recursos del episodio](./episodios/10-cmxtn1l5l00091eieptmeipub)
 - **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes? — [📂 Recursos del episodio](./episodios/11-cmxsjssf1000a1e5z8pit3tn3)
-- **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run
+- **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run — [📂 Recursos del episodio](./episodios/12-cmxsjssf1000b1e5z7xhrly3u)
 - **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec)
 - **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations
 - **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get
