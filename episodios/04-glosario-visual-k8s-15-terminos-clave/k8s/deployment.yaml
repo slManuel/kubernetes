@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: glosario
+  labels:
+    app: web
+spec:
+  # El Deployment declara las dos réplicas deseadas.
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      # Los Pods heredan esta etiqueta de la plantilla.
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
