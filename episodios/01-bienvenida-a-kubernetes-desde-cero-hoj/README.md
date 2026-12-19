@@ -1,363 +1,227 @@
-# Kubernetes desde cero #1 | Bienvenida y hoja de ruta completa del curso
+# Kubernetes desde cero #1 | Bienvenida y hoja de ruta de los 15 módulos
 
-**ManolitoAprende · Módulo 1 · Episodio 1 de 147**
+**Curso de Kubernetes por ManolitoAprende**
 
-¡Bienvenido a Kubernetes desde cero! En este primer episodio conocerás el recorrido completo del curso y realizarás tu primera práctica en la terminal.
-
-- **Repositorio oficial del curso:** [github.com/slManuel/kubernetes](https://github.com/slManuel/kubernetes)
-- **Carpeta del episodio:** `episodios/01-bienvenida-a-kubernetes-desde-cero-hoj`
-- **Material necesario:** este README y una terminal.
-
-Puedes seguir la práctica directamente desde el enlace de GitHub incluido en la descripción del video. No necesitas descargar el repositorio para completar este ejercicio.
+- Módulo 1 — Puerta de Entrada a Kubernetes desde Cero
+- Episodio 1 de 147
+- Modalidad — Práctica conceptual sin instalaciones
+- Repositorio oficial — [slManuel/kubernetes](https://github.com/slManuel/kubernetes)
 
 ## 1. Objetivo
 
-Al finalizar este episodio podrás:
+Al terminar esta clase podrás dibujar el recorrido de un pedido desde el navegador de un cliente hasta su almacenamiento en una base de datos. También podrás identificar qué módulos del curso te enseñarán a construir y comprobar cada parte.
 
-- Explicar con tus propias palabras para qué sirve Kubernetes.
-- Reconocer la diferencia entre el estado deseado y el estado observado.
-- Identificar los 15 módulos y localizar las habilidades que desarrollarás durante los 147 episodios.
-- Ejecutar un comando sencillo y comprobar su resultado.
-- Identificar los módulos correspondientes a redes, recuperación ante desastres y proyecto profesional.
+Aprenderás a responder tres preguntas fundamentales.
 
-## 2. Requisitos
+1. ¿Dónde se ejecuta nuestra aplicación?
+2. ¿Cómo llega hasta ella la solicitud de un cliente?
+3. ¿Dónde permanece la información cuando reemplazamos la aplicación?
 
-Solo necesitas una computadora con una terminal disponible.
+## 2. Preparación
 
-| Sistema operativo | Terminal recomendada | Cómo abrirla |
+Para esta primera práctica necesitas únicamente papel y lápiz. También puedes utilizar un editor de texto o una herramienta de dibujo que ya tengas instalada.
+
+No necesitas instalar Docker, Kubernetes, kubectl ni crear una cuenta en la nube. Prepararemos el entorno local en el episodio 5.
+
+### Material del episodio
+
+Desde el enlace de la descripción del video, abre el [repositorio oficial del curso](https://github.com/slManuel/kubernetes) y entra en la carpeta `episodios/01-bienvenida-a-kubernetes-desde-cero-hoj`.
+
+| Archivo | Propósito |
+|---|---|
+| [README.md](README.md) | Explicación y práctica guiada del episodio. |
+| [hoja-de-ruta.md](hoja-de-ruta.md) | Mapa de los 15 módulos y los 147 episodios. |
+| [practica.md](practica.md) | Hoja de trabajo para completar y comprobar tu dibujo. |
+
+Puedes consultar todos los archivos directamente desde GitHub.
+
+### Descarga opcional con Git
+
+Si ya tienes Git instalado y quieres conservar una copia local, ejecuta estos comandos desde una carpeta donde todavía no exista un directorio llamado `kubernetes`.
+
+```bash
+git clone https://github.com/slManuel/kubernetes.git
+cd kubernetes/episodios/01-bienvenida-a-kubernetes-desde-cero-hoj
+git ls-files -- .
+```
+
+El listado debe incluir los tres archivos de este episodio.
+
+```text
+README.md
+hoja-de-ruta.md
+practica.md
+```
+
+Si prefieres trabajar en papel, continúa directamente con la siguiente sección.
+
+## 3. El problema que vamos a resolver
+
+Imagina que desarrollaste una aplicación para recibir pedidos. Todo funciona correctamente hasta que llegan muchos clientes al mismo tiempo y uno de tus servidores deja de responder.
+
+¿Cómo mantienes abierto tu negocio?
+
+Kubernetes permite declarar cómo queremos que se ejecuten nuestras aplicaciones y utiliza mecanismos de control para acercar el estado real al estado deseado.
+
+Piensa en una cocina que necesita tres cocineros durante el almuerzo. Si uno se retira, el encargado busca un reemplazo.
+
+| Situación | Copias deseadas | Copias disponibles |
+|---|---:|---:|
+| Funcionamiento normal | 3 | 3 |
+| Una copia deja de estar disponible | 3 | 2 |
+| Se prepara un reemplazo | 3 | 2 |
+| El reemplazo queda preparado | 3 | 3 |
+
+Este proceso de observar y corregir diferencias se conoce como **reconciliación**. La recuperación requiere tiempo, recursos disponibles y una configuración adecuada.
+
+Estudiaremos este comportamiento en los módulos 3 y 4.
+
+## 4. Las tres capas de nuestra aplicación
+
+Antes de aprender los comandos, vamos a entender qué queremos construir.
+
+```mermaid
+flowchart LR
+    C[Cliente / Navegador]
+    A[Aplicación de pedidos]
+    B[(Base de datos)]
+    V[(Almacenamiento persistente)]
+
+    C -->|Solicitud HTTPS| A
+    A -->|Guardar pedido| B
+    B -->|Escritura| V
+    A -->|Pedido confirmado| C
+```
+
+| Capa | Función | Módulos |
 |---|---|---|
-| Windows | PowerShell | Abre Inicio, busca PowerShell y pulsa Enter. |
-| macOS | Terminal | Pulsa Command + Espacio, escribe Terminal y pulsa Enter. |
-| Linux | Terminal | Busca Terminal en el menú de aplicaciones. |
+| Ejecutar | Ejecutar la aplicación dentro de contenedores y Pods sobre los nodos del clúster. | M2, M3 y M4 |
+| Comunicar | Conducir las solicitudes del cliente hasta una copia preparada de la aplicación. | M5 |
+| Guardar | Conservar los pedidos mediante una base de datos con almacenamiento persistente. | M6 |
 
-Para esta práctica todavía no necesitas instalar Kubernetes, Docker, kubectl ni Git. Tampoco necesitas una cuenta de servicios en la nube o permisos de administrador.
+Un Pod es una unidad de ejecución de Kubernetes que agrupa uno o varios contenedores relacionados. Un nodo es una máquina que aporta recursos para ejecutar los Pods.
 
-## 3. ¿Qué es Kubernetes?
+El plano de control coordina el clúster. Las solicitudes de los clientes siguen el recorrido de red configurado para la aplicación.
 
-Kubernetes es una plataforma de orquestación de contenedores. Ayuda a coordinar dónde se ejecutan las aplicaciones y a mantener el funcionamiento que hemos definido.
+Consulta la [hoja de ruta completa](hoja-de-ruta.md) para conocer las demás capas del curso.
 
-También encontrarás la abreviatura **K8s**. El número 8 representa las ocho letras que existen entre la primera letra y la última de Kubernetes.
+## 5. Ejecución de la práctica — El pedido P-008
 
-```text
-K + ubernete + s
-K +    8     + s
-       K8s
-```
+Abre [practica.md](practica.md) o prepara una hoja en blanco. Esta actividad se realiza sin comandos de terminal.
 
-### El ejemplo del restaurante
+### Paso 1. Dibuja los participantes
 
-Imagina que administras un restaurante y necesitas tres cocineros trabajando para atender los pedidos.
-
-Si uno abandona su puesto, el encargado detecta que falta una persona y busca un reemplazo.
-
-En Kubernetes podemos expresar una necesidad similar indicando que queremos mantener tres réplicas de una aplicación.
-
-| Momento | Estado deseado | Estado observado | Acción |
-|---|---:|---:|---|
-| Funcionamiento normal | 3 | 3 | Mantener y observar. |
-| Una réplica desaparece | 3 | 2 | Solicitar una réplica de reemplazo. |
-| Recuperación completada | 3 | 3 | Continuar observando. |
-
-El proceso de comparar el estado deseado con el observado y actuar para reducir la diferencia se conoce como **reconciliación**.
+Dibuja tres elementos, de izquierda a derecha.
 
 ```text
-          Estado deseado
-            3 réplicas
-                |
-                v
-         +-------------+
-         | Controlador |
-         +-------------+
-                |
-                v
-          Estado observado
-            2 réplicas
-                |
-                v
-       Solicitar reemplazo
-                |
-                v
-            3 réplicas
+[ Cliente / Navegador ]     [ Aplicación ]     [ Base de datos ]
 ```
 
-La recuperación depende de que existan recursos disponibles y de que la aplicación pueda arrancar correctamente. Durante el curso aprenderás a comprobar ambas condiciones.
+### Paso 2. Envía el pedido
 
-## 4. Cómo aprenderemos
+Traza una flecha desde el navegador hacia la aplicación y escribe `Solicitud HTTPS — P-008`.
 
-Seguiremos un método que podrás repetir en cada laboratorio.
+El cliente quiere registrar el pedido número ocho.
 
-1. **Comprender el problema.** Identificar qué necesitamos resolver.
-2. **Construir la solución.** Ejecutar comandos o preparar configuraciones.
-3. **Verificar el resultado.** Comparar lo obtenido con lo esperado.
-4. **Diagnosticar los fallos.** Investigar las causas cuando algo no funciona.
+### Paso 3. Guarda la información
 
-El ejemplo que conectará las distintas capas será una plataforma de pedidos. Un cliente consultará el menú, realizará un pedido y recibirá una confirmación.
+Traza una flecha desde la aplicación hacia la base de datos y escribe `Guardar P-008`.
 
-```text
-Cliente
-   |
-   v
-Entrada de red
-   |
-   v
-Aplicación de pedidos
-   |
-   v
-Base de datos
-   |
-   v
-Confirmación del pedido A-104
+Debajo de la base de datos escribe `Almacenamiento persistente`.
+
+### Paso 4. Confirma la operación
+
+Una vez que la base de datos confirma que se guardó el pedido, dibuja una flecha desde la aplicación hacia el navegador con el texto `Pedido confirmado — P-008`.
+
+### Paso 5. Compara tu dibujo
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente / Navegador
+    participant A as Aplicación
+    participant B as Base de datos
+    C->>A: Solicitud HTTPS — P-008
+    A->>B: Guardar P-008
+    B-->>A: Escritura confirmada — P-008
+    A-->>C: Pedido confirmado — P-008
 ```
 
-A medida que avances, aprenderás a desplegar esta aplicación, conectarla, proteger sus datos, observar su funcionamiento y recuperarla ante incidentes.
+La respuesta de la base de datos representa la confirmación interna de escritura que permite a la aplicación comunicar el resultado al cliente.
 
-## 5. Hoja de ruta completa
+### Paso 6. Simula el reemplazo de la aplicación
 
-El curso está organizado en **15 módulos y 147 episodios**, distribuidos en cinco etapas.
+1. Tacha únicamente el dibujo de la aplicación.
+2. Dibuja una nueva copia en su lugar.
+3. Conserva la base de datos y su almacenamiento persistente.
+4. Imagina que el cliente consulta nuevamente el pedido `P-008`.
+5. Traza el recorrido de lectura hasta la base de datos y el regreso de la respuesta.
 
-### Etapa 1 · Fundamentos — Módulos 1 a 3
+**Resultado esperado:** la nueva copia de la aplicación puede consultar el mismo pedido `P-008` si mantiene acceso a la base de datos que conserva el registro.
 
-| Módulo | Episodios | Tema | Qué aprenderás |
-|---|---|---|---|
-| 1 | 1–7 | Puerta de entrada a Kubernetes | Comprender el vocabulario, preparar el laboratorio local y comprobar que funciona. |
-| 2 | 8–20 | Contenedores, kubectl, Namespaces y Pods | Construir imágenes, ejecutar contenedores, administrar Pods y separar entornos. |
-| 3 | 21–28 | Arquitectura, reconciliación y scheduling | Entender el plano de control, los nodos, etcd y la asignación de Pods a las máquinas. |
+Esta es una simulación en papel. La comprobación con una base de datos real llegará en el módulo 6.
 
-**Estás aquí:** módulo 1, episodio 1.
+## 6. Verificación
 
-### Etapa 2 · Aplicaciones — Módulos 4 a 6
+Responde las siguientes preguntas sin consultar el dibujo de referencia.
 
-| Módulo | Episodios | Tema | Qué aprenderás |
-|---|---|---|---|
-| 4 | 29–40 | Workloads y despliegues seguros | Administrar Deployments, réplicas, configuración, CPU, memoria, comprobaciones de salud y actualizaciones. |
-| 5 | 41–51 | Redes, Services, Gateway API, DNS y HTTPS | Comunicar aplicaciones y publicar servicios para que los clientes puedan acceder a ellos. |
-| 6 | 52–60 | Almacenamiento persistente y StatefulSets | Conservar datos, gestionar volúmenes y recuperar información mediante respaldos. |
-
-### Etapa 3 · Operación — Módulos 7 a 10
-
-| Módulo | Episodios | Tema | Qué aprenderás |
-|---|---|---|---|
-| 7 | 61–72 | Administración profesional de clústeres | Instalar y mantener clústeres con kubeadm, administrar nodos y proteger el estado de etcd. |
-| 8 | 73–82 | Kustomize, Helm, GitOps, CI/CD y operadores | Reutilizar configuraciones, automatizar entregas con Argo CD y desarrollar operadores. |
-| 9 | 83–96 | Observabilidad, rendimiento y autoscaling | Investigar problemas mediante métricas, registros y trazas, además de ajustar la capacidad de las aplicaciones. |
-| 10 | 97–107 | Seguridad y Zero Trust | Aplicar permisos mínimos, RBAC, políticas de red, protección de secretos y controles de admisión. |
-
-### Etapa 4 · Cloud y continuidad — Módulos 11 a 13
-
-| Módulo | Episodios | Tema | Qué aprenderás |
-|---|---|---|---|
-| 11 | 108–113 | Kubernetes gestionado con Terraform | Crear, comprobar y destruir infraestructura de laboratorio en AWS EKS y Google GKE. |
-| 12 | 114–123 | FinOps, Karpenter e Istio | Analizar el consumo, adaptar la capacidad de los nodos, proteger comunicaciones y realizar entregas canary. |
-| 13 | 124–132 | Recuperación ante desastres y multiclúster | Restaurar aplicaciones, medir tiempos de recuperación y conmutar tráfico entre clústeres independientes. |
-
-### Etapa 5 · Consolidación — Módulos 14 y 15
-
-| Módulo | Episodios | Tema | Qué aprenderás |
-|---|---|---|---|
-| 14 | 133–139 | Proyecto profesional de portfolio y operación SRE | Construir la plataforma de pedidos, automatizar su entrega, realizar pruebas de carga, resolver incidentes y defender su arquitectura. |
-| 15 | 140–147 | Preparación CKAD y CKA y cierre profesional | Realizar simulacros independientes, revisar errores, evaluar tu preparación y completar el curso. |
-
-### Puntos de control
-
-Cada punto de control te permitirá comprobar las habilidades adquiridas antes de avanzar.
-
-| Módulo | Episodio | Comprobación principal |
-|---|---:|---|
-| M1 | 7 | Laboratorio local preparado. |
-| M2 | 20 | Administración y recuperación de Pods. |
-| M3 | 28 | Diagnóstico de Pods pendientes de asignación. |
-| M4 | 40 | Despliegue y recuperación de aplicaciones. |
-| M5 | 51 | Publicación de microservicios con DNS y HTTPS. |
-| M6 | 60 | Recuperación de una base de datos persistente. |
-| M7 | 72 | Instalación, mantenimiento y recuperación con kubeadm. |
-| M8 | 82 | Entrega reproducible mediante GitOps. |
-| M9 | 96 | Diagnóstico mediante métricas, registros y trazas. |
-| M10 | 107 | Seguridad y aislamiento entre equipos. |
-| M11 | 113 | Creación y destrucción de infraestructura gestionada. |
-| M12 | 123 | Optimización de costes y entrega canary protegida. |
-| M13 | 132 | Recuperación ante desastres y continuidad multiclúster. |
-| M14 | 139 | Defensa técnica del proyecto profesional. |
-| M15 | 146 | Evaluación final de preparación CKAD y CKA. |
-
-### La recta final del curso
-
-El último módulo incluye dos recorridos de preparación independientes.
-
-- **CKAD:** desarrollo, configuración y despliegue de aplicaciones sobre Kubernetes.
-- **CKA:** administración, operación y diagnóstico de clústeres Kubernetes.
-
-| Episodio | Contenido |
-|---:|---|
-| 140 | Estrategia de preparación e inscripción. |
-| 141 | Preparación de la terminal de examen. |
-| 142 | Simulacro completo CKAD. |
-| 143 | Corrección del simulacro CKAD. |
-| 144 | Simulacro completo CKA. |
-| 145 | Corrección del simulacro CKA. |
-| 146 | Evaluación final de preparación. |
-| 147 | Cierre definitivo del curso y proyección profesional. |
-
-Consulta siempre las condiciones vigentes de las certificaciones en sus páginas oficiales:
-
-- [Certified Kubernetes Application Developer (CKAD) — CNCF](https://www.cncf.io/training/certification/ckad/)
-- [Certified Kubernetes Administrator (CKA) — CNCF](https://www.cncf.io/training/certification/cka/)
-
-## 6. Primera práctica · Ejecuta tu primer comando
-
-### Paso 1. Abre la terminal
-
-Abre PowerShell en Windows o Terminal en macOS o Linux.
-
-Puedes ejecutar el ejercicio desde cualquier carpeta de tu computadora.
-
-### Paso 2. Escribe el comando
-
-Copia exactamente la siguiente línea y pulsa Enter.
-
-```sh
-echo "Mi ruta Kubernetes: 15 modulos, 147 episodios"
-```
-
-El mismo comando funciona en PowerShell, Bash y Zsh.
-
-### Paso 3. Comprueba el resultado
-
-La terminal debe mostrar exactamente este mensaje:
-
-```text
-Mi ruta Kubernetes: 15 modulos, 147 episodios
-```
-
-Observa que el mensaje aparece sin las comillas y sin la palabra `echo`.
-
-Para que coincida con el ejemplo del video, se ha escrito `modulos` sin tilde dentro del comando.
-
-### ¿Qué acaba de ocurrir?
-
-| Elemento | Significado |
-|---|---|
-| `echo` | Instrucción que muestra un texto en la terminal. |
-| Espacio después de `echo` | Separa la instrucción del texto que queremos mostrar. |
-| Comillas dobles | Delimitan el mensaje que entregamos al comando. |
-| Enter | Ejecuta la instrucción. |
-| Texto mostrado | Resultado producido por el comando. |
-
-La diferencia entre entrada y salida queda así:
-
-**Entrada que escribes:**
-
-```sh
-echo "Mi ruta Kubernetes: 15 modulos, 147 episodios"
-```
-
-**Salida que recibes:**
-
-```text
-Mi ruta Kubernetes: 15 modulos, 147 episodios
-```
-
-`echo` reproduce el texto que recibe. Si escribes una cantidad equivocada, también la mostrará. El comando no consulta el temario ni comprueba automáticamente que los números sean correctos.
-
-Para verificar que conoces el recorrido, utiliza el mapa de este README en el siguiente reto.
-
-## 7. Reto de orientación
-
-Imagina que eres responsable de la plataforma de pedidos del restaurante.
-
-Busca en la hoja de ruta el módulo que corresponde a cada situación y anota sus números en el mismo orden.
-
-| Situación | Tu respuesta |
-|---|---|
-| 1. Necesitas publicar la aplicación para que los clientes puedan acceder desde su navegador mediante HTTPS. | Módulo ___ |
-| 2. El clúster ha sufrido un desastre y necesitas restaurar la aplicación y sus datos. | Módulo ___ |
-| 3. Quieres presentar la plataforma de pedidos como proyecto profesional y defender sus decisiones técnicas. | Módulo ___ |
-
-Intenta resolver las tres situaciones antes de desplegar la solución.
-
-<details>
-<summary>Mostrar solución del reto</summary>
-
-| Situación | Respuesta | Explicación |
+| Pregunta | Respuesta esperada | Módulo |
 |---|---|---|
-| Publicar la aplicación | **Módulo 5** | Aprenderás redes, Services, DNS, Gateway API y HTTPS. |
-| Recuperar la aplicación después de un desastre | **Módulo 13** | Practicarás respaldos, restauraciones y continuidad multiclúster. |
-| Presentar el proyecto profesional | **Módulo 14** | Construirás la plataforma de pedidos y defenderás su arquitectura. |
+| ¿Dónde se procesa P-008? | En la aplicación, que se ejecutará dentro de un contenedor en un Pod sobre un nodo. | M2–M4 |
+| ¿Cómo llega P-008 desde el cliente? | Mediante una solicitud por la red, utilizando HTTPS hasta la entrada de la aplicación. | M5 |
+| ¿Dónde debe permanecer P-008 después de reemplazar la aplicación? | En la base de datos respaldada por almacenamiento persistente. | M6 |
 
-La secuencia correcta es:
+### Criterio de éxito
 
-```text
-5, 13, 14
-```
+- [ ] Identifico dónde se ejecuta y procesa la aplicación.
+- [ ] Explico el recorrido de la solicitud y de su confirmación.
+- [ ] Explico por qué el pedido puede permanecer después de reemplazar la aplicación.
 
-</details>
+**Meta alcanzada: 3 de 3 comprobaciones**, manteniendo el identificador `P-008` en la solicitud, el registro y la respuesta.
 
-## 8. Comprobación final
+Si alguna respuesta todavía no está clara, vuelve a dibujar únicamente esa conexión y explica su propósito con tus propias palabras.
 
-Considera completada la práctica cuando puedas marcar las siguientes casillas.
+## 7. Dos hábitos que aplicaremos durante el curso
 
-- [ ] Abrí la terminal de mi computadora.
-- [ ] Ejecuté el comando `echo` indicado.
-- [ ] Obtuve exactamente `Mi ruta Kubernetes: 15 modulos, 147 episodios`.
-- [ ] Distingo la instrucción que escribí de la respuesta que recibí.
-- [ ] Identifiqué correctamente los módulos 5, 13 y 14, en ese orden.
-- [ ] Puedo explicar qué sucede cuando queremos tres réplicas y solamente quedan dos.
+### Comprobar el entorno antes de modificar recursos
 
-**Criterio de éxito de la práctica:** obtener el mensaje esperado en la terminal y resolver correctamente las tres situaciones del reto de orientación.
+Antes de realizar cambios aprenderemos a comprobar el contexto de Kubernetes, el clúster y el Namespace seleccionados. Así evitaremos ejecutar una práctica en el entorno equivocado.
 
-Como comprobación conceptual adicional, intenta completar esta frase con tus propias palabras:
+### Comprobar que los datos se pueden recuperar
 
-> Kubernetes sirve para __________. Cuando el estado deseado es de tres réplicas y solo quedan dos, sus controladores __________.
+El almacenamiento persistente permite conservar información más allá del ciclo de vida de un Pod. También necesitaremos respaldos independientes y pruebas de restauración para afrontar pérdidas de datos.
 
-<details>
-<summary>Consultar un ejemplo de respuesta</summary>
+Una aplicación que responde correctamente hoy todavía puede tener respaldos que nunca se han probado.
 
-Kubernetes sirve para coordinar aplicaciones ejecutadas en contenedores. Cuando el estado deseado es de tres réplicas y solo quedan dos, sus controladores detectan la diferencia y solicitan la creación de una réplica de reemplazo.
+## 8. Cómo utilizaremos los laboratorios del curso
 
-</details>
+Cuando un episodio incluya una práctica técnica, comienza por su README y sigue este orden.
 
-## 9. Si algo no funciona
+1. **Objetivo.** Identifica qué debes ser capaz de demostrar.
+2. **Preparación.** Revisa las herramientas y el entorno necesario.
+3. **Ejecución.** Realiza los pasos indicados y comprende cada comando.
+4. **Verificación.** Compara el resultado observado con el esperado.
+5. **Limpieza.** Retira los recursos del ejercicio y comprueba el estado final.
 
-| Problema | Qué revisar |
-|---|---|
-| La terminal indica que el comando no existe. | Comprueba que escribiste `echo` correctamente y que estás utilizando PowerShell, Bash o Zsh. |
-| El mensaje aparece con comillas. | En Windows, comprueba que utilizas PowerShell. El símbolo del sistema clásico, CMD, puede conservar las comillas. |
-| La terminal espera que sigas escribiendo. | Es posible que falte una comilla de cierre. Pulsa Ctrl + C y vuelve a introducir el comando completo. |
-| El mensaje tiene números o palabras diferentes. | Compara el texto introducido con el comando original. `echo` reproduce lo que escribiste. |
-| Las comillas tienen una apariencia curva. | Sustitúyelas por comillas dobles rectas como las del bloque de código. |
+## 9. Limpieza
 
-## 10. Limpieza del entorno
+Esta práctica no crea contenedores, Pods, clústeres, volúmenes ni recursos en la nube.
 
-Puedes cerrar la terminal al terminar.
+No hay comandos de limpieza de infraestructura que ejecutar. Conserva tu dibujo para compararlo con la arquitectura que construiremos más adelante.
 
-Durante esta práctica:
+Si descargaste el repositorio, puedes mantener la copia local para los próximos episodios. La descarga únicamente ocupa espacio en tu computadora.
 
-- No se han creado archivos de laboratorio.
-- No se han instalado programas.
-- No se han creado contenedores.
-- No se han creado recursos de Kubernetes.
-- No se ha aprovisionado infraestructura en la nube.
+## 10. Tu objetivo personal
 
-No necesitas ejecutar ningún comando de eliminación.
+Antes de continuar, responde estas tres preguntas en tu [hoja de práctica](practica.md).
 
-## 11. Para reflexionar
+1. ¿Qué aplicación te gustaría aprender a desplegar con Kubernetes?
+2. Si tu aplicación deja de responder, ¿qué parte del recorrido revisarías primero y por qué?
+3. ¿Qué habilidad de los 15 módulos te gustaría demostrar al terminar el curso?
 
-- ¿Qué te gustaría ser capaz de construir con Kubernetes?
-- ¿Qué parte de la hoja de ruta te resulta más intimidante y por qué?
-- Si tu aplicación dejara de recibir pedidos, ¿qué componente revisarías primero y por qué?
+## Siguiente episodio
 
-Puedes compartir tus respuestas en los comentarios del video.
+**Episodio 2 — ¿Qué problema real resuelve Kubernetes? (El dolor antes de la solución)**
 
-## 12. Recursos oficiales
+Descubriremos por qué una aplicación puede funcionar en tu computadora y fallar en un servidor, y cómo surge la necesidad de automatizar su operación.
 
-- [Repositorio del curso de ManolitoAprende](https://github.com/slManuel/kubernetes)
-- [Documentación oficial de Kubernetes en español](https://kubernetes.io/es/docs/)
-- [Introducción a Kubernetes](https://kubernetes.io/es/docs/concepts/overview/)
-- [Certificaciones oficiales de CNCF](https://www.cncf.io/training/certification/)
-
----
-
-**Siguiente episodio · #2 — ¿Qué problema real resuelve Kubernetes? (El dolor antes de la solución)**
-
-Descubriremos por qué una aplicación puede funcionar en tu computadora y fallar al ponerla en servicio, y qué problemas aparecen cuando dependemos de reinicios manuales para mantenerla disponible.
-
-**ManolitoAprende · Kubernetes desde cero**
+Síguenos para más contenido como este.
