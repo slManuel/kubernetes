@@ -23,7 +23,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes? — [📂 Recursos del episodio](./episodios/11-cmxsjssf1000a1e5z8pit3tn3)
 - **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run — [📂 Recursos del episodio](./episodios/12-cmxsjssf1000b1e5z7xhrly3u)
 - **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec) — [📂 Recursos del episodio](./episodios/13-cmxsjssf1000c1e5z0dq8p48z)
-- **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations
+- **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations — [📂 Recursos del episodio](./episodios/14-cmxtn1l62000b1eiezxa4ulfs)
 - **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get
 - **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta
 - **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio
