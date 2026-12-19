@@ -19,7 +19,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 
 - **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes — [📂 Recursos del episodio](./episodios/08-cmxtn1l5e00051eiebp5atkab)
 - **Episodio 9:** Domina kubeconfig y los contextos sin ejecutar comandos en el clúster equivocado — [📂 Recursos del episodio](./episodios/09-cmxtn1l5h00071eieb07sbihd)
-- **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción
+- **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción — [📂 Recursos del episodio](./episodios/10-cmxtn1l5l00091eieptmeipub)
 - **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes?
 - **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run
 - **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec)
