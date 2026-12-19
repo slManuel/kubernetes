@@ -155,7 +155,7 @@ Comprueba la versión del cliente, el contexto elegido, la respuesta de la API y
 
 ## 10–12. Provoca, diagnostica y recupera
 
-Desde la carpeta del episodio, abre [fallo-local.yaml](entorno/fallo-local.yaml). Solo contiene una dirección local de prueba, sin credenciales. Usa un puerto local sin servicio. Si ya se usa el puerto 1, cambia únicamente el puerto de esa copia. No exportes KUBECONFIG ni sustituyas tu configuración personal.
+Desde la carpeta del episodio, abre [fallo-local.yaml](entorno/fallo-local.yaml). Apunta a una dirección local de prueba. El valor simulado-sin-acceso es ficticio y evita que kubectl pida un usuario. No proporciona acceso a ningún servicio. Nunca introduzcas credenciales reales. Usa un puerto local sin servicio. Si ya se usa el puerto 1, cambia únicamente el puerto de esa copia. No exportes KUBECONFIG ni sustituyas tu configuración personal.
 
 ```bash
 kubectl --kubeconfig entorno/fallo-local.yaml get nodes

@@ -12,4 +12,4 @@ contexts:
     user: sin-credenciales
 users:
 - name: sin-credenciales
-  user: {}
+  user: {token: "simulado-sin-acceso"}
