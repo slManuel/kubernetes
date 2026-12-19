@@ -1,0 +1,23 @@
+# Ejercicio de diagnóstico: imagen inexistente intencionada en observer.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: checkpoint-web
+  namespace: ckad-m2
+  labels:
+    app: checkpoint
+spec:
+  containers:
+    - name: web
+      image: nginx:alpine
+    - name: observer
+      image: busybox:ckad-m2-inexistente
+      command: ["sh", "-c"]
+      args:
+        - |
+          while true; do
+            if wget -qO- http://127.0.0.1/ >/dev/null; then
+              echo WEB_OK
+            else echo WEB_ERROR; fi
+            sleep 5
+          done
