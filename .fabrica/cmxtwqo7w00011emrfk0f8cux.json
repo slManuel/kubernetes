@@ -1,0 +1,7 @@
+{
+  "README.md": "3c6906615390fd1b4b04ab34bf190430ca954bee",
+  "app/main.py": "a9f62a584b5a6695d980ff89cafeb3a4a2f6580b",
+  "Dockerfile": "d431b73e97cfb7ae0259115259d67169f67cc76b",
+  "build.sh": "c4e4b1ffb5b49db85051d9ee512fdf925f0f2df6",
+  ".dockerignore": "246873fafb011223ea485df3745b3ae2bdda3a7b"
+}
