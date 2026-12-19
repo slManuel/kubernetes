@@ -27,7 +27,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get — [📂 Recursos del episodio](./episodios/15-cmxtn1l66000d1eie8z1b6aec)
 - **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta — [📂 Recursos del episodio](./episodios/16-cmxtn1l6a000f1eiebyrx4jm5)
 - **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio — [📂 Recursos del episodio](./episodios/17-cmxtn1l6d000h1eieu4oug44m)
-- **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars
+- **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars — [📂 Recursos del episodio](./episodios/18-cmxtn1l6g000j1eieanqj63xe)
 - **Episodio 19:** Troubleshooting de Pods: ErrImagePull, ImagePullBackOff y CrashLoopBackOff
 - **Episodio 20:** Checkpoint M2: administra y recupera Pods en el Namespace correcto
 ### Módulo 3: Arquitectura Interna, Reconciliación y Scheduling
