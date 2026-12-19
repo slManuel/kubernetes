@@ -17,7 +17,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 7:** Checkpoint de inicio: comprueba tu laboratorio y recorre la nueva ruta completa — [📂 Recursos del episodio](./episodios/07-cmxtn1l5800031eiehd50yloc)
 ### Módulo 2: Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods
 
-- **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes
+- **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes — [📂 Recursos del episodio](./episodios/08-cmxtn1l5e00051eiebp5atkab)
 - **Episodio 9:** Domina kubeconfig y los contextos sin ejecutar comandos en el clúster equivocado
 - **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción
 - **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes?
