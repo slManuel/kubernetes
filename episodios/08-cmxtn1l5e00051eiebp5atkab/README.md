@@ -1,840 +1,848 @@
-# Episodio 8 · Construye y ejecuta tu primera imagen de contenedor antes de Kubernetes
+# Episodio 8 — Construye tu primera imagen con Docker y ejecútala en Kubernetes
 
-**ManolitoAprende | Kubernetes | Módulo 2**
+**Curso Kubernetes · Módulo 2 · ManolitoAprende**
+
+En este laboratorio construirás una API en Python, crearás una imagen con Docker, ejecutarás dos contenedores locales y transferirás la misma imagen a un clúster de Kubernetes creado con kind.
 
 ## Objetivo
 
-Construir una imagen llamada `manolito-api:v1`, ejecutar una API de Python con Docker y cargar esa misma imagen en un clúster local de Kubernetes creado con kind.
-
-Al finalizar, deberás obtener un estado HTTP 200 y el mismo cuerpo JSON desde dos direcciones diferentes.
-
-| Dirección | Destino |
-|---|---|
-| `http://127.0.0.1:8080/` | Contenedor local de Docker |
-| `http://127.0.0.1:8081/` | Pod de Kubernetes mediante port-forward |
-| `http://127.0.0.1:9090/` | Contenedor del reto práctico |
-
-Respuesta esperada en los tres casos:
+Comprobar que la misma imagen `manolito-api:v1` devuelve HTTP 200 y el mismo documento JSON tanto en Docker como en Kubernetes.
 
 ```json
-{"mensaje":"Hola desde ManolitoAprende","version":"v1"}
+{"mensaje": "Hola desde Manolito", "version": "v1"}
 ```
 
-## 1. Conceptos fundamentales
+Al finalizar podrás distinguir un proceso, una imagen, un contenedor y una máquina virtual, interpretar un Dockerfile y comprobar dónde se ejecuta tu aplicación.
 
-| Concepto | Qué representa en este laboratorio |
-|---|---|
-| Programa | Las instrucciones almacenadas en `app/main.py`. |
-| Proceso | Python ejecutando el servidor HTTP y esperando solicitudes. |
-| Dockerfile | Las instrucciones para construir la imagen. |
-| Imagen | Las capas del sistema de archivos y la configuración necesarias para ejecutar la API. |
-| Contenedor | Una instancia de la imagen con su propio entorno de ejecución y capa de escritura. |
-| Máquina virtual | Un entorno con hardware virtualizado y un sistema operativo invitado con su propio kernel. |
-| Registro | Un servicio que permite almacenar y distribuir imágenes. |
-| Pod | El entorno de Kubernetes que alojará nuestro contenedor. |
+## 1. Abre el laboratorio
 
-Los contenedores Linux convencionales comparten el kernel del sistema Linux donde se ejecutan. Los namespaces de Linux separan determinadas vistas de los procesos y la red. Los cgroups permiten administrar y limitar recursos.
+Utiliza el [repositorio oficial del curso](https://github.com/slManuel/kubernetes) que encontrarás en el enlace de la descripción del episodio.
 
-En macOS y Windows, Docker Desktop normalmente proporciona ese kernel mediante un entorno Linux virtualizado.
-
-El recorrido de nuestra aplicación será el siguiente:
-
-```text
-app/main.py + Dockerfile + build.sh
-                |
-           docker build
-                |
-        manolito-api:v1
-                |
-       +--------+---------+
-       |                  |
-   docker run         kind load
-       |                  |
-   api-local          Nodo de kind
-       |                  |
-   Python :8080       Pod api-curso
-       |                  |
-   Docker -p          port-forward
-       |                  |
-  localhost:8080     localhost:8081
-```
-
-## 2. Requisitos
-
-Utiliza el laboratorio local preparado en el módulo anterior.
-
-- Una terminal Bash en Linux, macOS o WSL.
-- Git para clonar el repositorio.
-- Docker funcionando con contenedores Linux.
-- kind instalado y un clúster local existente.
-- kubectl configurado para acceder al clúster.
-- curl disponible.
-- Puertos locales `8080`, `8081` y `9090` disponibles al comenzar.
-- Acceso al registro de la imagen base si Docker necesita descargarla.
-
-Python se ejecutará dentro del contenedor. No necesitas instalar paquetes de Python en tu computadora.
-
-Consulta las fuentes oficiales para instrucciones de instalación y compatibilidad actualizadas:
-
-- [Docker](https://docs.docker.com/get-started/get-docker/)
-- [kind](https://kind.sigs.k8s.io/docs/user/quick-start/)
-- [kubectl](https://kubernetes.io/docs/tasks/tools/)
-- [curl](https://curl.se/)
-- [Git](https://git-scm.com/downloads)
-
-## 3. Descarga los archivos del episodio
-
-Abre el [repositorio de ManolitoAprende](https://github.com/slManuel/kubernetes) desde el enlace de la descripción del episodio.
-
-Si todavía no lo has clonado, ejecuta:
+Si todavía no tienes el repositorio, ejecuta en Bash:
 
 ```bash
 git clone https://github.com/slManuel/kubernetes.git
-cd kubernetes/episodios/08-cmxtn1l5e00051eiebp5atkab
+cd kubernetes
 ```
 
-Si ya tienes el repositorio, ejecuta desde su raíz:
+Desde la raíz del repositorio, entra en la carpeta del episodio 8:
 
 ```bash
 cd episodios/08-cmxtn1l5e00051eiebp5atkab
+pwd
+ls
+ls app
 ```
 
-Abre el `README.md` de esta carpeta y comprueba su contenido:
-
-```bash
-ls -la
-ls -la app
-```
-
-La estructura del ejercicio es:
+Encontrarás estos archivos:
 
 ```text
 .
 ├── README.md
-├── .dockerignore
 ├── Dockerfile
 ├── build.sh
-└── app
+└── app/
     └── main.py
 ```
 
-Ejecuta los siguientes comandos desde la carpeta que contiene el Dockerfile.
+Ejecuta los comandos de construcción desde esta carpeta. Si Docker indica que no encuentra el Dockerfile, comprueba primero `pwd` y `ls`.
 
-## 4. Comprueba tus herramientas
+## 2. Requisitos y comprobaciones previas
+
+Necesitas las siguientes herramientas:
+
+- Una terminal Bash, por ejemplo en Linux, macOS o WSL en Windows.
+- Git para clonar el repositorio.
+- Docker con el motor iniciado y configurado para contenedores Linux.
+- kind utilizando Docker como proveedor.
+- kubectl configurado para tu clúster local.
+- curl para realizar solicitudes HTTP.
+- Acceso a Internet para descargar las imágenes base si todavía no están disponibles localmente.
+
+No necesitas instalar Python en tu computadora. El intérprete está incluido en la imagen base.
+
+Comprueba las herramientas:
 
 ```bash
 docker version
 kind version
-kind get clusters
 kubectl version --client
 curl --version
 ```
 
-Comprueba que `docker version` muestra las secciones `Client` y `Server`.
+En `docker version` deben aparecer las secciones `Client` y `Server`. Si aparece `Cannot connect to the Docker daemon`, inicia Docker Desktop o el servicio de Docker de tu sistema y repite la comprobación.
 
-En este laboratorio utilizaremos un clúster llamado `kind`. La salida esperada de `kind get clusters` incluye:
+Consulta las instrucciones oficiales de instalación y compatibilidad cuando necesites actualizar alguna herramienta:
+
+- [Docker](https://docs.docker.com/get-started/get-docker/)
+- [kind](https://kind.sigs.k8s.io/docs/user/quick-start/)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
+- [curl](https://curl.se/download.html)
+
+### Identifica tu clúster
+
+```bash
+kind get clusters
+kubectl config current-context
+kubectl get nodes
+```
+
+En la demostración utilizamos un clúster llamado `kind`, cuyo contexto es `kind-kind`. El resultado esperado incluye un nodo como este:
 
 ```text
-kind
+NAME                 STATUS   ROLES           AGE   VERSION
+kind-control-plane   Ready    control-plane   ...   ...
 ```
 
-Comprueba sus nodos:
+Si todavía no tienes ningún clúster de kind, créalo con Docker como proveedor:
 
 ```bash
-kubectl --context kind-kind get nodes
+KIND_EXPERIMENTAL_PROVIDER=docker kind create cluster --name kind
+kubectl config current-context
+kubectl get nodes
 ```
 
-Los nodos deben aparecer en estado `Ready`.
+Si tu clúster tiene otro nombre, sustituye `kind` en los argumentos `--name kind` de este laboratorio. El contexto correspondiente normalmente se llama `kind-` seguido del nombre del clúster.
 
-**Importante:** `kind` es el nombre del clúster y `kind-kind` es el contexto de kubectl correspondiente. Si tu clúster se llama `laboratorio`, sustituye `--name kind` por `--name laboratorio` y `--context kind-kind` por `--context kind-laboratorio` en todos los comandos.
-
-Puedes consultar los contextos disponibles con:
+**Antes de continuar**, confirma que el contexto corresponde a tu laboratorio local y que los nodos están en `Ready`. Si apunta a otro entorno, detente y selecciona el contexto correcto. Para el clúster de la demostración puedes ejecutar:
 
 ```bash
-kubectl config get-contexts
+kubectl config use-context kind-kind
+kubectl get nodes
 ```
 
-Utiliza exclusivamente tu clúster de prácticas. Comprueba también que los nombres `api-local`, `api-alterna`, `api-reto` y `api-curso` estén disponibles antes de crear los recursos.
+Los comandos de Kubernetes utilizarán el namespace del contexto actual. Mantén el mismo contexto y namespace durante toda la práctica.
+
+Comprueba también que los nombres del ejercicio están disponibles:
 
 ```bash
-docker ps -a --filter name=api-
-kubectl --context kind-kind -n default get pods
+docker ps -a --filter name=api-local
+docker ps -a --filter name=api-alt
+kubectl get pod api-demo api-demo-v2 --ignore-not-found
 ```
 
-## 5. Conoce la API
+Si encuentras recursos existentes, identifica su origen antes de continuar. Utiliza los comandos de limpieza únicamente sobre los recursos que hayas creado para este ejercicio.
 
-Abre el código fuente:
+## 3. Comprende qué vas a construir
+
+| Concepto | Ejemplo en este laboratorio |
+|---|---|
+| Proceso | El intérprete ejecutando `python main.py 8080`, con PID, memoria y tiempo de CPU. |
+| Imagen | `manolito-api:v1`, que contiene Python, el código y la configuración de arranque. |
+| Contenedor | Una instancia de la imagen con su propio ciclo de vida y espacio de escritura. |
+| Máquina virtual | Un entorno virtualizado con su propio sistema operativo y kernel. |
+| Pod | La unidad de Kubernetes que alojará nuestro contenedor de prueba. |
+
+Los contenedores Linux comparten el kernel del entorno Linux donde se ejecutan. Docker Desktop puede proporcionar ese entorno mediante una máquina virtual.
+
+El recorrido de nuestra aplicación será el siguiente:
+
+```text
+app/main.py + Dockerfile
+          |
+     docker build
+          |
+   manolito-api:v1
+          |
+          +-- docker run --> api-local --> HTTP 8080
+          |
+          +-- docker run --> api-alt ----> HTTP 9090
+          |
+          +-- kind load --> nodo --> Pod api-demo
+                                        |
+                                  port-forward
+                                        |
+                                    HTTP 8081
+```
+
+## 4. Examina la API en Python
 
 ```bash
 cat app/main.py
 ```
 
-La aplicación utiliza únicamente módulos de la biblioteca estándar de Python.
+La aplicación utiliza exclusivamente la biblioteca estándar de Python.
 
-- `json` convierte el mensaje en JSON.
-- `sys.argv` permite recibir el puerto como argumento.
-- `BaseHTTPRequestHandler` procesa las solicitudes HTTP.
-- `ThreadingHTTPServer` mantiene el servidor escuchando.
+- `json` convierte el diccionario de respuesta en JSON.
+- `sys.argv[1]` recibe el puerto de escucha.
+- `BaseHTTPRequestHandler` permite procesar las solicitudes HTTP.
+- `HTTPServer` mantiene el servidor escuchando.
+- `0.0.0.0` permite recibir conexiones por todas las interfaces IPv4 del contenedor.
 
-El comportamiento esperado es:
+El contrato de la API es el siguiente:
 
-| Solicitud | Resultado |
-|---|---|
-| `GET /` | HTTP 200 y el mensaje JSON de ManolitoAprende |
-| `GET /inexistente` | HTTP 404 |
+| Solicitud | Estado esperado | Contenido |
+|---|---|---|
+| `GET /` | `200 OK` | JSON con el mensaje y la versión `v1` |
+| `GET /otra` | `404 Not Found` | Página de error del servidor HTTP |
 
-El servidor escucha en `0.0.0.0` para aceptar conexiones IPv4 por las interfaces disponibles dentro del contenedor. Su puerto predeterminado es `8080`.
+El mensaje de arranque se imprime inmediatamente gracias a `flush=True`, lo que permite consultarlo mediante los registros de Docker y Kubernetes.
 
-Este servidor es didáctico. La [documentación oficial de http.server](https://docs.python.org/3.12/library/http.server.html) explica sus limitaciones para producción.
+Este servidor utiliza `http.server` con fines educativos. Para una aplicación de producción debes utilizar un servidor apropiado para ese entorno. Consulta la [documentación oficial de http.server](https://docs.python.org/3/library/http.server.html).
 
-## 6. Comprende el Dockerfile
+## 5. Examina el Dockerfile
 
 ```bash
 cat Dockerfile
 ```
 
-```dockerfile
-FROM python:3.12-slim
-WORKDIR /app
-COPY app/main.py ./main.py
-USER 10001:10001
-EXPOSE 8080
-ENTRYPOINT ["python", "main.py"]
-CMD ["8080"]
-```
-
 | Instrucción | Función |
 |---|---|
-| `FROM` | Utiliza la imagen base de Python 3.12 slim. |
-| `WORKDIR` | Establece `/app` como directorio de trabajo dentro de la imagen. |
-| `COPY` | Copia el archivo local `app/main.py` a `/app/main.py`. |
-| `USER` | Configura el UID y GID `10001` para ejecutar la aplicación sin privilegios de root. |
-| `EXPOSE` | Documenta el puerto previsto de la aplicación. |
-| `ENTRYPOINT` | Define Python y el archivo que se ejecutará como programa principal. |
-| `CMD` | Proporciona el argumento predeterminado `8080`. |
+| `FROM python:3.12-slim` | Selecciona una imagen base que incluye Python. |
+| `WORKDIR /app` | Establece el directorio de trabajo dentro de la imagen. |
+| `COPY app/ ./` | Copia el contenido de `app/` en `/app/`. |
+| `USER 10001:10001` | Configura el UID y GID para ejecutar la aplicación sin privilegios de root. |
+| `EXPOSE 8080` | Documenta el puerto predeterminado de la aplicación. |
+| `ENTRYPOINT ["python", "main.py"]` | Define el programa que se ejecutará al arrancar. |
+| `CMD ["8080"]` | Proporciona el argumento predeterminado del puerto. |
 
-Docker combina `ENTRYPOINT` y `CMD` para ejecutar:
+Al combinar `ENTRYPOINT` y `CMD`, Docker ejecutará:
 
 ```text
 python main.py 8080
 ```
 
+El archivo `/app/main.py` debe ser legible por el usuario `10001`. Nuestra API únicamente necesita leer el código y abrir el puerto de escucha.
+
+`EXPOSE` documenta el puerto. Para publicarlo en tu computadora utilizaremos la opción `-p` de `docker run`.
+
 ### Capas y caché
 
-La imagen base aporta capas reutilizables con el entorno Linux y Python. La instrucción `COPY` incorpora el código de la API. Instrucciones como `CMD` y `ENTRYPOINT` establecen configuración sin añadir necesariamente archivos.
+Docker organiza los cambios del sistema de archivos en capas reutilizables. La imagen base proporciona el intérprete y sus archivos. `COPY` incorpora nuestro código.
 
-Cuando cambia `main.py`, Docker puede reutilizar los resultados anteriores que continúen siendo válidos y reconstruir los pasos afectados.
+Instrucciones como `USER`, `ENTRYPOINT` y `CMD` también configuran la imagen mediante metadatos.
 
-El archivo `.dockerignore` limita el contexto de construcción a los archivos necesarios para esta práctica y evita incorporar accidentalmente otros archivos locales.
+Cuando cambias únicamente `main.py`, Docker puede reutilizar los resultados anteriores a `COPY` que tenga almacenados en caché.
 
-## 7. Construye la imagen
+## 6. Construye la imagen
 
-Revisa el script:
-
-```bash
-cat build.sh
-```
-
-Ejecuta:
-
-```bash
-bash build.sh
-```
-
-El comando equivalente es:
+Ejecuta el comando de construcción manual:
 
 ```bash
 docker build -t manolito-api:v1 .
 ```
 
-Solo necesitas ejecutar una de las dos alternativas.
-
 - `-t` asigna el nombre y la etiqueta.
-- `manolito-api` identifica el repositorio local de la imagen.
-- `v1` es la etiqueta seleccionada.
-- `.` indica que el directorio actual es el contexto de construcción.
+- `manolito-api` identifica el repositorio de la imagen.
+- `v1` identifica la etiqueta utilizada en el ejercicio.
+- `.` indica que la carpeta actual es el contexto de construcción.
 
-El script utiliza `set -euo pipefail` para detenerse ante errores y admite una etiqueta opcional. Por ejemplo, `bash build.sh v2` construiría una imagen etiquetada como `manolito-api:v2`.
+Al finalizar, Docker debe haber creado la imagen `manolito-api:v1`.
 
-Cambiar la etiqueta por sí solo conserva el valor `v1` escrito en el código de la API. Para este ejercicio continúa utilizando `manolito-api:v1`.
+### Automatiza la construcción
 
-### Verifica la imagen
+Examina el script incluido:
+
+```bash
+cat build.sh
+```
+
+Ejecútalo con Bash:
+
+```bash
+bash build.sh
+```
+
+El script se detiene ante errores, se coloca en el directorio donde está guardado, construye la imagen y consulta su identificador.
+
+Al final aparecerá un identificador con este formato:
+
+```text
+sha256:...
+```
+
+El valor concreto dependerá de tu construcción.
+
+### Inspecciona la imagen
 
 ```bash
 docker image ls manolito-api
 ```
 
-Debes encontrar el repositorio `manolito-api` con la etiqueta `v1`. El identificador y el tamaño pueden variar.
-
-Inspecciona la configuración:
-
-```bash
-docker image inspect manolito-api:v1 --format '{{.Config.User}} {{json .Config.Entrypoint}} {{json .Config.Cmd}}'
-```
-
-Salida esperada:
+Busca la etiqueta `v1`:
 
 ```text
-10001:10001 ["python","main.py"] ["8080"]
+REPOSITORY     TAG   IMAGE ID   CREATED   SIZE
+manolito-api   v1    ...        ...       ...
 ```
 
-También puedes consultar el historial de construcción:
+Consulta su configuración de ejecución:
 
 ```bash
-docker image history manolito-api:v1
-```
-
-En este punto tienes una imagen disponible. Todavía no has iniciado el proceso de nuestra API.
-
-## 8. Ejecuta la API con Docker
-
-```bash
-docker run -d --name api-local -p 127.0.0.1:8080:8080 manolito-api:v1
-```
-
-Docker devolverá el identificador del contenedor.
-
-| Opción | Significado |
-|---|---|
-| `-d` | Ejecuta el contenedor en segundo plano. |
-| `--name api-local` | Asigna un nombre al contenedor. |
-| `-p` | Publica un puerto del contenedor en el equipo local. |
-| `127.0.0.1` | Restringe la publicación a la interfaz local. |
-| Primer `8080` | Puerto de tu computadora. |
-| Segundo `8080` | Puerto donde escucha Python dentro del contenedor. |
-
-```text
-Tu computadora                   Contenedor
-127.0.0.1:8080  ------------->  0.0.0.0:8080
-```
-
-`EXPOSE 8080` documenta el puerto. La opción `-p` establece la publicación efectiva.
-
-### Comprueba la respuesta HTTP
-
-Cuando el servidor haya iniciado, ejecuta:
-
-```bash
-curl -i http://127.0.0.1:8080/
-```
-
-Entre los encabezados y el cuerpo encontrarás:
-
-```text
-HTTP/1.0 200 OK
-Content-Type: application/json
-
-{"mensaje":"Hola desde ManolitoAprende","version":"v1"}
-```
-
-Se han omitido otros encabezados de la respuesta en este ejemplo.
-
-Comprueba también una ruta inexistente:
-
-```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/inexistente
+docker image inspect manolito-api:v1 \
+  --format '{{.Config.User}} {{.Config.Entrypoint}} {{.Config.Cmd}}'
 ```
 
 Resultado esperado:
 
 ```text
-404
+10001:10001 [python main.py] [8080]
 ```
 
-## 9. Inspecciona el contenedor y su proceso
-
-Consulta el estado del contenedor:
+Puedes consultar también el directorio de trabajo y el historial de construcción:
 
 ```bash
-docker ps --filter name=api-local
+docker image inspect manolito-api:v1 --format '{{.Config.WorkingDir}}'
+docker image history manolito-api:v1
 ```
 
-Busca un estado `Up` y la publicación `127.0.0.1:8080->8080/tcp`.
+El directorio debe ser `/app`.
 
-Consulta los registros:
+### Observa la caché
+
+Sin modificar ningún archivo, vuelve a ejecutar:
+
+```bash
+bash build.sh
+```
+
+Dependiendo del constructor y de la caché disponible, podrás encontrar pasos marcados como `CACHED`.
+
+La construcción también es válida si Docker necesita procesar nuevamente los pasos.
+
+## 7. Ejecuta la API en Docker
+
+Inicia el primer contenedor en segundo plano:
+
+```bash
+docker run -d --name api-local \
+  -p 127.0.0.1:8080:8080 \
+  manolito-api:v1
+```
+
+Docker devolverá el identificador del contenedor.
+
+La publicación `127.0.0.1:8080:8080` se interpreta así:
+
+| Valor | Significado |
+|---|---|
+| `127.0.0.1` | Dirección local de tu computadora. |
+| Primer `8080` | Puerto publicado en tu computadora. |
+| Segundo `8080` | Puerto donde escucha Python dentro del contenedor. |
+
+Comprueba el estado:
+
+```bash
+docker ps -a --filter name=api-local
+```
+
+Debes encontrar `api-local` en estado `Up` y una publicación similar a `127.0.0.1:8080->8080/tcp`.
+
+### Comprueba la respuesta HTTP
+
+Espera a que arranque el servidor y ejecuta:
+
+```bash
+curl -i http://127.0.0.1:8080/
+```
+
+Respuesta esperada, omitiendo las cabeceras variables:
+
+```http
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{"mensaje": "Hola desde Manolito", "version": "v1"}
+```
+
+Comprueba también una ruta inexistente:
+
+```bash
+curl -i http://127.0.0.1:8080/otra
+```
+
+Debes recibir `404 Not Found`.
+
+### Consulta los registros
 
 ```bash
 docker logs api-local
 ```
 
-Deberás encontrar el mensaje de inicio:
+Encontrarás el mensaje de arranque y las solicitudes recibidas. Una salida representativa es:
 
 ```text
 API escuchando en 8080
+... "GET / HTTP/1.1" 200 -
+... "GET /otra HTTP/1.1" 404 -
 ```
 
-También aparecerán las solicitudes HTTP realizadas, con sus códigos de respuesta. La dirección de origen y la fecha pueden variar.
-
-### Comprueba el usuario real
+### Verifica el usuario de ejecución
 
 ```bash
-docker exec api-local id
+docker exec api-local id -u
+docker exec api-local id -g
+docker exec api-local pwd
 ```
 
-Busca estos identificadores:
+Resultados esperados, en orden:
 
 ```text
-uid=10001 gid=10001
+10001
+10001
+/app
 ```
 
-Pueden aparecer grupos adicionales o identificadores sin nombre asociado en `/etc/passwd`.
+Cada `docker exec` inicia un proceso adicional dentro del contenedor existente. El servidor Python continúa atendiendo solicitudes.
 
-### Comprueba el proceso principal
+## 8. Cambia CMD sin reconstruir la imagen
+
+Crea una segunda instancia utilizando la misma imagen y proporciona el argumento `9090` después de la referencia de la imagen:
 
 ```bash
-docker exec api-local python -c "print(open('/proc/1/cmdline','rb').read().replace(b'\x00',b' '))"
+docker run -d --name api-alt \
+  -p 127.0.0.1:9090:9090 \
+  manolito-api:v1 9090
 ```
 
-Salida esperada:
-
-```text
-b'python main.py 8080 '
-```
-
-La forma de lista de `ENTRYPOINT` permite iniciar directamente Python como proceso principal. `docker exec` inicia un proceso adicional para realizar la inspección mientras la API sigue funcionando.
-
-## 10. Sustituye CMD sin reconstruir la imagen
-
-Crea otro contenedor utilizando la misma imagen:
-
-```bash
-docker run -d --name api-alterna -p 127.0.0.1:9090:9090 manolito-api:v1 9090
-```
-
-El argumento `9090` situado después de la imagen sustituye el valor predeterminado de `CMD`. El comando efectivo será:
+El argumento sustituye el valor predeterminado de `CMD`. El programa de arranque se conserva y la orden resultante es:
 
 ```text
 python main.py 9090
 ```
 
-Comprueba el inicio del servidor:
+Cuando haya arrancado, consulta las dos instancias:
 
 ```bash
-docker logs api-alterna
+curl -i http://127.0.0.1:8080/
+curl -i http://127.0.0.1:9090/
+```
+
+Ambas deben responder HTTP 200 con el mismo JSON de la versión `v1`.
+
+Comprueba los argumentos de arranque de cada una:
+
+```bash
+docker inspect api-local --format '{{.Path}} {{.Args}}'
+docker inspect api-alt --format '{{.Path}} {{.Args}}'
 ```
 
 Resultado esperado:
 
 ```text
-API escuchando en 9090
+python [main.py 8080]
+python [main.py 9090]
 ```
 
-Cuando haya iniciado, prueba la API:
+Has creado dos contenedores independientes desde una sola imagen.
+
+## 9. Elimina los contenedores locales y conserva la imagen
 
 ```bash
-curl -i http://127.0.0.1:9090/
-```
-
-Debes recibir HTTP 200 y el mismo JSON con versión `v1`.
-
-Ahora tienes dos contenedores independientes creados desde una imagen común.
-
-```bash
-docker ps --filter name=api-
-```
-
-Detén y elimina únicamente el contenedor alternativo:
-
-```bash
-docker stop api-alterna
-docker rm api-alterna
-```
-
-Comprueba que la imagen permanece disponible y que el primer contenedor continúa funcionando:
-
-```bash
+docker stop api-local api-alt
+docker rm api-local api-alt
 docker image ls manolito-api
+```
+
+Los dos contenedores deben desaparecer y la imagen `manolito-api:v1` debe seguir disponible.
+
+Puedes comprobar que el servidor local ha dejado de responder:
+
+```bash
 curl -i http://127.0.0.1:8080/
 ```
 
-Al eliminar `api-alterna` desaparece su capa de escritura. Las capas de la imagen siguen disponibles para crear otros contenedores.
+En este punto se espera un error de conexión si ningún otro proceso utiliza ese puerto.
 
-Mantén `api-local` en ejecución para compararlo posteriormente con Kubernetes.
+## 10. Comprende el registro de imágenes
 
-## 11. ¿Cómo se comparte una imagen?
+Un registro permite almacenar y distribuir imágenes. `docker push` publica una imagen y `docker pull` permite descargarla.
 
-Un registro permite distribuir imágenes entre equipos. `docker push` publica una imagen y `docker pull` permite descargarla.
-
-Los siguientes comandos son plantillas conceptuales. No los ejecutes durante este laboratorio. Requieren sustituir `REGISTRO` y `USUARIO` por valores reales, disponer de permisos y autenticarse cuando corresponda.
+Una referencia ilustrativa sería:
 
 ```text
-docker tag manolito-api:v1 REGISTRO/USUARIO/manolito-api:v1
-docker push REGISTRO/USUARIO/manolito-api:v1
-docker pull REGISTRO/USUARIO/manolito-api:v1
+registro.example.com/curso/manolito-api:v1
 ```
 
-Una etiqueta como `v1` puede reasignarse si el registro lo permite. Un digest identifica contenido concreto.
+| Parte | Significado |
+|---|---|
+| `registro.example.com` | Registro de imágenes. |
+| `curso/manolito-api` | Repositorio dentro del registro. |
+| `v1` | Etiqueta de la imagen. |
 
-Ejemplos ilustrativos:
+Una etiqueta puede apuntar a contenido diferente con el tiempo. Un digest identifica contenido concreto.
 
-```text
-registro.example/equipo/api:v1
-registro.example/equipo/api@sha256:…
-```
+Para este ejercicio transferiremos la imagen directamente desde Docker hacia kind sin publicar nuestra API en un registro.
 
-El digest del ejemplo está abreviado. El ID local de una imagen y el digest de un manifiesto de registro son identificadores distintos.
+## 11. Carga la imagen en kind
 
-En esta práctica transferiremos la imagen directamente a kind, sin publicar la API en un registro remoto.
+Los nodos de kind tienen su propio almacenamiento de imágenes. Que `docker image ls` muestre nuestra imagen en la computadora no garantiza que el runtime de cada nodo pueda utilizarla.
 
-## 12. Carga la imagen en kind
-
-Docker local y los nodos de kind mantienen almacenes de imágenes separados. Que una imagen aparezca en `docker image ls` no garantiza que Kubernetes pueda ejecutarla.
-
-Comprueba nuevamente el destino:
+Confirma el destino antes de cargarla:
 
 ```bash
 kind get clusters
-kubectl --context kind-kind get nodes
+kubectl config current-context
+kubectl get nodes
 ```
 
-Importa la imagen en los nodos del clúster:
+Carga la imagen en el clúster de la demostración:
 
 ```bash
 kind load docker-image manolito-api:v1 --name kind
 ```
 
-Espera a que el comando termine correctamente. kind puede indicar que está cargando la imagen o que ya está presente en los nodos.
+Si utilizas otro nombre de clúster, sustituye el valor de `--name`.
 
-## 13. Ejecuta la imagen dentro de Kubernetes
+kind indicará que está cargando la imagen o que ya está disponible en los nodos.
 
-Crea un Pod sencillo en el Namespace `default`:
+### Comprueba el almacenamiento del nodo
 
 ```bash
-kubectl --context kind-kind -n default run api-curso --image=manolito-api:v1 --restart=Never --image-pull-policy=Never
+kind get nodes --name kind
+```
+
+En un clúster con un único nodo llamado `kind-control-plane`, ejecuta:
+
+```bash
+docker exec kind-control-plane crictl images | grep manolito-api
+```
+
+Resultado representativo:
+
+```text
+docker.io/library/manolito-api   v1   ...   ...
+```
+
+Si tienes varios nodos, puedes comprobarlos todos con este bloque de Bash:
+
+```bash
+for node in $(kind get nodes --name kind); do
+  echo "Nodo: $node"
+  docker exec "$node" crictl images | grep manolito-api
+done
+```
+
+Debes encontrar `manolito-api` con la etiqueta `v1` en cada nodo del laboratorio.
+
+## 12. Ejecuta la imagen en Kubernetes
+
+Crea un Pod temporal llamado `api-demo`:
+
+```bash
+kubectl run api-demo \
+  --image=manolito-api:v1 \
+  --image-pull-policy=Never \
+  --restart=Never
 ```
 
 Resultado esperado:
 
 ```text
-pod/api-curso created
+pod/api-demo created
 ```
 
-Las opciones utilizadas tienen funciones diferentes:
+Las dos opciones `Never` tienen funciones diferentes:
 
-- `--image=manolito-api:v1` selecciona la imagen construida.
-- `--restart=Never` establece que el contenedor no se reinicie automáticamente después de terminar.
-- `--image-pull-policy=Never` obliga a utilizar la imagen disponible en el nodo y evita descargarla de un registro.
+- `--image-pull-policy=Never` obliga a utilizar la imagen disponible en el nodo y evita descargarla desde un registro.
+- `--restart=Never` indica que el contenedor no debe reiniciarse automáticamente si termina.
 
-Espera un máximo de 90 segundos a que el Pod esté listo:
+El mensaje `created` confirma que Kubernetes aceptó la creación. Ahora espera a que el Pod esté preparado:
 
 ```bash
-kubectl --context kind-kind -n default wait --for=condition=Ready pod/api-curso --timeout=90s
-```
-
-Resultado esperado:
-
-```text
-pod/api-curso condition met
-```
-
-Consulta su estado y sus registros:
-
-```bash
-kubectl --context kind-kind -n default get pod api-curso
-kubectl --context kind-kind -n default logs api-curso
-```
-
-Comprueba los siguientes valores:
-
-| Campo | Resultado esperado |
-|---|---|
-| NAME | `api-curso` |
-| READY | `1/1` |
-| STATUS | `Running` |
-| Mensaje de inicio | `API escuchando en 8080` |
-
-La prueba HTTP del siguiente paso permitirá confirmar que el servidor responde correctamente.
-
-## 14. Accede al Pod mediante port-forward
-
-### Terminal A
-
-Ejecuta:
-
-```bash
-kubectl --context kind-kind -n default port-forward pod/api-curso 8081:8080
-```
-
-Espera a que aparezca una línea como:
-
-```text
-Forwarding from 127.0.0.1:8081 -> 8080
-```
-
-Mantén esta terminal abierta. El reenvío permanecerá activo mientras el comando siga ejecutándose.
-
-El puerto local `8081` evita entrar en conflicto con `api-local`, que continúa utilizando el `8080`.
-
-### Terminal B
-
-Abre otra terminal Bash y realiza ambas solicitudes:
-
-```bash
-curl -i http://127.0.0.1:8080/
-curl -i http://127.0.0.1:8081/
-```
-
-En ambos casos debes obtener HTTP 200 y este cuerpo:
-
-```json
-{"mensaje":"Hola desde ManolitoAprende","version":"v1"}
-```
-
-### Verificación automática de ambos entornos
-
-Ejecuta el siguiente bloque en la terminal B:
-
-```bash
-(
-  set -euo pipefail
-  esperado='{"mensaje":"Hola desde ManolitoAprende","version":"v1"}'
-  for puerto in 8080 8081; do
-    respuesta=$(curl -sS -w '\n%{http_code}' "http://127.0.0.1:${puerto}/")
-    codigo=${respuesta##*$'\n'}
-    cuerpo=${respuesta%$'\n'*}
-    if [[ "$codigo" != "200" || "$cuerpo" != "$esperado" ]]; then
-      printf 'ERROR en el puerto %s: HTTP %s, cuerpo %s\n' "$puerto" "$codigo" "$cuerpo" >&2
-      exit 1
-    fi
-    printf 'OK: puerto %s, HTTP %s, JSON correcto\n' "$puerto" "$codigo"
-  done
-  echo 'Docker y Kubernetes responden con el mismo JSON.'
-)
+kubectl wait --for=condition=Ready pod/api-demo --timeout=60s
+kubectl get pod api-demo
 ```
 
 Salida esperada:
 
 ```text
-OK: puerto 8080, HTTP 200, JSON correcto
-OK: puerto 8081, HTTP 200, JSON correcto
-Docker y Kubernetes responden con el mismo JSON.
+pod/api-demo condition met
+NAME       READY   STATUS    RESTARTS   AGE
+api-demo   1/1     Running   0          ...
 ```
 
-Has ejecutado la misma imagen en Docker y Kubernetes sin modificar el código fuente.
-
-## 15. Diagnóstico de problemas
-
-### Docker muestra el cliente pero no el servidor
-
-Comprueba que Docker Desktop o el servicio de Docker esté iniciado y vuelve a ejecutar:
+Si vence el tiempo de espera, consulta los eventos antes de continuar:
 
 ```bash
-docker version
+kubectl describe pod api-demo
 ```
 
-### La construcción no encuentra main.py
+Si aparece `ErrImageNeverPull`, revisa la etiqueta y comprueba que hayas cargado la imagen en el clúster correcto. Repite la carga si falta y vuelve a consultar el estado.
 
-Verifica que estás en la carpeta correcta y que existe el archivo:
+## 13. Comprueba la API dentro de Kubernetes
+
+### Terminal A — Mantén abierto el reenvío de puertos
 
 ```bash
-pwd
-ls -l Dockerfile build.sh app/main.py
+kubectl port-forward pod/api-demo 8081:8080
 ```
 
-El punto final de `docker build` establece el contexto desde el que Docker obtiene los archivos de `COPY`.
+Salida representativa:
 
-### El puerto ya está ocupado
+```text
+Forwarding from 127.0.0.1:8081 -> 8080
+Forwarding from [::1]:8081 -> 8080
+```
 
-Consulta las publicaciones de los contenedores activos:
+El puerto `8081` pertenece a tu computadora. El puerto `8080` corresponde al servidor dentro del Pod.
+
+Deja esta terminal abierta. Si el puerto local está ocupado, selecciona otro puerto libre y actualiza la dirección utilizada por curl.
+
+### Terminal B — Realiza la petición HTTP
+
+Abre otra terminal Bash en la carpeta del episodio y comprueba que utiliza el mismo contexto de Kubernetes.
 
 ```bash
-docker ps --format 'table {{.Names}}\t{{.Ports}}'
+kubectl config current-context
+curl -i http://127.0.0.1:8081/
 ```
 
-Comprueba también si hay otro proceso local utilizando el puerto. Libera únicamente los recursos que pertenezcan a tu práctica.
+Resultado esperado, omitiendo las cabeceras variables:
 
-### curl devuelve un error de conexión
+```http
+HTTP/1.0 200 OK
+Content-Type: application/json
 
-Espera a que aparezca el mensaje de inicio y revisa los registros:
+{"mensaje": "Hola desde Manolito", "version": "v1"}
+```
+
+Comprueba el origen de la respuesta:
 
 ```bash
-docker ps -a --filter name=api-local
-docker logs api-local
+kubectl logs api-demo
+kubectl get pod api-demo
 ```
 
-Para Kubernetes, comprueba que el Pod esté listo y que la terminal del reenvío continúe abierta:
-
-```bash
-kubectl --context kind-kind -n default get pod api-curso
-kubectl --context kind-kind -n default logs api-curso
-```
-
-### El Pod muestra ErrImageNeverPull
-
-Con la política `Never`, Kubernetes necesita encontrar la imagen en el nodo donde intenta ejecutar el Pod.
-
-Revisa los eventos y la referencia solicitada:
-
-```bash
-kubectl --context kind-kind -n default describe pod api-curso
-kubectl --context kind-kind -n default get pod api-curso -o jsonpath='{.spec.containers[0].image}{"\n"}'
-docker image ls manolito-api
-kind get clusters
-```
-
-La referencia esperada es `manolito-api:v1`.
-
-Si la imagen existe en Docker pero falta en el clúster, vuelve a importarla:
-
-```bash
-kind load docker-image manolito-api:v1 --name kind
-```
-
-Si el Pod del ejercicio se creó con una etiqueta incorrecta o necesitas repetir la prueba desde cero, recréalo después de cargar la imagen correcta:
-
-```bash
-kubectl --context kind-kind -n default delete pod api-curso
-kubectl --context kind-kind -n default run api-curso --image=manolito-api:v1 --restart=Never --image-pull-policy=Never
-kubectl --context kind-kind -n default wait --for=condition=Ready pod/api-curso --timeout=90s
-kubectl --context kind-kind -n default logs api-curso
-```
-
-Si habías iniciado un reenvío hacia el Pod anterior, vuelve a ejecutar el comando de port-forward del apartado 14.
-
-## 16. Reto práctico
-
-Crea un contenedor llamado `api-reto` que cumpla estas condiciones:
-
-- Utiliza la imagen existente `manolito-api:v1`.
-- Publica el puerto `9090` de tu computadora únicamente en `127.0.0.1`.
-- Mantiene Python escuchando en el puerto interno `8080`.
-- Conserva el código fuente y la imagen originales.
-- Devuelve HTTP 200 y el JSON esperado.
-
-Antes de comenzar, asegúrate de haber eliminado `api-alterna` en el apartado 10.
-
-Intenta resolverlo antes de abrir la solución.
-
-<details>
-<summary>Ver solución del reto</summary>
-
-```bash
-docker run -d --name api-reto -p 127.0.0.1:9090:8080 manolito-api:v1
-```
-
-Comprueba el puerto interno:
-
-```bash
-docker logs api-reto
-docker port api-reto 8080/tcp
-```
-
-Resultados esperados, respectivamente:
+Los registros deben incluir:
 
 ```text
 API escuchando en 8080
-127.0.0.1:9090
+... "GET / HTTP/1.1" 200 -
 ```
 
-Prueba la API cuando haya iniciado:
+Los contenedores locales ya fueron eliminados. La solicitud acaba de llegar al proceso Python que se ejecuta dentro del Pod.
+
+### Comparación del resultado
+
+| Entorno | Dirección utilizada | HTTP | Versión |
+|---|---|---|---|
+| Docker, `api-local` | `http://127.0.0.1:8080/` | 200 | `v1` |
+| Docker, `api-alt` | `http://127.0.0.1:9090/` | 200 | `v1` |
+| Kubernetes, `api-demo` | `http://127.0.0.1:8081/` | 200 | `v1` |
+
+El objetivo principal queda cumplido cuando las tres ejecuciones devuelven el mismo mensaje y la misma versión.
+
+## 14. Reto práctico — Ejecuta v1 y v2 simultáneamente
+
+Mantén abierto el reenvío de `api-demo` en la terminal A. Trabaja desde la terminal B, dentro de la carpeta del episodio.
+
+### Paso 1. Modifica la respuesta de la API
+
+Abre `app/main.py` en tu editor y cambia esta línea:
+
+```python
+data = {'mensaje': 'Hola desde Manolito', 'version': 'v1'}
+```
+
+Por esta otra, conservando la indentación original:
+
+```python
+data = {'mensaje': 'Hola desde Manolito', 'version': 'v2'}
+```
+
+Guarda el archivo y verifica el cambio:
 
 ```bash
-curl -i http://127.0.0.1:9090/
+grep "'version'" app/main.py
 ```
 
-Debes obtener HTTP 200 y el cuerpo:
+### Paso 2. Construye una imagen con la nueva etiqueta
+
+```bash
+docker build -t manolito-api:v2 .
+docker image ls manolito-api
+```
+
+Ahora debes encontrar las etiquetas `v1` y `v2`.
+
+El script `build.sh` está preparado para construir `v1`. Durante este reto utiliza el comando manual con `:v2` para conservar la etiqueta anterior.
+
+### Paso 3. Carga v2 en kind
+
+```bash
+kind load docker-image manolito-api:v2 --name kind
+```
+
+### Paso 4. Crea el segundo Pod
+
+```bash
+kubectl run api-demo-v2 \
+  --image=manolito-api:v2 \
+  --image-pull-policy=Never \
+  --restart=Never
+
+kubectl wait --for=condition=Ready pod/api-demo-v2 --timeout=60s
+kubectl get pod api-demo api-demo-v2
+```
+
+Ambos Pods deben aparecer en `Running` y `1/1`.
+
+### Paso 5. Abre un segundo reenvío
+
+En una tercera terminal, la terminal C, ejecuta:
+
+```bash
+kubectl port-forward pod/api-demo-v2 8082:8080
+```
+
+Mantén abiertos los dos reenvíos de puertos.
+
+### Paso 6. Compara las respuestas
+
+Desde la terminal B:
+
+```bash
+curl -s http://127.0.0.1:8081/
+echo
+curl -s http://127.0.0.1:8082/
+echo
+```
+
+Resultado esperado:
 
 ```json
-{"mensaje":"Hola desde ManolitoAprende","version":"v1"}
+{"mensaje": "Hola desde Manolito", "version": "v1"}
+{"mensaje": "Hola desde Manolito", "version": "v2"}
 ```
 
-La publicación `9090:8080` cambia el puerto de acceso desde tu computadora y conserva el argumento predeterminado de Python.
-
-</details>
-
-### Compara las tres ejecuciones de Docker
-
-| Contenedor | Puerto local | Puerto interno | Argumento adicional | Comando efectivo |
-|---|---:|---:|---|---|
-| `api-local` | 8080 | 8080 | Ninguno | `python main.py 8080` |
-| `api-alterna` | 9090 | 9090 | `9090` | `python main.py 9090` |
-| `api-reto` | 9090 | 8080 | Ninguno | `python main.py 8080` |
-
-`api-alterna` y `api-reto` utilizan el mismo puerto local en momentos diferentes.
-
-**Criterio de éxito:** puedes acceder a `http://127.0.0.1:9090/`, recibir HTTP 200 con versión `v1` y demostrar mediante los registros que el servidor sigue escuchando internamente en `8080`.
-
-## 17. Limpia el laboratorio
-
-En la terminal A, presiona `Ctrl+C` para detener el reenvío de puertos.
-
-Elimina el Pod creado durante el ejercicio:
+Puedes comprobar automáticamente los dos cuerpos de respuesta con Bash:
 
 ```bash
-kubectl --context kind-kind -n default delete pod api-curso
+if respuesta_v1=$(curl -fsS http://127.0.0.1:8081/) &&
+   respuesta_v2=$(curl -fsS http://127.0.0.1:8082/) &&
+   [[ "$respuesta_v1" == '{"mensaje": "Hola desde Manolito", "version": "v1"}' ]] &&
+   [[ "$respuesta_v2" == '{"mensaje": "Hola desde Manolito", "version": "v2"}' ]]; then
+  echo 'RETO COMPLETADO: v1 y v2 responden simultáneamente'
+else
+  echo 'Revisa las respuestas, las etiquetas y los reenvíos de puertos' >&2
+fi
 ```
 
-Elimina el contenedor local:
+**Criterio de éxito:** el puerto `8081` sigue devolviendo `v1` mientras el puerto `8082` devuelve `v2`. Ambos Pods permanecen preparados. Modificar el archivo de código local y construir otra imagen conserva la ejecución anterior.
+
+Si ambas respuestas muestran `v1`, comprueba que guardaste el archivo, construiste la etiqueta correcta y cargaste la nueva imagen en kind. Si necesitas repetir el reto, detén el reenvío de la terminal C, elimina únicamente el Pod `api-demo-v2` del ejercicio y repite los pasos desde la construcción.
 
 ```bash
-docker rm -f api-local
+kubectl delete pod api-demo-v2 --ignore-not-found
 ```
 
-Si realizaste el reto, elimina también su contenedor:
+## 15. Diagnóstico rápido
+
+| Síntoma | Qué comprobar |
+|---|---|
+| `Cannot connect to the Docker daemon` | Inicia el motor de Docker y repite `docker version`. |
+| Docker no encuentra el Dockerfile | Ejecuta `pwd`, `ls` y confirma que el comando termina en `.`. |
+| `COPY` falla | Comprueba que existe `app/main.py` dentro del contexto de construcción. |
+| `No such image` | Revisa `docker image ls manolito-api` y la etiqueta utilizada. |
+| El nombre del contenedor ya existe | Revisa `docker ps -a` e identifica la instancia antes de sustituirla. |
+| `curl: (7) Failed to connect` | Comprueba el estado del contenedor, sus registros, el puerto publicado y la escucha en `0.0.0.0`. |
+| El contenedor aparece como `Exited` | Consulta `docker logs api-local` o `docker logs api-alt`. |
+| El UID o GID devuelve `0` | Revisa `USER 10001:10001`, reconstruye la imagen y crea una instancia nueva. |
+| `ErrImageNeverPull` | Comprueba el nombre del clúster, la etiqueta y `crictl images` en el nodo. |
+| `kubectl wait` supera los 60 segundos | Revisa `kubectl describe pod api-demo` y los eventos del Pod. |
+| `address already in use` | Selecciona un puerto local libre y actualiza la dirección de curl. |
+| El reenvío dejó de responder | Comprueba que la terminal de `kubectl port-forward` sigue abierta y que el Pod permanece en ejecución. |
+
+## 16. Limpieza del laboratorio
+
+### Detén los reenvíos
+
+Pulsa `Ctrl+C` en las terminales A y C que mantienen abiertos los reenvíos de puertos.
+
+### Elimina los Pods temporales
+
+Verifica que sigues en el contexto del laboratorio y elimina los Pods que hayas creado:
 
 ```bash
-docker rm -f api-reto
+kubectl config current-context
+kubectl delete pod api-demo api-demo-v2 --ignore-not-found
 ```
 
-Si omitiste la eliminación de `api-alterna` en el apartado 10 y todavía existe, ejecuta:
+La opción `--ignore-not-found` permite ejecutar la limpieza aunque hayas omitido el reto de `v2`.
+
+### Revisa los contenedores locales
+
+Si completaste el paso 9, los contenedores ya quedaron eliminados. Si interrumpiste la práctica antes, comprueba cuáles permanecen:
 
 ```bash
-docker rm -f api-alterna
+docker ps -a --filter name=api-local
+docker ps -a --filter name=api-alt
 ```
 
-Opcionalmente, elimina la imagen local:
+Para retirar únicamente las instancias del ejercicio que todavía existan, ejecuta:
+
+```bash
+for container in api-local api-alt; do
+  if docker container inspect "$container" >/dev/null 2>&1; then
+    docker stop "$container"
+    docker rm "$container"
+  fi
+done
+```
+
+### Elimina las imágenes locales de forma opcional
+
+Si deseas recuperar espacio en Docker:
 
 ```bash
 docker image rm manolito-api:v1
 ```
 
-Si construiste la etiqueta opcional `v2`, también puedes eliminarla:
+Si completaste el reto, puedes eliminar también la segunda imagen:
 
 ```bash
 docker image rm manolito-api:v2
 ```
 
-Comprueba el resultado:
+Si Docker indica que alguna imagen sigue en uso, revisa `docker ps -a` antes de continuar.
+
+Eliminar las imágenes de Docker en tu computadora no elimina automáticamente las copias cargadas en los nodos de kind.
+
+### Restaura el código del ejercicio
+
+Si realizaste el reto, cambia de nuevo el campo `version` de `v2` a `v1` en `app/main.py` para dejar el ejemplo preparado para otra ejecución.
 
 ```bash
-docker ps -a --filter name=api-
-kubectl --context kind-kind -n default get pods
-kubectl --context kind-kind get nodes
+grep "'version'" app/main.py
 ```
 
-Los contenedores del ejercicio y el Pod `api-curso` deben haber desaparecido. Los nodos del clúster deben continuar en estado `Ready`.
+### Comprueba el estado final
 
-La copia importada en kind permanece en los nodos aunque elimines la imagen de Docker local. Conserva el clúster para los siguientes episodios.
+```bash
+kubectl get pod api-demo api-demo-v2 --ignore-not-found
+docker ps -a --filter name=api-local
+docker ps -a --filter name=api-alt
+kubectl get nodes
+```
 
-## 18. Lista de comprobación
+Resultado esperado:
 
-- [ ] Construí `manolito-api:v1` mediante `bash build.sh`.
-- [ ] Inspeccioné `USER`, `ENTRYPOINT` y `CMD`.
-- [ ] Obtuve HTTP 200 en la ruta raíz y HTTP 404 en una ruta inexistente.
-- [ ] Comprobé que Python se ejecuta con UID y GID `10001`.
-- [ ] Identifiqué el proceso principal del contenedor.
-- [ ] Sustituí `CMD` sin reconstruir la imagen.
-- [ ] Importé la imagen en kind.
-- [ ] Ejecuté el Pod con la política de descarga `Never`.
-- [ ] Comparé las respuestas HTTP de Docker y Kubernetes.
-- [ ] Resolví el reto utilizando la publicación `9090:8080`.
-- [ ] Eliminé los recursos del ejercicio y conservé el clúster.
+- No aparecen los Pods `api-demo` ni `api-demo-v2`.
+- Las consultas de Docker no muestran filas de los contenedores del ejercicio.
+- Los nodos del clúster continúan en estado `Ready`.
 
-## 19. Preguntas de repaso
+**Conserva tu clúster de kind.** Lo utilizarás durante los siguientes episodios del módulo.
 
-1. ¿Por qué puedes eliminar un contenedor y volver a ejecutar su imagen sin reconstruirla?
-2. ¿Qué cambiarías para acceder a la API desde el puerto 9090 sin modificar el código ni el puerto interno?
-3. ¿Por qué podría fallar un Pod si la imagen ya existe en el Docker de tu computadora?
+## 17. Comprueba lo aprendido
+
+Intenta responder estas preguntas antes de continuar:
+
+1. ¿Por qué puedes eliminar un contenedor y volver a ejecutar su imagen?
+2. ¿Qué revisarías si Docker muestra el contenedor activo, pero curl no recibe respuesta?
+3. ¿Por qué una imagen disponible en Docker puede faltar en los nodos de kind?
+4. ¿Qué parte de la orden cambia cuando proporcionas `9090` después del nombre de la imagen?
+5. ¿Cómo demostraste que `v1` y `v2` pueden ejecutarse al mismo tiempo?
 
 ## Referencias oficiales
 
-- [Conceptos de imágenes de Docker](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
-- [Referencia del Dockerfile](https://docs.docker.com/reference/dockerfile/)
-- [Contexto de construcción y .dockerignore](https://docs.docker.com/build/concepts/context/)
+- [Referencia de Dockerfile](https://docs.docker.com/reference/dockerfile/)
+- [Caché de construcción de Docker](https://docs.docker.com/build/cache/)
 - [Ejecución de contenedores con Docker](https://docs.docker.com/reference/cli/docker/container/run/)
 - [Carga de imágenes en kind](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster)
 - [Imágenes y políticas de descarga en Kubernetes](https://kubernetes.io/docs/concepts/containers/images/)
 - [Referencia de kubectl run](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_run/)
-- [Referencia de kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/)
+- [Referencia de kubectl wait](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/)
+- [Reenvío de puertos con kubectl](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)
 
-En el episodio 9 aprenderás a identificar los contextos de kubeconfig para comprobar a qué clúster envías tus comandos.
+En el episodio 9 aprenderás a identificar el clúster al que estás conectado y a evitar ejecutar comandos en el entorno equivocado.

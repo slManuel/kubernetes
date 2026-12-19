@@ -1,7 +1,6 @@
 {
-  "README.md": "3c6906615390fd1b4b04ab34bf190430ca954bee",
-  "app/main.py": "a9f62a584b5a6695d980ff89cafeb3a4a2f6580b",
-  "Dockerfile": "d431b73e97cfb7ae0259115259d67169f67cc76b",
-  "build.sh": "c4e4b1ffb5b49db85051d9ee512fdf925f0f2df6",
-  ".dockerignore": "246873fafb011223ea485df3745b3ae2bdda3a7b"
+  "README.md": "ee84a8a9cb8f2caeb901325879a087afa0efdb3a",
+  "app/main.py": "da1c0925709b0fde49a656c50bd8dc312a1d1c32",
+  "Dockerfile": "d2960d5696b477cda577be0762fc95b80d18c5d3",
+  "build.sh": "b7029813b0547ce857f84ed6f25412de5141182b"
 }
