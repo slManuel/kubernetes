@@ -29,7 +29,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio — [📂 Recursos del episodio](./episodios/17-cmxtn1l6d000h1eieu4oug44m)
 - **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars — [📂 Recursos del episodio](./episodios/18-cmxtn1l6g000j1eieanqj63xe)
 - **Episodio 19:** Troubleshooting de Pods: ErrImagePull, ImagePullBackOff y CrashLoopBackOff — [📂 Recursos del episodio](./episodios/19-cmxsjssf1000d1e5zmruuxzsy)
-- **Episodio 20:** Checkpoint M2: administra y recupera Pods en el Namespace correcto
+- **Episodio 20:** Checkpoint M2: administra y recupera Pods en el Namespace correcto — [📂 Recursos del episodio](./episodios/20-cmxsjssf1000e1e5z8m2tqyxo)
 ### Módulo 3: Arquitectura Interna, Reconciliación y Scheduling
 
 - **Episodio 21:** Anatomía del Cluster: Control Plane vs Worker Nodes
