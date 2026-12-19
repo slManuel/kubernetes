@@ -1,5 +1,17 @@
 # Episodio 12 — Crea tu primer Pod con kubectl run y comprueba cómo acceder a NGINX
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Curso Kubernetes · Módulo 2 · ManolitoAprende**
 
 En este laboratorio crearás un Pod llamado `web` con un único contenedor NGINX. Observarás su arranque, inspeccionarás su configuración y comprobarás por qué un Pod puede estar en `Running` y seguir siendo inaccesible desde tu navegador.
@@ -20,7 +32,7 @@ Al finalizar podrás:
 
 Necesitas:
 
-- Un clúster Kubernetes de laboratorio funcionando, por ejemplo Minikube.
+- Un clúster Kubernetes de laboratorio funcionando, Minikube o kind.
 - `kubectl` instalado y configurado para acceder al clúster.
 - Permisos para consultar nodos, administrar Pods en `default`, consultar Services y utilizar `logs`, `exec` y `port-forward`.
 - Acceso desde el nodo a la imagen `nginx:1.27.4`, o la imagen disponible localmente en el nodo.
@@ -57,23 +69,7 @@ Ejecuta en ambas terminales:
 kubectl config current-context
 ```
 
-Salida de ejemplo:
-
-```text
-minikube
-```
-
-Comprueba que ambas apuntan al mismo clúster de laboratorio. Si aparece un contexto inesperado, detente y consulta los contextos disponibles:
-
-```bash
-kubectl config get-contexts
-```
-
-Si tu laboratorio corresponde al contexto `minikube`, puedes seleccionarlo mediante:
-
-```bash
-kubectl config use-context minikube
-```
+Compara el resultado de ambas terminales con la tabla inicial. Si el destino no coincide, no crees recursos.
 
 Vuelve a verificar el contexto en ambas terminales antes de continuar.
 
@@ -89,7 +85,7 @@ Salida ilustrativa:
 
 ```text
 NAME       STATUS   ROLES           AGE   VERSION
-minikube   Ready    control-plane   ...   ...
+laboratorio   Ready    control-plane   ...   ...
 ```
 
 Debe existir un nodo disponible en estado `Ready`. Si recibes un error de conexión, resuelve primero el acceso al clúster.

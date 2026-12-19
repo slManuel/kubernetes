@@ -1,5 +1,17 @@
 # Kubernetes #17 | Ciclo de vida de un Pod, restartPolicy y apagado seguro
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Módulo 2 — Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods**
 
 En este laboratorio de ManolitoAprende experimentarás con un único Pod llamado `ciclo` y un contenedor llamado `tarea`. Modificarás su comportamiento para observar cuándo termina, cuándo vuelve a arrancar y qué ocurre cuando solicitas su eliminación.

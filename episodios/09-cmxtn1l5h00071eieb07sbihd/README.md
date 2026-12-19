@@ -631,3 +631,7 @@ Volverás a la sesión original con sus variables anteriores. El archivo `kubeco
 - [Referencia de kubectl config view](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_view/)
 
 En el siguiente episodio aprenderás a separar entornos mediante Namespaces.
+
+## Vuelta al laboratorio
+
+Tras cerrar la shell hija confirma el contexto original con `kubectl config current-context`. Espera laboratorio para Minikube o kind-laboratorio para kind. No uses los destinos ficticios para el siguiente episodio.

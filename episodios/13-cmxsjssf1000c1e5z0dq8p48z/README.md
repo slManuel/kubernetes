@@ -1,5 +1,17 @@
 # Episodio 13 · El manifiesto YAML en Kubernetes
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Módulo 2 — Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods**
 
 Repositorio oficial de ManolitoAprende: [github.com/slManuel/kubernetes](https://github.com/slManuel/kubernetes).
@@ -53,7 +65,7 @@ Consulta el contexto activo:
 kubectl config current-context
 ```
 
-Confirma que corresponde a tu laboratorio. Por ejemplo, podría aparecer `minikube`.
+Confirma que corresponde a tu laboratorio. Busca `laboratorio` o `kind-laboratorio` según tu elección.
 
 Comprueba que el namespace existe:
 

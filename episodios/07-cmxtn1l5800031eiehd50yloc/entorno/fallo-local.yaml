@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Config
+current-context: fallo-local
+clusters:
+- name: aislado
+  cluster:
+    server: https://127.0.0.1:1
+contexts:
+- name: fallo-local
+  context:
+    cluster: aislado
+    user: sin-credenciales
+users:
+- name: sin-credenciales
+  user: {}

@@ -201,3 +201,5 @@ El simulador no guarda datos, no crea recursos en Kubernetes y no deja procesos 
 ## Siguiente episodio
 
 En el episodio 12 pasaremos del diagrama a la terminal y crearemos nuestro primer Pod mediante `kubectl run`.
+
+En el episodio 8 usamos un Pod como prueba de la imagen. Aquí lo estudiamos como unidad de ejecución antes de construirlo paso a paso en el 12.

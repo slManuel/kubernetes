@@ -2,7 +2,7 @@
 
 **Curso Kubernetes · Módulo 2 · ManolitoAprende**
 
-En este laboratorio construirás una API en Python, crearás una imagen con Docker, ejecutarás dos contenedores locales y transferirás la misma imagen a un clúster de Kubernetes creado con kind.
+En este laboratorio construirás una API en Python, crearás una imagen con Docker, ejecutarás dos contenedores locales y transferirás la misma imagen a un clúster de Kubernetes de Minikube o kind.
 
 ## Objetivo
 
@@ -49,79 +49,27 @@ Ejecuta los comandos de construcción desde esta carpeta. Si Docker indica que n
 
 ## 2. Requisitos y comprobaciones previas
 
-Necesitas las siguientes herramientas:
+Necesitas Docker, kubectl, curl, una terminal Bash y el laboratorio ya verificado. Comprueba `docker version` y `curl --version`.
 
-- Una terminal Bash, por ejemplo en Linux, macOS o WSL en Windows.
-- Git para clonar el repositorio.
-- Docker con el motor iniciado y configurado para contenedores Linux.
-- kind utilizando Docker como proveedor.
-- kubectl configurado para tu clúster local.
-- curl para realizar solicitudes HTTP.
-- Acceso a Internet para descargar las imágenes base si todavía no están disponibles localmente.
+### Antes de empezar · elige una sola ruta
 
-No necesitas instalar Python en tu computadora. El intérprete está incluido en la imagen base.
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
 
-Comprueba las herramientas:
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
 
 ```bash
-docker version
-kind version
 kubectl version --client
-curl --version
-```
-
-En `docker version` deben aparecer las secciones `Client` y `Server`. Si aparece `Cannot connect to the Docker daemon`, inicia Docker Desktop o el servicio de Docker de tu sistema y repite la comprobación.
-
-Consulta las instrucciones oficiales de instalación y compatibilidad cuando necesites actualizar alguna herramienta:
-
-- [Docker](https://docs.docker.com/get-started/get-docker/)
-- [kind](https://kind.sigs.k8s.io/docs/user/quick-start/)
-- [kubectl](https://kubernetes.io/docs/tasks/tools/)
-- [curl](https://curl.se/download.html)
-
-### Identifica tu clúster
-
-```bash
-kind get clusters
 kubectl config current-context
+kubectl cluster-info
 kubectl get nodes
 ```
 
-En la demostración utilizamos un clúster llamado `kind`, cuyo contexto es `kind-kind`. El resultado esperado incluye un nodo como este:
-
-```text
-NAME                 STATUS   ROLES           AGE   VERSION
-kind-control-plane   Ready    control-plane   ...   ...
-```
-
-Si todavía no tienes ningún clúster de kind, créalo con Docker como proveedor:
-
-```bash
-KIND_EXPERIMENTAL_PROVIDER=docker kind create cluster --name kind
-kubectl config current-context
-kubectl get nodes
-```
-
-Si tu clúster tiene otro nombre, sustituye `kind` en los argumentos `--name kind` de este laboratorio. El contexto correspondiente normalmente se llama `kind-` seguido del nombre del clúster.
-
-**Antes de continuar**, confirma que el contexto corresponde a tu laboratorio local y que los nodos están en `Ready`. Si apunta a otro entorno, detente y selecciona el contexto correcto. Para el clúster de la demostración puedes ejecutar:
-
-```bash
-kubectl config use-context kind-kind
-kubectl get nodes
-```
-
-Los comandos de Kubernetes utilizarán el namespace del contexto actual. Mantén el mismo contexto y namespace durante toda la práctica.
-
-Comprueba también que los nombres del ejercicio están disponibles:
-
-```bash
-docker ps -a --filter name=api-local
-docker ps -a --filter name=api-alt
-kubectl get pod api-demo api-demo-v2 --ignore-not-found
-```
-
-Si encuentras recursos existentes, identifica su origen antes de continuar. Utiliza los comandos de limpieza únicamente sobre los recursos que hayas creado para este ejercicio.
+Comprueba la versión del cliente, el contexto elegido, la respuesta de la API y el estado `Ready` de todos los nodos esperados. El nombre de un nodo puede ser distinto del nombre de contexto. Por ejemplo, en kind puede aparecer `laboratorio-control-plane`. No compartas credenciales ni direcciones privadas.
 
 ## 3. Comprende qué vas a construir
 
@@ -148,7 +96,7 @@ app/main.py + Dockerfile
           |
           +-- docker run --> api-alt ----> HTTP 9090
           |
-          +-- kind load --> nodo --> Pod api-demo
+          +-- cargar imagen --> nodo --> Pod api-demo
                                         |
                                   port-forward
                                         |
@@ -462,58 +410,33 @@ registro.example.com/curso/manolito-api:v1
 
 Una etiqueta puede apuntar a contenido diferente con el tiempo. Un digest identifica contenido concreto.
 
-Para este ejercicio transferiremos la imagen directamente desde Docker hacia kind sin publicar nuestra API en un registro.
+Para este ejercicio transferiremos la imagen directamente desde Docker al laboratorio sin publicar nuestra API en un registro.
 
-## 11. Carga la imagen en kind
+## 11. Carga la imagen en tu entorno
 
-Los nodos de kind tienen su propio almacenamiento de imágenes. Que `docker image ls` muestre nuestra imagen en la computadora no garantiza que el runtime de cada nodo pueda utilizarla.
+Que la imagen exista en Docker no garantiza que esté en el almacén del nodo. Ejecuta solo la variante que corresponda.
 
-Confirma el destino antes de cargarla:
-
-```bash
-kind get clusters
-kubectl config current-context
-kubectl get nodes
-```
-
-Carga la imagen en el clúster de la demostración:
+### Minikube
 
 ```bash
-kind load docker-image manolito-api:v1 --name kind
+minikube image load manolito-api:v1 -p laboratorio
+minikube image ls -p laboratorio | grep manolito-api
 ```
 
-Si utilizas otro nombre de clúster, sustituye el valor de `--name`.
+### kind
 
-kind indicará que está cargando la imagen o que ya está disponible en los nodos.
-
-### Comprueba el almacenamiento del nodo
+El argumento --name recibe el nombre del clúster, no el del contexto.
 
 ```bash
-kind get nodes --name kind
-```
-
-En un clúster con un único nodo llamado `kind-control-plane`, ejecuta:
-
-```bash
-docker exec kind-control-plane crictl images | grep manolito-api
-```
-
-Resultado representativo:
-
-```text
-docker.io/library/manolito-api   v1   ...   ...
-```
-
-Si tienes varios nodos, puedes comprobarlos todos con este bloque de Bash:
-
-```bash
-for node in $(kind get nodes --name kind); do
-  echo "Nodo: $node"
+kind load docker-image manolito-api:v1 --name laboratorio
+kind get nodes --name laboratorio
+for node in $(kind get nodes --name laboratorio); do
+  echo "$node"
   docker exec "$node" crictl images | grep manolito-api
 done
 ```
 
-Debes encontrar `manolito-api` con la etiqueta `v1` en cada nodo del laboratorio.
+Comprueba la etiqueta v1 en todos los nodos. Si falta, revisa el nombre y repite la carga de tu ruta. A partir de aquí ambos caminos usan el mismo Pod.
 
 ## 12. Ejecuta la imagen en Kubernetes
 
@@ -658,11 +581,15 @@ Ahora debes encontrar las etiquetas `v1` y `v2`.
 
 El script `build.sh` está preparado para construir `v1`. Durante este reto utiliza el comando manual con `:v2` para conservar la etiqueta anterior.
 
-### Paso 3. Carga v2 en kind
+### Paso 3. Carga v2
+
+Elige una sola línea y vuelve a comprobar la etiqueta con el procedimiento del paso 11.
 
 ```bash
-kind load docker-image manolito-api:v2 --name kind
+minikube image load manolito-api:v2 -p laboratorio   # Minikube
+kind load docker-image manolito-api:v2 --name laboratorio   # kind
 ```
+
 
 ### Paso 4. Crea el segundo Pod
 
@@ -721,7 +648,7 @@ fi
 
 **Criterio de éxito:** el puerto `8081` sigue devolviendo `v1` mientras el puerto `8082` devuelve `v2`. Ambos Pods permanecen preparados. Modificar el archivo de código local y construir otra imagen conserva la ejecución anterior.
 
-Si ambas respuestas muestran `v1`, comprueba que guardaste el archivo, construiste la etiqueta correcta y cargaste la nueva imagen en kind. Si necesitas repetir el reto, detén el reenvío de la terminal C, elimina únicamente el Pod `api-demo-v2` del ejercicio y repite los pasos desde la construcción.
+Si ambas respuestas muestran `v1`, comprueba que guardaste el archivo, construiste la etiqueta correcta y cargaste la nueva imagen en tu clúster. Si necesitas repetir el reto, detén el reenvío de la terminal C, elimina únicamente el Pod `api-demo-v2` del ejercicio y repite los pasos desde la construcción.
 
 ```bash
 kubectl delete pod api-demo-v2 --ignore-not-found
@@ -797,7 +724,7 @@ docker image rm manolito-api:v2
 
 Si Docker indica que alguna imagen sigue en uso, revisa `docker ps -a` antes de continuar.
 
-Eliminar las imágenes de Docker en tu computadora no elimina automáticamente las copias cargadas en los nodos de kind.
+Eliminar las imágenes de Docker en tu computadora no elimina automáticamente las copias cargadas en los nodos del laboratorio.
 
 ### Restaura el código del ejercicio
 
@@ -822,7 +749,7 @@ Resultado esperado:
 - Las consultas de Docker no muestran filas de los contenedores del ejercicio.
 - Los nodos del clúster continúan en estado `Ready`.
 
-**Conserva tu clúster de kind.** Lo utilizarás durante los siguientes episodios del módulo.
+**Conserva tu clúster del laboratorio.** Lo utilizarás durante los siguientes episodios del módulo.
 
 ## 17. Comprueba lo aprendido
 
@@ -830,7 +757,7 @@ Intenta responder estas preguntas antes de continuar:
 
 1. ¿Por qué puedes eliminar un contenedor y volver a ejecutar su imagen?
 2. ¿Qué revisarías si Docker muestra el contenedor activo, pero curl no recibe respuesta?
-3. ¿Por qué una imagen disponible en Docker puede faltar en los nodos de kind?
+3. ¿Por qué una imagen disponible en Docker puede faltar en los nodos del laboratorio?
 4. ¿Qué parte de la orden cambia cuando proporcionas `9090` después del nombre de la imagen?
 5. ¿Cómo demostraste que `v1` y `v2` pueden ejecutarse al mismo tiempo?
 
@@ -839,10 +766,12 @@ Intenta responder estas preguntas antes de continuar:
 - [Referencia de Dockerfile](https://docs.docker.com/reference/dockerfile/)
 - [Caché de construcción de Docker](https://docs.docker.com/build/cache/)
 - [Ejecución de contenedores con Docker](https://docs.docker.com/reference/cli/docker/container/run/)
-- [Carga de imágenes en kind](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster)
+- [Carga de imágenes en tu clúster](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster)
 - [Imágenes y políticas de descarga en Kubernetes](https://kubernetes.io/docs/concepts/containers/images/)
 - [Referencia de kubectl run](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_run/)
 - [Referencia de kubectl wait](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/)
 - [Reenvío de puertos con kubectl](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)
 
 En el episodio 9 aprenderás a identificar el clúster al que estás conectado y a evitar ejecutar comandos en el entorno equivocado.
+
+- [Minikube · imágenes](https://minikube.sigs.k8s.io/docs/commands/image/)

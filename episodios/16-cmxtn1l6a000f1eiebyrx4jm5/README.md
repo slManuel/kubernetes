@@ -1,5 +1,17 @@
 # Kubernetes #16 | Encuentra todos los Pods de una aplicación con una etiqueta
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Módulo 2 · Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods**
 
 ## Objetivo
@@ -202,3 +214,15 @@ No se requiere limpieza adicional. Todas las consultas de este episodio son de l
 - [Etiquetas y selectores de Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
 - [Referencia de kubectl get](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/)
 - [Namespaces de Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
+
+## Si ya limpiaste el episodio anterior
+
+Una salida vacía es válida cuando no hay coincidencias. Para reproducir el ejemplo, usa solo un laboratorio aislado y comprueba que los namespaces desarrollo y pruebas no existen. Si ya existen, no los modifiques. Crea cada pareja únicamente si se creó su namespace.
+
+```bash
+kubectl create namespace desarrollo && kubectl run frontend-a -n desarrollo --image=nginx:1.27.5 --labels=app=web
+kubectl create namespace pruebas && kubectl run frontend-b -n pruebas --image=nginx:1.27.5 --labels=app=web
+kubectl get pods -A -l app=web --show-labels
+```
+
+Busca frontend-a y frontend-b. Pueden aparecer otros resultados con la misma etiqueta. Elimina únicamente los Pods de esta práctica y los namespaces que acabas de crear si siguen siendo exclusivos de la prueba.

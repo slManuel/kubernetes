@@ -4,18 +4,11 @@
 
 Aprende a organizar una rutina semanal de estudio y a utilizar tu laboratorio local de Kubernetes sin contratar infraestructura en la nube.
 
-## Objetivos
+ > **Actualización para quienes vienen del video original.** Si ves el perfil predeterminado minikube, conserva el laboratorio del episodio 5 y sigue la tabla. No hace falta crear otro perfil.
 
-Al finalizar esta práctica podrás:
+## Objetivo
 
-- Distribuir cinco horas de estudio en cuatro sesiones semanales.
-- Comprobar el estado de tu clúster local de Minikube.
-- Iniciar el laboratorio cuando esté detenido.
-- Verificar la comunicación con la API de Kubernetes mediante `kubectl`.
-- Detener el clúster conservando su estado.
-- Registrar los resultados y errores para la siguiente sesión.
-
-**Meta observable:** completar el ciclo de inicio, comprobación, consulta y detención del laboratorio, dejando constancia de los resultados en tu libreta de estudio.
+Organiza cinco horas de estudio, comprueba tu laboratorio local y registra una evidencia sin aprovisionar infraestructura de nube.
 
 ## 1. Material del episodio
 
@@ -38,27 +31,16 @@ Esta carpeta contiene los siguientes archivos:
 
 Puedes editar las plantillas con cualquier editor de texto o utilizar una libreta física.
 
-## 2. Requisitos
+### Antes de empezar · elige una sola ruta
 
-Utilizaremos el entorno preparado en el episodio anterior.
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
 
-- Docker Desktop en funcionamiento, o Docker Engine local en Linux.
-- Minikube instalado con el perfil predeterminado `minikube` configurado para utilizar Docker.
-- `kubectl` instalado y disponible desde la terminal.
-- Una terminal en Windows, macOS o Linux.
-- Recursos locales suficientes para ejecutar el laboratorio.
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
 
-Para la primera descarga de imágenes o componentes puede ser necesaria una conexión a Internet.
-
-Si instalaste Kind en el episodio anterior, puedes conservarlo. La demostración de este episodio utiliza Minikube y sus comandos de administración son específicos de esa herramienta.
-
-Consulta la documentación oficial para conocer los requisitos y procedimientos de instalación vigentes:
-
-- [Minikube — Getting Started](https://minikube.sigs.k8s.io/docs/start/)
-- [Minikube — Docker driver](https://minikube.sigs.k8s.io/docs/drivers/docker/)
-- [Docker Desktop](https://docs.docker.com/desktop/)
-- [Instalación de kubectl](https://kubernetes.io/docs/tasks/tools/)
-- [Kind — Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/)
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
 
 ## 3. Organiza tus cinco horas semanales
 
@@ -151,255 +133,42 @@ Para completar este episodio puedes continuar directamente con el laboratorio lo
 
 ## 5. Laboratorio práctico
 
-**Duración propuesta:** 10 minutos de preparación y 50 minutos de práctica durante la sesión del miércoles.
+Primero comprueba que `docker version` devuelve las secciones Client y Server. Si el motor está detenido, arráncalo. Sigue solo la consulta local de tu columna.
 
-Ejecuta los comandos individualmente y observa la salida de cada uno. Los ejemplos de terminal son orientativos y pueden variar según tu sistema y las versiones instaladas.
-
-### Paso 1. Preparar Docker
-
-Abre Docker Desktop y espera hasta que el motor esté funcionando. Si utilizas Docker Engine en Linux, comprueba que el servicio local esté activo.
-
-Abre una terminal y prepara tu [libreta de estudio](libreta-estudio.md).
-
-La demostración utiliza el perfil predeterminado `minikube` del episodio anterior y el contexto local del mismo nombre.
-
-### Paso 2. Consultar el estado del laboratorio
-
-Ejecuta:
+- **Minikube.** Si el perfil está detenido, usa `minikube start -p laboratorio --driver=docker` y confirma el estado con `minikube status -p laboratorio`.
+- **kind.** Verifica que `kind get clusters` incluye `laboratorio`. Si no existe, revisa la creación del episodio 5. No lo elimines para detenerlo.
 
 ```bash
-minikube status
+kubectl version --client
+kubectl config current-context
+kubectl cluster-info
+kubectl get nodes
 ```
 
-Ejemplo de un laboratorio activo:
+Comprueba la versión del cliente, el contexto elegido, la respuesta de la API y el estado `Ready` de todos los nodos esperados. El nombre de un nodo puede ser distinto del nombre de contexto. Por ejemplo, en kind puede aparecer `laboratorio-control-plane`. No compartas credenciales ni direcciones privadas.
 
-```text
-minikube
-type: Control Plane
-host: Running
-kubelet: Running
-apiserver: Running
-kubeconfig: Configured
-```
+## 6. Si falla la consulta
 
-Interpreta los valores principales:
-
-| Campo | Resultado esperado | Significado |
-|---|---|---|
-| `host` | `Running` | El entorno que aloja el nodo está activo. |
-| `kubelet` | `Running` | El agente del nodo está funcionando. |
-| `apiserver` | `Running` | El servidor de la API está activo. |
-| `kubeconfig` | `Configured` | La configuración de acceso está preparada. |
-
-Si el laboratorio está detenido, puedes encontrar una salida similar a esta:
-
-```text
-minikube
-type: Control Plane
-host: Stopped
-```
-
-- Si los tres componentes aparecen como `Running`, continúa con el paso 4.
-- Si el perfil está detenido, continúa con el paso 3.
-- Si el perfil no existe, revisa la preparación del entorno del episodio anterior antes de continuar.
-
-### Paso 3. Iniciar el clúster si está detenido
-
-Ejecuta:
-
-```bash
-minikube start
-```
-
-Espera a que finalice el arranque. La salida y el tiempo necesario pueden variar.
-
-Vuelve a consultar el estado:
-
-```bash
-minikube status
-```
-
-Resultado esperado:
-
-```text
-minikube
-type: Control Plane
-host: Running
-kubelet: Running
-apiserver: Running
-kubeconfig: Configured
-```
-
-Antes de avanzar, comprueba que `host`, `kubelet` y `apiserver` estén activos.
-
-Si el arranque falla, conserva el mensaje completo y revisa que Docker esté funcionando.
-
-### Paso 4. Comprobar la comunicación con Kubernetes
-
-Ejecuta:
-
-```bash
-kubectl cluster-info --context=minikube
-```
-
-Ejemplo de respuesta satisfactoria:
-
-```text
-Kubernetes control plane is running at https://127.0.0.1:32769
-```
-
-Pueden aparecer líneas adicionales. La dirección y el puerto de tu laboratorio pueden ser diferentes.
-
-El parámetro `--context=minikube` indica a `kubectl` que utilice expresamente el contexto `minikube` configurado para este laboratorio. Así evitamos depender del contexto seleccionado anteriormente en la terminal.
-
-**¿Qué acabas de comprobar?**
-
-1. Minikube informó que los componentes locales están activos.
-2. `kubectl` utilizó la configuración del contexto indicado.
-3. La API de Kubernetes respondió a las consultas HTTPS.
-4. La terminal mostró la dirección del plano de control.
-
-Una respuesta satisfactoria confirma que puedes comunicarte con la API del clúster. Guarda la línea correspondiente en tu libreta.
-
-### Paso 5. Detener el laboratorio y liberar recursos
-
-Al finalizar la práctica, ejecuta:
-
-```bash
-minikube stop
-```
-
-Espera a que termine la operación y comprueba el resultado:
-
-```bash
-minikube status
-```
-
-Busca el siguiente estado:
-
-```text
-minikube
-type: Control Plane
-host: Stopped
-```
-
-El comando `minikube stop` detiene el clúster y conserva su estado para retomarlo posteriormente. Puede permanecer almacenamiento ocupado por el laboratorio.
-
-Cuando el clúster está detenido, `minikube status` puede devolver un código de salida distinto de cero. Para esta comprobación, verifica que aparezca `host: Stopped`.
-
-Si todavía aparece `Running`, revisa la salida de `minikube stop` y deja la comprobación de apagado pendiente hasta resolverla.
-
-**Limpieza completada:** el host está detenido y el perfil se conserva para la próxima sesión. Este ejercicio no requiere eliminar el clúster ni borrar recursos de Kubernetes.
-
-## 6. Resolución de problemas
-
-### Aparece `connection refused`
-
-Ejemplo de error abreviado:
-
-```text
-connection refused
-```
-
-La conexión con el destino indicado fue rechazada. Una posible causa es que el clúster local esté detenido.
-
-1. Comprueba que Docker esté funcionando.
-2. Consulta el estado del laboratorio.
-
-```bash
-minikube status
-```
-
-3. Si aparece `host: Stopped`, inicia el clúster.
-
-```bash
-minikube start
-```
-
-4. Espera a que finalice y verifica los componentes.
-
-```bash
-minikube status
-```
-
-5. Cuando estén activos, repite la consulta.
-
-```bash
-kubectl cluster-info --context=minikube
-```
-
-6. Si Kubernetes responde correctamente, registra la recuperación y completa la limpieza del paso 5.
-
-Si el error persiste, guarda el mensaje completo, el comando que lo produjo y el estado observado. Si el laboratorio quedó activo, intenta detenerlo al finalizar la sesión.
-
-### Otros problemas frecuentes
-
-| Situación | Qué revisar |
+| Síntoma | Siguiente comprobación |
 |---|---|
-| `minikube start` falla | Comprueba que Docker esté funcionando y conserva el error exacto. |
-| El perfil `minikube` no existe | Revisa la configuración del laboratorio del episodio anterior. |
-| `kubectl` no encuentra el contexto `minikube` | Comprueba que estás utilizando el entorno y la configuración preparados para este perfil. |
-| `apiserver` todavía no está activo | Espera a que termine el arranque y vuelve a consultar el estado. |
-| El puerto es diferente al del ejemplo | Es normal que la dirección o el puerto varíen. Comprueba que la consulta termine correctamente. |
-| El host continúa en `Running` después de detenerlo | Revisa el mensaje de `minikube stop` y vuelve a comprobar el estado. |
+| No aparece Server | Revisa el motor de Docker y sus permisos. |
+| No existe el contexto | Verifica el perfil o clúster del E5 y tu kubeconfig. |
+| La API no responde | Comprueba que el destino es el correcto y que el laboratorio está en marcha. |
+| El nodo aparece NotReady | Revisa `kubectl describe node NOMBRE` y los eventos del nodo. |
 
-No reinstales las herramientas antes de identificar en qué paso aparece el problema.
+## 7. Diario de estudio
 
-## 7. Registrar lo aprendido
+Registra fecha, herramienta, contexto, comando, salida esperada, resultado y siguiente paso. Ejemplo: «Miércoles · kind · kind-laboratorio · kubectl get nodes · un nodo Ready · repetir el viernes».
 
-Abre [libreta-estudio.md](libreta-estudio.md) y completa una entrada por sesión.
+## 8. Reto
 
-Ejemplo de una práctica satisfactoria:
-
-| Campo | Registro de ejemplo |
-|---|---|
-| Objetivo | Comprobar el laboratorio local. |
-| Acción | `kubectl cluster-info --context=minikube` |
-| Resultado | La API respondió y mostró la dirección HTTPS del plano de control. |
-| Pendiente | Repetir el ejercicio sin consultar la guía. |
-| Apagado | Confirmado mediante `host: Stopped`. |
-
-Si aparece un error, registra el mensaje completo en tu libreta privada. Antes de compartirlo públicamente, elimina cualquier credencial, token o dato sensible que pudiera contener.
-
-## 8. Reto semanal
-
-El sábado, intenta realizar el ejercicio sin consultar los pasos anteriores.
-
-1. Prepara Docker.
-2. Consulta el estado inicial del laboratorio.
-3. Inicia el clúster si está detenido.
-4. Comprueba el estado de sus componentes.
-5. Consulta Kubernetes utilizando expresamente el contexto local.
-6. Explica el significado de la respuesta.
-7. Detén el laboratorio.
-8. Verifica el apagado y registra los resultados.
-
-### Criterios de éxito
-
-Marca cada elemento únicamente después de comprobarlo.
-
-- [ ] Reservé los 300 minutos de estudio semanal.
-- [ ] Puedo explicar la función de Docker, Minikube y kubectl.
-- [ ] Inicié el laboratorio local desde un estado detenido.
-- [ ] Comprobé `host: Running`.
-- [ ] Comprobé `kubelet: Running`.
-- [ ] Comprobé `apiserver: Running`.
-- [ ] Ejecuté `kubectl cluster-info --context=minikube` correctamente.
-- [ ] Identifiqué la dirección del plano de control y expliqué qué demuestra la respuesta.
-- [ ] Detuve el laboratorio y confirmé `host: Stopped`.
-- [ ] Registré los resultados y los pendientes.
-- [ ] Repetí el ciclo completo sin copiar las instrucciones.
-- [ ] Realicé la práctica sin crear infraestructura cloud.
-
-**Práctica superada:** puedes completar el ciclo por tu cuenta, explicar las comprobaciones y demostrar mediante tu registro que el laboratorio quedó detenido.
+Repite las cuatro comprobaciones en otra sesión. Explica qué prueba cada una. Puedes pausar Minikube con `minikube stop -p laboratorio` y recuperar ese mismo perfil antes de seguir. En kind conserva el clúster. El objetivo es volver al mismo entorno.
 
 ## 9. Preguntas de reflexión
 
-1. ¿Qué días reservarías para completar tus cinco horas semanales?
-2. ¿Cómo comprobarías que estás practicando en tu clúster local?
-3. ¿Qué harías si una práctica consume toda la sesión sin funcionar?
-
-Puedes compartir tus respuestas en los comentarios del episodio.
+1. ¿Cómo repartirás tus cinco horas entre estudiar, practicar, corregir y demostrar?
+2. ¿Por qué la versión del cliente no demuestra conectividad?
+3. ¿Qué dato guardarás para evitar seleccionar otro laboratorio?
 
 ## Documentación oficial
 

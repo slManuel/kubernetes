@@ -1,5 +1,17 @@
 # Episodio 19 — Troubleshooting de Pods en Kubernetes
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Curso Kubernetes · Módulo 2 · ManolitoAprende**
 
 ## Objetivo
@@ -12,7 +24,7 @@ Al finalizar, deberás demostrar que el Pod `web` permanece en `Running`, muestr
 
 Necesitas:
 
-- Un clúster Kubernetes de laboratorio operativo, por ejemplo Minikube.
+- Un clúster Kubernetes de laboratorio operativo, Minikube o kind.
 - `kubectl` instalado y configurado para acceder al clúster.
 - Un nodo disponible para ejecutar el Pod y con acceso al registro de imágenes de Docker Hub.
 - Permisos para administrar el Namespace del laboratorio, crear y eliminar Pods, consultar eventos y registros y ejecutar comandos dentro del contenedor.
@@ -48,10 +60,10 @@ kubectl get nodes
 Ejemplo de salida en Minikube:
 
 ```text
-minikube
+laboratorio
 
 NAME       STATUS   ROLES
-minikube   Ready    control-plane
+laboratorio   Ready    control-plane
 ```
 
 Confirma que el contexto corresponde a tu laboratorio y que tienes un nodo `Ready` donde se pueda programar el Pod. Si el contexto es incorrecto o el nodo está en `NotReady`, corrige el entorno antes de continuar.

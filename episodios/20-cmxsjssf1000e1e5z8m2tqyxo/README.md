@@ -1,5 +1,17 @@
 # Kubernetes #20 — Checkpoint M2: administra y recupera Pods en el Namespace correcto
 
+### Antes de empezar · elige una sola ruta
+
+Sigue con el entorno del [episodio 5](../05-montaje-de-entorno-local-kubernetes-pa/README.md). No necesitas instalar las dos herramientas.
+
+| Herramienta | Perfil o clúster | Contexto de kubectl | Consulta local |
+|---|---|---|---|
+| Minikube | `laboratorio` | `laboratorio` | `minikube status -p laboratorio` |
+| kind | `laboratorio` | `kind-laboratorio` | `kind get clusters` |
+
+Ejecuta `kubectl config get-contexts` y `kubectl config current-context`. Si el destino no es el laboratorio que reconoces, detente. No ejecutes prácticas contra producción. Comprueba la configuración antes de seleccionar el contexto de tu ruta con `kubectl config use-context laboratorio` o `kubectl config use-context kind-laboratorio`. A partir de aquí los comandos de kubectl son comunes.
+
+
 **Módulo 2 · Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods**
 
 ## Objetivo
@@ -300,7 +312,7 @@ kubectl config get-contexts
 Identifica el nombre real de tu contexto de laboratorio. En el siguiente bloque sustituye `laboratorio` si corresponde.
 
 ```bash
-CTX=laboratorio
+CTX=laboratorio  # Para kind usa CTX=kind-laboratorio
 kubectl config use-context "$CTX"
 kubectl config current-context
 ```
