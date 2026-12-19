@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-lab
+  namespace: lab18
+spec:
+  restartPolicy: Always
+  volumes:
+    - name: contenido
+      emptyDir: {}
+  initContainers:
+    - name: preparar
+      image: busybox:1.36
+      command: ["sh", "-ec"]
+      args:
+        - |
+          until [ -f /datos/permiso ]; do
+            echo 'esperando permiso'
+            sleep 5
+          done
+          echo '<h1>Hola Kubernetes</h1>' > /datos/index.html
+          test -s /datos/index.html
+          echo 'contenido listo'
+      volumeMounts:
+        - name: contenido
+          mountPath: /datos
+  containers:
+    - name: web
+      image: busybox:1.36
+      command: ["httpd"]
+      args: ["-f", "-p", "8080", "-h", "/www"]
+      ports:
+        - containerPort: 8080
+      volumeMounts:
+        - name: contenido
+          mountPath: /www
+          readOnly: true
+    - name: observador
+      image: busybox:1.36
+      command: ["sh", "-c"]
+      args:
+        - |
+          while true; do
+            cat /lectura/index.html
+            sleep 10
+          done
+      volumeMounts:
+        - name: contenido
+          mountPath: /lectura
+          readOnly: true
