@@ -1,0 +1,59 @@
+# Episodio 14 - Labels, Selectors y Annotations
+# Aplicar con: kubectl apply -n lab14 -f labels.yaml
+# Los cuatro Pods utilizan la misma imagen.
+# version y env representan clasificaciones del laboratorio.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pagos-a
+  labels:
+    app: pagos
+    version: v1
+    env: prod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pagos-b
+  labels:
+    app: pagos
+    version: v2
+    env: prod
+  annotations:
+    owner: plataforma
+    git-revision: "a1b2c3d"
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pagos-c
+  labels:
+    app: pagos
+    version: v2
+    env: dev
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-a
+  labels:
+    app: web
+    version: v2
+    env: prod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
