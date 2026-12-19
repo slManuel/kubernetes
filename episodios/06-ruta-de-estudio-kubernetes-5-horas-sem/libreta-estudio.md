@@ -2,6 +2,8 @@
 
 **ManolitoAprende · Episodio 6**
 
+[Elige tu ruta en la guía](README.md). Comprueba el contexto antes de consultar la API. Con Minikube se espera `laboratorio` y con kind se espera `kind-laboratorio`. Si no coincide, detente. En Minikube puedes pausar el perfil laboratorio y reanudarlo después. En kind conserva el clúster laboratorio para la siguiente sesión.
+
 Utiliza esta libreta para conservar las evidencias de cada sesión. Duplica la plantilla de registro cuando necesites una nueva entrada.
 
 ## 1. Pregunta de la semana
@@ -15,7 +17,7 @@ Utiliza esta libreta para conservar las evidencias de cada sesión. Duplica la p
 - Duración real: _________________________________________
 - Sistema operativo: _____________________________________
 - Herramientas utilizadas: _______________________________
-- Perfil de Minikube utilizado: __________________________
+- Herramienta y nombre del laboratorio __________________
 - Contexto de kubectl utilizado: _________________________
 
 ### Objetivo
@@ -50,10 +52,10 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-### Confirmación de apagado
+### Cierre de sesión
 
-- [ ] Ejecuté la detención del laboratorio.
-- [ ] Comprobé que el host aparece detenido.
+- [ ] He registrado el contexto verificado.
+- [ ] He anotado si el entorno está activo o pausado.
 
 Salida observada:
 
@@ -67,16 +69,16 @@ Completa la columna de resultados con tus propias observaciones. Los valores esp
 
 | Comprobación | Comando | Resultado esperado | Resultado observado |
 |---|---|---|---|
-| Estado inicial | `minikube status` | Estado actual del perfil | |
-| Arranque, si corresponde | `minikube start` | Arranque finalizado correctamente | |
-| Estado del host | `minikube status` | `host: Running` | |
-| Estado del kubelet | `minikube status` | `kubelet: Running` | |
-| Estado de la API | `minikube status` | `apiserver: Running` | |
-| Comunicación con Kubernetes | `kubectl cluster-info --context=minikube` | Dirección HTTPS del plano de control | |
-| Detención | `minikube stop` | Operación finalizada correctamente | |
-| Verificación final | `minikube status` | `host: Stopped` | |
+| Minikube | `minikube status -p laboratorio` | Perfil laboratorio | |
+| Solo si está detenido | `minikube start -p laboratorio` | Perfil activo | |
+| kind | `kind get clusters` | Incluye laboratorio | |
+| Contexto | `kubectl config current-context` | laboratorio o kind-laboratorio según la ruta | |
+| API | `kubectl cluster-info` | Dirección del plano de control | |
+| Nodos | `kubectl get nodes` | Todos Ready | |
+| Pausa opcional solo en Minikube | `minikube stop -p laboratorio` | Perfil detenido | |
+| Continuación en kind | `kind get clusters` | Conserva laboratorio | |
 
-Si el laboratorio ya estaba activo al comenzar, registra el arranque como no aplicable en esa sesión. En el reto final, comienza con el laboratorio detenido para demostrar el ciclo completo.
+Completa solo tu ruta y las filas comunes. Si necesitas el laboratorio en la siguiente práctica, comprueba su disponibilidad antes de continuar.
 
 ## 4. Registro de errores
 
@@ -86,7 +88,7 @@ Completa este apartado únicamente si encuentras un problema. Conserva el mensaj
 - Paso del README: _______________________________________
 - Acción que estaba realizando: __________________________
 - Estado de Docker: ______________________________________
-- Estado observado en Minikube: __________________________
+- Estado del laboratorio __________________________
 
 ### Comando que produjo el error
 
@@ -107,8 +109,8 @@ ____________________________________________________________
 ### Comprobaciones realizadas
 
 - [ ] Revisé que Docker estuviera funcionando.
-- [ ] Consulté el estado de Minikube.
-- [ ] Inicié el laboratorio si estaba detenido.
+- [ ] Consulté el estado de mi ruta.
+- [ ] Comprobé el contexto esperado.
 - [ ] Esperé a que los componentes estuvieran activos.
 - [ ] Repetí la consulta al contexto local.
 - [ ] Registré el resultado del nuevo intento.
@@ -143,10 +145,10 @@ Este ejemplo es ilustrativo. Sustitúyelo por tus propios resultados en la plant
 | Campo | Ejemplo |
 |---|---|
 | Objetivo | Comprobar el laboratorio local. |
-| Acción | `kubectl cluster-info --context=minikube` |
+| Acción | `kubectl cluster-info` tras comprobar el contexto |
 | Resultado | API accesible. La terminal mostró la dirección HTTPS del plano de control. |
 | Pendiente | Repetir el ejercicio sin consultar el README. |
-| Apagado | Confirmado mediante `host: Stopped`. |
+| Cierre | Laboratorio conservado para otra sesión. |
 
 ### Ejemplo de evidencia de comunicación
 
@@ -156,33 +158,25 @@ Kubernetes control plane is running at https://127.0.0.1:32769
 
 La dirección y el puerto pueden variar según el entorno.
 
-### Ejemplo de evidencia de apagado
-
-```text
-minikube
-type: Control Plane
-host: Stopped
-```
-
 ## 6. Explicación con mis propias palabras
 
 ### ¿Qué función cumple Docker en este laboratorio?
 
 ____________________________________________________________
 
-### ¿Qué administra Minikube?
+### ¿Qué administra mi herramienta local?
 
 ____________________________________________________________
 
-### ¿Qué demuestra el comando `minikube status`?
+### ¿Qué comprueba el comando de estado de mi ruta?
 
 ____________________________________________________________
 
-### ¿Qué demuestra una respuesta satisfactoria de `kubectl cluster-info --context=minikube`?
+### ¿Qué demuestra una respuesta satisfactoria de `kubectl cluster-info`?
 
 ____________________________________________________________
 
-### ¿Por qué utilizo `--context=minikube`?
+### ¿Qué contexto espero y cómo evito operar en otro entorno?
 
 ____________________________________________________________
 
@@ -204,19 +198,19 @@ ____________________________________________________________
 |---|:---:|:---:|:---:|
 | Preparar Docker | [ ] | [ ] | [ ] |
 | Consultar el estado inicial | [ ] | [ ] | [ ] |
-| Iniciar Minikube | [ ] | [ ] | [ ] |
+| Verificar el contexto | [ ] | [ ] | [ ] |
 | Reconocer los componentes activos | [ ] | [ ] | [ ] |
 | Consultar la API local | [ ] | [ ] | [ ] |
 | Interpretar la respuesta | [ ] | [ ] | [ ] |
-| Detener el laboratorio | [ ] | [ ] | [ ] |
-| Confirmar el apagado | [ ] | [ ] | [ ] |
+| Registrar el estado final | [ ] | [ ] | [ ] |
+| Explicar cómo retomar la práctica | [ ] | [ ] | [ ] |
 | Registrar resultados | [ ] | [ ] | [ ] |
 
 **Resultado de la semana:**
 
 - [ ] Completé el ciclo sin consultar la guía.
 - [ ] Puedo explicar cada comprobación a otra persona.
-- [ ] Dejé el laboratorio detenido y documentado.
+- [ ] Conservé el entorno y documenté el resultado.
 - [ ] No creé infraestructura en la nube.
 
 **Lo más importante que aprendí:**

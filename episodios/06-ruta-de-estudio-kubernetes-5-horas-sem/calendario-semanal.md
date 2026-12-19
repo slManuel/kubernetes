@@ -2,6 +2,8 @@
 
 **ManolitoAprende · Episodio 6**
 
+[Elige tu ruta en la guía](README.md). Comprueba el contexto antes de consultar la API. Con Minikube se espera `laboratorio` y con kind se espera `kind-laboratorio`. Si no coincide, detente. En Minikube puedes pausar el perfil laboratorio y reanudarlo después. En kind conserva el clúster laboratorio para la siguiente sesión.
+
 Copia esta plantilla al comenzar cada semana. Reserva los horarios en tu calendario habitual y completa los minutos reales después de cada sesión.
 
 ## Plan de la semana
@@ -15,7 +17,7 @@ Copia esta plantilla al comenzar cada semana. Reserva los horarios en tu calenda
 
 ### Objetivo sugerido para el episodio 6
 
-Comprobar que mi laboratorio local funciona, consultar la API de Kubernetes y detener el clúster conservando su estado.
+Comprobar mi laboratorio, consultar la API de Kubernetes y conservar el entorno para el siguiente ejercicio.
 
 **Pregunta guía:** ¿cómo puedo comprobar que mi laboratorio local de Kubernetes funciona?
 
@@ -38,7 +40,7 @@ Comprobar que mi laboratorio local funciona, consultar la API de Kubernetes y de
 - [ ] Escribir la pregunta de la semana antes de empezar.
 - [ ] Estudiar el contenido del episodio.
 - [ ] Identificar dónde se ejecuta el laboratorio.
-- [ ] Comprender la función de Docker, Minikube y kubectl.
+- [ ] Explicar la función de Docker, kubectl y la herramienta elegida.
 - [ ] Identificar cómo evitar el aprovisionamiento de infraestructura cloud.
 
 ### Organización de ideas — 20 minutos
@@ -68,13 +70,13 @@ ____________________________________________________________
 
 ### Laboratorio — 50 minutos
 
-- [ ] Consultar el estado inicial de Minikube.
-- [ ] Iniciar el clúster si está detenido.
-- [ ] Comprobar el estado de los componentes.
+- [ ] Ejecutar `minikube status -p laboratorio` o `kind get clusters`.
+- [ ] Si el perfil de Minikube está detenido, reanudarlo con `minikube start -p laboratorio`.
+- [ ] Confirmar el destino con `kubectl config current-context`.
 - [ ] Consultar la API de Kubernetes mediante el contexto local.
 - [ ] Interpretar la respuesta.
-- [ ] Detener el clúster.
-- [ ] Confirmar el apagado.
+- [ ] Confirmar que los nodos están Ready.
+- [ ] Registrar el estado final de mi ruta.
 - [ ] Registrar resultados y dificultades.
 
 **Resultado principal:**
@@ -97,9 +99,9 @@ ____________________________________________________________
 ### Repetición sin guía — 30 minutos
 
 - [ ] Ocultar las instrucciones del README.
-- [ ] Intentar iniciar y comprobar el laboratorio de memoria.
+- [ ] Comprobar el laboratorio de memoria.
 - [ ] Consultar Kubernetes utilizando el contexto local.
-- [ ] Detener el laboratorio y comprobar el apagado.
+- [ ] Registrar cómo retomar la práctica.
 - [ ] Anotar los pasos que todavía necesito consultar.
 
 **Dificultad que resolví o debo retomar:**
@@ -114,12 +116,12 @@ ____________________________________________________________
 
 ### Ejercicio completo — 90 minutos
 
-- [ ] Comenzar con el laboratorio detenido.
-- [ ] Iniciar el clúster y comprobar sus componentes.
+- [ ] Identificar mi ruta y el estado inicial.
+- [ ] Verificar el contexto y comprobar los componentes.
 - [ ] Consultar la API de Kubernetes.
 - [ ] Explicar por qué utilizo un contexto explícito.
 - [ ] Explicar la diferencia entre comprobar el estado local y consultar la API.
-- [ ] Detener el clúster y verificar el resultado.
+- [ ] Conservar el laboratorio y documentar su estado.
 - [ ] Repetir el ciclo sin copiar los pasos.
 
 ### Revisión — 30 minutos
@@ -163,7 +165,7 @@ Si solo dispones de 240 minutos, ajusta la meta. Conserva un pendiente concreto 
 
 - [ ] Registré el tiempo realmente utilizado.
 - [ ] Puedo explicar qué aprendí.
-- [ ] Dejé el laboratorio detenido.
+- [ ] Sé cómo retomar mi laboratorio.
 - [ ] Guardé las evidencias en mi libreta.
 - [ ] Identifiqué el siguiente paso de estudio.
 
