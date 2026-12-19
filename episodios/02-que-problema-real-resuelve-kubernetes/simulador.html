@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La tienda de las 03:00 · Kubernetes · Episodio 2</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071322;
+      --panel: #0d2034;
+      --line: #29445e;
+      --text: #edf6ff;
+      --muted: #a8bfd4;
+      --cyan: #5bdafa;
+      --mint: #65e7b8;
+      --orange: #ffc078;
+      --coral: #ff8a88;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: linear-gradient(#94caff07 1px, transparent 1px), linear-gradient(90deg, #94caff07 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font: 16px/1.55 'Fira Sans', system-ui, sans-serif;
+    }
+    main { width: min(1100px, 94%); margin: auto; padding: 32px 0 48px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15; letter-spacing: -.035em; margin: 10px 0; }
+    h2 { font-size: 1.12rem; margin-bottom: 12px; }
+    h3 { font-size: 1rem; }
+    code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .eyebrow { color: var(--cyan); font-size: .8rem; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
+    .muted, small { color: var(--muted); }
+    .good { color: var(--mint); }
+    .warn { color: var(--orange); }
+    .bad { color: var(--coral); }
+    .cyan { color: var(--cyan); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 16px; }
+    button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 15px;
+      background: #16314b;
+      color: var(--text);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { border-color: var(--cyan); filter: brightness(1.12); }
+    button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    button:disabled { opacity: .43; cursor: not-allowed; }
+    button.primary { background: var(--cyan); color: #062137; border-color: var(--cyan); }
+    button.danger { color: var(--coral); border-color: #854d55; background: #331e30; }
+    [hidden] { display: none !important; }
+    .notice { border-left: 4px solid var(--cyan); background: #10283e; padding: 14px 18px; margin-bottom: 20px; }
+    .notice.success { border-color: var(--mint); background: #0d322e; }
+    .notice.attention { border-color: var(--orange); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .metric { padding: 15px 18px; border-right: 1px solid var(--line); }
+    .metric:last-child { border: 0; }
+    .metric span { display: block; font-size: .85rem; color: var(--muted); }
+    .metric strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+    .cluster { margin: 24px 0; border: 1px dashed #42617b; border-radius: 12px; padding: 18px; background: #071626b8; }
+    .controller, .service { margin: auto; text-align: center; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 14px; }
+    .controller { max-width: 540px; border-color: #38798e; }
+    .service { max-width: 580px; }
+    .route { text-align: center; padding: 10px 0; color: var(--cyan); font-size: .9rem; }
+    .nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .node { background: var(--panel); padding: 14px; border: 1px solid var(--line); border-radius: 10px; min-height: 175px; }
+    .node.offline { background: #271c2b; border-color: #754955; }
+    .node-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .pod { border: 1px solid #347d70; background: #0e302f; padding: 12px; border-radius: 7px; margin-top: 12px; }
+    .pod.starting { border-color: #997349; background: #352b21; }
+    .pod strong, .pod small { display: block; }
+    .empty { color: var(--muted); margin-top: 20px; font-size: .9rem; }
+    .pending { border: 1px dashed var(--orange); padding: 12px; color: var(--orange); margin-top: 14px; border-radius: 7px; }
+    #endpoints { overflow-wrap: anywhere; }
+    .request { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+    .bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+    .console { min-width: 0; background: #040e19; border: 1px solid var(--line); padding: 16px; border-radius: 10px; }
+    pre { margin: 0; overflow-x: auto; font-size: .83rem; line-height: 1.75; }
+    #events { margin: 0; padding-left: 24px; max-height: 270px; overflow-y: auto; font-size: .9rem; }
+    #events li { margin-bottom: 8px; padding-left: 4px; }
+    .extra { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    footer { margin-top: 28px; font-size: .87rem; color: var(--muted); }
+    @media (max-width: 760px) {
+      .nodes, .bottom { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .node { min-height: 0; }
+      .cluster { padding: 12px; }
+      .toolbar button { flex: 1 1 170px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">ManolitoAprende · Kubernetes · Episodio 02</p>
+      <h1>La tienda de las 03:00</h1>
+      <p class="muted">Simulación local de recuperación de réplicas. Observa cómo Kubernetes intenta mantener tres copias de la tienda.</p>
+    </header>
+
+    <noscript>Activa JavaScript en tu navegador para utilizar la simulación.</noscript>
+
+    <div class="toolbar" aria-label="Controles de la práctica principal">
+      <button id="remove" class="danger">Eliminar tienda-b</button>
+      <button id="resume" class="primary" disabled>Continuar recuperación</button>
+      <button id="reset">Restablecer</button>
+    </div>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <section class="metrics" aria-label="Estado del Deployment tienda">
+      <div class="metric"><span>Deseadas</span><strong id="desired">3</strong></div>
+      <div class="metric"><span>Disponibles</span><strong id="available" class="good">3</strong></div>
+      <div class="metric"><span>READY</span><strong id="ready" class="good">3/3</strong></div>
+      <div class="metric"><span>Nodos activos</span><strong id="active">3/3</strong></div>
+    </section>
+
+    <section class="cluster" aria-label="Arquitectura simulada de la tienda">
+      <div class="controller">
+        <h2 class="cyan">Deployment · tienda</h2>
+        <p class="mono">tienda:v1 · replicas: 3</p>
+        <small id="control">Observar → Comparar → Actuar</small>
+      </div>
+      <div class="route">↓ Gestión de réplicas mediante ReplicaSet ↓</div>
+      <div class="nodes" id="nodes"></div>
+      <div id="pending" class="pending" hidden></div>
+      <div class="route">↑ HTTP interno hacia destinos preparados ↑</div>
+      <div class="service">
+        <h2>Service · <span class="cyan">tienda</span></h2>
+        <p id="endpoints" class="mono good"></p>
+        <small id="endpointCount"></small>
+      </div>
+      <div class="route">↑ Entrada pública · HTTPS → HTTP ↑</div>
+      <div class="request">
+        <button id="request" class="primary">Enviar GET /</button>
+        <output id="response" class="mono muted" aria-live="polite">Esperando solicitud de prueba</output>
+      </div>
+    </section>
+
+    <div class="bottom">
+      <section class="console">
+        <h2>Terminal simulada</h2>
+        <pre class="cyan">$ kubectl get deployment tienda -w</pre>
+        <pre id="terminal" tabindex="0" aria-label="Historial del Deployment"></pre>
+        <p><small>La opción -w mantiene la observación activa. En una terminal real, Ctrl+C la detiene.</small></p>
+      </section>
+      <section class="console">
+        <h2>Registro de eventos</h2>
+        <ol id="events" aria-live="polite"></ol>
+      </section>
+    </div>
+
+    <section class="extra">
+      <h2>Reto adicional · El servidor completo deja de responder</h2>
+      <p class="muted">Prueba qué ocurre cuando los nodos restantes no tienen CPU suficiente para otra réplica. Restablece la simulación antes de comenzar este escenario.</p>
+      <div class="toolbar">
+        <button id="loseNode" class="danger">Perder nodo A sin capacidad libre</button>
+        <button id="capacity" class="primary" disabled>Añadir capacidad</button>
+      </div>
+    </section>
+
+    <footer>
+      Los nombres, las respuestas HTTP y los tiempos son ilustrativos. Esta página no administra un clúster real. La selección de destinos se representa por turnos para facilitar la observación. Kubernetes puede utilizar otros mecanismos de distribución.
+    </footer>
+  </main>
+
+  <script>
+    'use strict';
+    const element = id => document.getElementById(id);
+    const desired = 3;
+    const nodeNames = ['A', 'B', 'C'];
+    let pods = [];
+    let nodes = {};
+    let phase = 'initial';
+    let scenario = 'pod';
+    let timers = [];
+    let history = [];
+    let cursor = 0;
+    let generation = 0;
+
+    function newPod(name, node, status = 'Running', ready = true) {
+      return { name, node, status, ready };
+    }
+
+    function availablePods() {
+      return pods.filter(pod => pod.ready && pod.node && nodes[pod.node].online);
+    }
+
+    function log(message, tone = '') {
+      const item = document.createElement('li');
+      item.textContent = message;
+      item.className = tone;
+      element('events').appendChild(item);
+      element('events').scrollTop = element('events').scrollHeight;
+    }
+
+    function notice(message, tone = '') {
+      element('notice').textContent = message;
+      element('notice').className = 'notice ' + tone;
+    }
+
+    function clearResponse() {
+      element('response').textContent = 'Esperando solicitud de prueba';
+      element('response').className = 'mono muted';
+    }
+
+    function schedule(delay, action) {
+      const currentGeneration = generation;
+      const timer = window.setTimeout(() => {
+        if (generation === currentGeneration) action();
+      }, delay);
+      timers.push(timer);
+    }
+
+    function updateTerminal(readyCount) {
+      const updated = pods.length;
+      const age = phase === 'initial' ? '10m' : '11m';
+      const row = 'tienda   ' + String(readyCount + '/' + desired).padEnd(8) +
+        String(updated).padEnd(13) + String(readyCount).padEnd(12) + age;
+      if (history[history.length - 1] !== row) history.push(row);
+      element('terminal').textContent = 'NAME     READY   UP-TO-DATE   AVAILABLE   AGE\n' + history.join('\n');
+    }
+
+    function render() {
+      const available = availablePods();
+      const count = available.length;
+      const active = nodeNames.filter(name => nodes[name].online).length;
+      element('desired').textContent = desired;
+      element('available').textContent = count;
+      element('available').className = count === desired ? 'good' : 'warn';
+      element('ready').textContent = count + '/' + desired;
+      element('ready').className = count === desired ? 'good' : 'warn';
+      element('active').textContent = active + '/3';
+      element('active').className = active === 3 ? 'good' : 'warn';
+      element('control').textContent = count === desired
+        ? 'Estado deseado alcanzado · Observación continua'
+        : 'Observar → Comparar → Actuar · Falta una réplica disponible';
+
+      element('nodes').replaceChildren();
+      for (const name of nodeNames) {
+        const node = nodes[name];
+        const assigned = pods.filter(pod => pod.node === name);
+        const article = document.createElement('article');
+        article.className = 'node' + (node.online ? '' : ' offline');
+        const header = document.createElement('div');
+        header.className = 'node-header';
+        const title = document.createElement('h3');
+        title.textContent = 'Nodo ' + name;
+        const state = document.createElement('strong');
+        state.className = node.online ? 'good' : 'bad';
+        state.textContent = node.online ? 'Ready' : 'NotReady';
+        header.append(title, state);
+        article.appendChild(header);
+        const capacity = document.createElement('small');
+        capacity.textContent = !node.online ? 'Servidor sin respuesta' :
+          node.free ? 'Capacidad disponible' : 'Sin CPU libre para otra réplica';
+        article.appendChild(capacity);
+        if (!assigned.length) {
+          const empty = document.createElement('p');
+          empty.className = 'empty';
+          empty.textContent = node.online ? 'Sin Pods asignados' : 'Nodo fuera de servicio';
+          article.appendChild(empty);
+        }
+        for (const pod of assigned) {
+          const box = document.createElement('div');
+          box.className = 'pod' + (pod.ready ? '' : ' starting');
+          const label = document.createElement('strong');
+          label.className = 'mono';
+          label.textContent = pod.name;
+          const image = document.createElement('small');
+          image.textContent = 'Contenedor · tienda:v1';
+          const status = document.createElement('span');
+          status.className = pod.ready ? 'good' : 'warn';
+          status.textContent = pod.status + ' · Ready ' + pod.ready;
+          box.append(label, image, status);
+          article.appendChild(box);
+        }
+        element('nodes').appendChild(article);
+      }
+
+      const pending = pods.find(pod => !pod.node);
+      element('pending').hidden = !pending;
+      element('pending').textContent = pending
+        ? pending.name + ' · Pending · ' + (phase === 'blocked' ? 'Insufficient cpu' : 'Buscando un nodo compatible')
+        : '';
+      element('endpoints').textContent = available.map(pod => pod.name).join(' · ') || 'Sin destinos disponibles';
+      element('endpointCount').textContent = count + ' destinos preparados para recibir solicitudes';
+      element('remove').disabled = phase !== 'initial';
+      element('resume').disabled = phase !== 'paused';
+      element('loseNode').disabled = phase !== 'initial';
+      element('capacity').disabled = phase !== 'blocked';
+      updateTerminal(count);
+    }
+
+    function reset() {
+      generation += 1;
+      timers.forEach(timer => window.clearTimeout(timer));
+      timers = [];
+      history = [];
+      cursor = 0;
+      phase = 'initial';
+      scenario = 'pod';
+      nodes = {
+        A: { online: true, free: true },
+        B: { online: true, free: true },
+        C: { online: true, free: true }
+      };
+      pods = [newPod('tienda-a', 'A'), newPod('tienda-b', 'B'), newPod('tienda-c', 'C')];
+      element('events').replaceChildren();
+      clearResponse();
+      notice('Objetivo 3 · Disponibles 3. Envía una solicitud y después elimina tienda-b para iniciar la práctica.');
+      log('Deployment tienda configurado con tres réplicas de tienda:v1.', 'cyan');
+      log('Los tres Pods están preparados. El Service tiene tres destinos.', 'good');
+      render();
+    }
+
+    function removePod() {
+      if (phase !== 'initial') return;
+      scenario = 'pod';
+      phase = 'paused';
+      pods = pods.filter(pod => pod.name !== 'tienda-b');
+      clearResponse();
+      log('03:00 · Se elimina tienda-b. Su destino deja de estar disponible.', 'bad');
+      log('El objetivo permanece en tres. Hay dos réplicas disponibles.', 'warn');
+      notice('Pausa y predice el siguiente paso. ¿Qué hará Kubernetes para volver a 3/3? Puedes probar el Service antes de continuar.', 'attention');
+      render();
+    }
+
+    function startReplacement(target) {
+      const replacement = pods.find(pod => pod.name === 'tienda-d');
+      if (!replacement || !nodes[target].online || !nodes[target].free) return;
+      phase = 'recovering';
+      notice('Recuperación en curso. Observa la diferencia entre crear un Pod, arrancarlo y dejarlo preparado.', 'attention');
+      render();
+      schedule(1400, () => {
+        replacement.node = target;
+        replacement.status = 'Pending';
+        if (scenario === 'node') nodes[target].free = false;
+        log('El planificador asigna tienda-d al nodo ' + target + '.', 'cyan');
+        render();
+      });
+      schedule(2800, () => {
+        replacement.status = 'Running';
+        log('Arranca el contenedor tienda:v1. Running · Ready false.', 'warn');
+        render();
+      });
+      schedule(4200, () => {
+        log('GET /ready → 503 Service Unavailable. El Service mantiene dos destinos.', 'warn');
+        render();
+      });
+      schedule(6000, () => {
+        replacement.ready = true;
+        phase = 'recovered';
+        cursor = availablePods().findIndex(pod => pod.name === 'tienda-d');
+        clearResponse();
+        log('GET /ready → 200 OK. tienda-d está preparado.', 'good');
+        log('El Service incorpora tienda-d. Se recuperan tres réplicas disponibles.', 'good');
+        notice('Recuperación conseguida. Envía GET / para comprobar la respuesta de la tienda.');
+        render();
+      });
+    }
+
+    function resume() {
+      if (phase !== 'paused') return;
+      phase = 'recovering';
+      log('Reconciliación: se comparan tres réplicas deseadas con dos existentes.', 'cyan');
+      pods.push(newPod('tienda-d', null, 'Pending', false));
+      log('El ReplicaSet crea tienda-d con una identidad nueva. Estado Pending.', 'cyan');
+      startReplacement('B');
+    }
+
+    function loseNode() {
+      if (phase !== 'initial') return;
+      scenario = 'node';
+      phase = 'detecting';
+      nodes.A.online = false;
+      nodes.A.free = false;
+      nodes.B.free = false;
+      nodes.C.free = false;
+      pods = pods.filter(pod => pod.node !== 'A');
+      clearResponse();
+      log('El nodo A deja de responder. Se representa la detección del fallo y la espera de recuperación.', 'bad');
+      log('Los nodos B y C continúan atendiendo solicitudes.', 'good');
+      notice('El nodo A está fuera de servicio. Los nodos restantes tienen sus recursos ocupados.', 'attention');
+      render();
+      schedule(1800, () => {
+        pods.push(newPod('tienda-d', null, 'Pending', false));
+        phase = 'blocked';
+        log('Se crea tienda-d, pero ningún nodo activo tiene CPU suficiente.', 'warn');
+        log('Pending · Insufficient cpu. Se mantienen dos réplicas disponibles.', 'bad');
+        notice('El Pod existe, pero sigue pendiente. Añade capacidad para que el planificador pueda asignarlo.', 'attention');
+        render();
+      });
+    }
+
+    function addCapacity() {
+      if (phase !== 'blocked') return;
+      nodes.B.free = true;
+      log('Se habilita capacidad compatible en el nodo B.', 'cyan');
+      log('Se vuelve a evaluar el mismo Pod pendiente, tienda-d.', 'cyan');
+      startReplacement('B');
+    }
+
+    function request() {
+      const available = availablePods();
+      const response = element('response');
+      if (!available.length) {
+        response.textContent = '503 Service Unavailable';
+        response.className = 'mono bad';
+        log('GET / → 503. No hay destinos preparados.', 'bad');
+        return;
+      }
+      const selected = available[cursor % available.length];
+      cursor = (cursor + 1) % available.length;
+      response.textContent = '200 OK · ' + selected.name;
+      response.className = 'mono good';
+      log('GET / → Service tienda → ' + selected.name + ' → 200 OK.', 'good');
+      const missingName = scenario === 'pod' ? 'tienda-b' : 'tienda-a';
+      const completed = phase === 'recovered' && available.length === desired &&
+        !pods.some(pod => pod.name === missingName) &&
+        available.some(pod => pod.name === 'tienda-d') &&
+        (scenario === 'pod' || (!nodes.A.online && available.filter(pod => pod.node === 'B').length === 2));
+      if (completed) {
+        phase = 'complete';
+        notice(scenario === 'pod'
+          ? 'Práctica completada · 3/3 disponibles, tienda-d reemplazó a tienda-b y la solicitud devolvió 200 OK.'
+          : 'Práctica completada · 3/3 disponibles sobre dos nodos activos. El nodo A sigue averiado y la tienda responde 200 OK.', 'success');
+        log('Verificación final superada.', 'good');
+        render();
+      }
+    }
+
+    element('remove').addEventListener('click', removePod);
+    element('resume').addEventListener('click', resume);
+    element('reset').addEventListener('click', reset);
+    element('loseNode').addEventListener('click', loseNode);
+    element('capacity').addEventListener('click', addCapacity);
+    element('request').addEventListener('click', request);
+    reset();
+  </script>
+</body>
+</html>
