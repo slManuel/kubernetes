@@ -14,7 +14,7 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 4:** Glosario Visual K8s: De la vida real al código — [📂 Recursos del episodio](./episodios/04-glosario-visual-k8s-15-terminos-clave)
 - **Episodio 5:** Montaje de Entorno Local Guiado Paso a Paso (Windows, macOS y Linux) — [📂 Recursos del episodio](./episodios/05-montaje-de-entorno-local-kubernetes-pa)
 - **Episodio 6:** Ruta de Estudio, Calendario y Trucos Free Tier / Entorno Local Gratuito — [📂 Recursos del episodio](./episodios/06-ruta-de-estudio-kubernetes-5-horas-sem)
-- **Episodio 7:** Checkpoint de inicio: comprueba tu laboratorio y recorre la nueva ruta completa
+- **Episodio 7:** Checkpoint de inicio: comprueba tu laboratorio y recorre la nueva ruta completa — [📂 Recursos del episodio](./episodios/07-cmxtn1l5800031eiehd50yloc)
 ### Módulo 2: Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods
 
 - **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes — [📂 Recursos del episodio](./episodios/08-cmxtn1l5e00051eiebp5atkab)
