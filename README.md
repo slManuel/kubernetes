@@ -17,19 +17,19 @@ Abre el enlace del episodio, lee su README y comprueba los requisitos antes de e
 - **Episodio 7:** Checkpoint de inicio: comprueba tu laboratorio y recorre la nueva ruta completa — [📂 Recursos del episodio](./episodios/07-cmxtn1l5800031eiehd50yloc)
 ### Módulo 2: Contenedores, kubectl, Namespaces y Ciclo de Vida de los Pods
 
-- **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes — [📂 Recursos del episodio](./episodios/08-cmxtn1l5e00051eiebp5atkab)
-- **Episodio 9:** Domina kubeconfig y los contextos sin ejecutar comandos en el clúster equivocado — [📂 Recursos del episodio](./episodios/09-cmxtn1l5h00071eieb07sbihd)
-- **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción — [📂 Recursos del episodio](./episodios/10-cmxtn1l5l00091eieptmeipub)
-- **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes? — [📂 Recursos del episodio](./episodios/11-cmxsjssf1000a1e5z8pit3tn3)
-- **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run — [📂 Recursos del episodio](./episodios/12-cmxsjssf1000b1e5z7xhrly3u)
-- **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec) — [📂 Recursos del episodio](./episodios/13-cmxsjssf1000c1e5z0dq8p48z)
-- **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations — [📂 Recursos del episodio](./episodios/14-cmxtn1l62000b1eiezxa4ulfs)
-- **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get — [📂 Recursos del episodio](./episodios/15-cmxtn1l66000d1eie8z1b6aec)
-- **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta — [📂 Recursos del episodio](./episodios/16-cmxtn1l6a000f1eiebyrx4jm5)
-- **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio — [📂 Recursos del episodio](./episodios/17-cmxtn1l6d000h1eieu4oug44m)
-- **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars — [📂 Recursos del episodio](./episodios/18-cmxtn1l6g000j1eieanqj63xe)
-- **Episodio 19:** Troubleshooting de Pods: ErrImagePull, ImagePullBackOff y CrashLoopBackOff — [📂 Recursos del episodio](./episodios/19-cmxsjssf1000d1e5zmruuxzsy)
-- **Episodio 20:** Checkpoint M2: administra y recupera Pods en el Namespace correcto — [📂 Recursos del episodio](./episodios/20-cmxsjssf1000e1e5z8m2tqyxo)
+- **Episodio 8:** Construye una imagen de contenedor y ejecútala antes de llegar a Kubernetes — [📂 Recursos del episodio](./episodios/08-imagenes-docker-y-pods)
+- **Episodio 9:** Domina kubeconfig y los contextos sin ejecutar comandos en el clúster equivocado — [📂 Recursos del episodio](./episodios/09-kubeconfig-y-contextos)
+- **Episodio 10:** Crea Namespaces y separa desarrollo, pruebas y producción — [📂 Recursos del episodio](./episodios/10-namespaces-por-entorno)
+- **Episodio 11:** Píldora: ¿Qué es realmente un Pod en Kubernetes? — [📂 Recursos del episodio](./episodios/11-que-es-un-pod)
+- **Episodio 12:** Creando tu primer Pod de forma imperativa con kubectl run — [📂 Recursos del episodio](./episodios/12-crear-un-pod-con-kubectl)
+- **Episodio 13:** El Manifiesto YAML: Estructura básica de un Pod (apiVersion, kind, metadata, spec) — [📂 Recursos del episodio](./episodios/13-manifiesto-yaml-de-un-pod)
+- **Episodio 14:** Organiza recursos con Labels, Selectors y Annotations — [📂 Recursos del episodio](./episodios/14-labels-selectores-y-anotaciones)
+- **Episodio 15:** Extrae información con JSONPath, custom-columns y kubectl get — [📂 Recursos del episodio](./episodios/15-consultas-jsonpath-y-columnas)
+- **Episodio 16:** Píldora: encuentra todos los Pods de una aplicación con una etiqueta — [📂 Recursos del episodio](./episodios/16-buscar-pods-por-etiqueta)
+- **Episodio 17:** Interpreta el ciclo de vida de un Pod y sus políticas de reinicio — [📂 Recursos del episodio](./episodios/17-ciclo-de-vida-y-reinicios-de-pods)
+- **Episodio 18:** Laboratorio: prepara una aplicación con Init Containers y Sidecars — [📂 Recursos del episodio](./episodios/18-init-containers-y-sidecars)
+- **Episodio 19:** Troubleshooting de Pods: ErrImagePull, ImagePullBackOff y CrashLoopBackOff — [📂 Recursos del episodio](./episodios/19-diagnostico-de-errores-en-pods)
+- **Episodio 20:** Checkpoint M2: administra y recupera Pods en el Namespace correcto — [📂 Recursos del episodio](./episodios/20-practica-final-de-pods-y-namespaces)
 ### Módulo 3: Arquitectura Interna, Reconciliación y Scheduling
 
 - **Episodio 21:** Anatomía del Cluster: Control Plane vs Worker Nodes

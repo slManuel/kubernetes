@@ -1,0 +1,64 @@
+{
+  "curso": {
+    "nombre": "Kubernetes de Cero a Producción",
+    "autor": "ManolitoAprende",
+    "repositorio": "https://github.com/slManuel/kubernetes",
+    "modulos": [
+      {
+        "id": 1,
+        "titulo": "Puerta de Entrada a Kubernetes (Sin Jerga)",
+        "episodios": ["01-problema-3am", "02-que-es-kubernetes", "03-mapa-del-curso-y-certificaciones"]
+      },
+      {
+        "id": 2,
+        "titulo": "Fundamentos: Pods, YAML y CLI de Kubernetes",
+        "alineamiento_certificacion": { "ckad": "20%", "cka": "15%" }
+      },
+      {
+        "id": 3,
+        "titulo": "Arquitectura del Cluster y Control Plane",
+        "alineamiento_certificacion": { "ckad": "0%", "cka": "25%" }
+      },
+      {
+        "id": 4,
+        "titulo": "Redes: Services, Ingress y NetworkPolicies",
+        "alineamiento_certificacion": { "ckad": "20%", "cka": "20%" }
+      },
+      {
+        "id": 5,
+        "titulo": "Almacenamiento, Seguridad y Troubleshooting",
+        "alineamiento_certificacion": { "ckad": "60%", "cka": "40%" }
+      }
+    ]
+  },
+  "certificaciones": {
+    "CKAD": {
+      "nombre": "Certified Kubernetes Application Developer",
+      "duracion_minutos": 120,
+      "nota_aprobacion": "66%",
+      "costo_usd": 395,
+      "retake_incluido": true,
+      "dominios": {
+        "Application Design and Build": "20%",
+        "Application Deployment": "20%",
+        "Application Observability and Maintenance": "15%",
+        "Application Environment, Configuration and Security": "25%",
+        "Services and Networking": "20%"
+      }
+    },
+    "CKA": {
+      "nombre": "Certified Kubernetes Administrator",
+      "duracion_minutos": 120,
+      "nota_aprobacion": "66%",
+      "costo_usd": 395,
+      "retake_incluido": true,
+      "dominios": {
+        "Storage": "10%",
+        "Troubleshooting": "30%",
+        "Workloads & Scheduling": "15%",
+        "Cluster Architecture, Installation & Configuration": "25%",
+        "Services & Networking": "20%"
+      }
+    }
+  }
+}

@@ -1,18 +1,30 @@
-# Versiones anteriores del curso de Kubernetes
+# Versiones anteriores de Kubernetes
 
-Estas prácticas corresponden a guiones anteriores. Para estudiar, sigue el [temario vigente](../README.md).
+Para trabajar con el curso actual, abre el [temario vigente](../README.md). Aquí se conservan las prácticas y los archivos sustituidos.
 
-- [episodios/01-bienvenida-a-kubernetes-sin-miedo-tu-h](./2026-12-18/episodios/01-bienvenida-a-kubernetes-sin-miedo-tu-h)
-- [episodios/01-bienvenida-y-hoja-de-ruta-del-curso-de](./2026-12-18/episodios/01-bienvenida-y-hoja-de-ruta-del-curso-de)
-- [episodios/01-bienvenida-y-hoja-de-ruta-del-curso-tu](./2026-12-18/episodios/01-bienvenida-y-hoja-de-ruta-del-curso-tu)
-- [episodios/01-bienvenida-y-hoja-de-ruta-domina-kuber](./2026-12-18/episodios/01-bienvenida-y-hoja-de-ruta-domina-kuber)
-- [episodios/03-mapa-mental-del-curso-y-anatomia-del-e](./2026-12-18/episodios/03-mapa-mental-del-curso-y-anatomia-del-e)
-- [episodios/03-mapa-mental-del-curso-y-certificacion](./2026-12-18/episodios/03-mapa-mental-del-curso-y-certificacion)
-- [episodios/03-mapa-mental-del-curso-y-desglose-ofici](./2026-12-18/episodios/03-mapa-mental-del-curso-y-desglose-ofici)
-- [episodios/04-glosario-visual-de-kubernetes-de-la-vi](./2026-12-18/episodios/04-glosario-visual-de-kubernetes-de-la-vi)
-- [episodios/04-glosario-visual-k8s-de-la-vida-real-al](./2026-12-18/episodios/04-glosario-visual-k8s-de-la-vida-real-al)
-- [episodios/04-glosario-visual-los-15-terminos-impres](./2026-12-18/episodios/04-glosario-visual-los-15-terminos-impres)
-- [episodios/06-que-es-kubectl-y-como-se-pronuncia-rea](./2026-12-18/episodios/06-que-es-kubectl-y-como-se-pronuncia-rea)
-- [episodios/06-ruta-de-estudio-kubernetes-5-horas-a-l](./2026-12-18/episodios/06-ruta-de-estudio-kubernetes-5-horas-a-l)
-- [episodios/07-ruta-de-estudio-y-promesa-del-curso-ca](./2026-12-18/episodios/07-ruta-de-estudio-y-promesa-del-curso-ca)
-- [episodios/08-que-es-un-pod-realmente-la-unidad-mini](./2026-12-18/episodios/08-que-es-un-pod-realmente-la-unidad-mini)
+## Guías del 18 de diciembre de 2026
+
+- [01 bienvenida sin miedo](./2026-12-18/episodios/01-bienvenida-sin-miedo/)
+- [01 hoja de ruta con practicas](./2026-12-18/episodios/01-hoja-de-ruta-con-practicas/)
+- [01 hoja de ruta del curso](./2026-12-18/episodios/01-hoja-de-ruta-del-curso/)
+- [01 introduccion a kubernetes](./2026-12-18/episodios/01-introduccion-a-kubernetes/)
+- [03 mapa del cluster y examen](./2026-12-18/episodios/03-mapa-del-cluster-y-examen/)
+- [03 mapa del curso y certificaciones](./2026-12-18/episodios/03-mapa-del-curso-y-certificaciones/)
+- [03 objetivos de certificacion](./2026-12-18/episodios/03-objetivos-de-certificacion/)
+- [04 glosario de la vida real al codigo](./2026-12-18/episodios/04-glosario-de-la-vida-real-al-codigo/)
+- [04 glosario de quince terminos](./2026-12-18/episodios/04-glosario-de-quince-terminos/)
+- [04 glosario visual de kubernetes](./2026-12-18/episodios/04-glosario-visual-de-kubernetes/)
+- [06 plan de cinco horas semanales](./2026-12-18/episodios/06-plan-de-cinco-horas-semanales/)
+- [06 que es kubectl](./2026-12-18/episodios/06-que-es-kubectl/)
+- [07 ruta de estudio](./2026-12-18/episodios/07-ruta-de-estudio/)
+- [08 que es un pod](./2026-12-18/episodios/08-que-es-un-pod/)
+
+## Materiales de prácticas anteriores
+
+- [01 bienvenida y hoja de ruta](./materiales-anteriores/01-bienvenida-y-hoja-de-ruta/)
+- [02 problemas que resuelve kubernetes](./materiales-anteriores/02-problemas-que-resuelve-kubernetes/)
+- [03 mapa del curso y certificaciones cka ckad](./materiales-anteriores/03-mapa-del-curso-y-certificaciones-cka-ckad/)
+- [04 glosario visual de kubernetes](./materiales-anteriores/04-glosario-visual-de-kubernetes/)
+- [05 laboratorio local con minikube o kind](./materiales-anteriores/05-laboratorio-local-con-minikube-o-kind/)
+- [06 plan de estudio y laboratorio gratuito](./materiales-anteriores/06-plan-de-estudio-y-laboratorio-gratuito/)
+- [08 imagenes docker y pods](./materiales-anteriores/08-imagenes-docker-y-pods/)
