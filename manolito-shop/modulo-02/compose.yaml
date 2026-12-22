@@ -1,0 +1,13 @@
+services:
+  tienda:
+    image: manolito-shop:lab
+    build: .
+    restart: on-failure
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      BASE: /datos/ensayo.db
+    volumes:
+      - pedidos:/datos
+volumes:
+  pedidos:
