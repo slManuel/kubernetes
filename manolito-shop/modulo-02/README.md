@@ -32,3 +32,21 @@ docker run -d --name tienda -p 127.0.0.1:8080:8000 manolito-shop:lab
 ```
 
 Abre http://127.0.0.1:8080/catalogo y comprueba AUD-01. La base de este contenedor es temporal. Detén y retira solo la copia de ensayo con `docker stop tienda` y `docker rm tienda`. Ejecuta `docker compose config`, `docker compose up -d`, `docker compose ps` y `docker compose logs`. Haz una compra. Ejecuta `docker compose down`, vuelve a levantar el servicio y comprueba que la numeración continúa. El volumen conserva datos locales, no es un respaldo. Termina con `docker compose down`. No uses este servidor de demostración en producción.
+
+## Dos contenedores y después dos máquinas
+
+Usa solo lecturas. Ejecuta `docker compose -f dos-copias.yaml up -d` y consulta /catalogo en http://127.0.0.1:8081/catalogo y http://127.0.0.1:8082/catalogo. Comprueba v1-A y v1-B. Son identificadores de destino de una misma imagen. Cada contenedor tiene su propia base temporal. Ejecuta `docker compose -f dos-copias.yaml down`.
+
+Para practicar en dos máquinas independientes, utiliza dos máquinas Linux desechables con Docker, una red solo anfitrión y un registro privado de prácticas. Haz una instantánea de ambas. Comprueba sus direcciones con `ip -br addr`. Sustituye las direcciones de ejemplo de proxy.cfg por las privadas de A y B. Aísla los puertos de la red pública. No guardes credenciales en archivos del proyecto.
+
+Desde el equipo de construcción inicia sesión en tu registro con `docker login`. Sustituye REGISTRO/PROYECTO por tu ruta real antes de ejecutar `docker tag manolito-shop:lab REGISTRO/PROYECTO/tienda:v1` y `docker push REGISTRO/PROYECTO/tienda:v1`. Guarda el digest completo impreso. En cada máquina inicia sesión con permiso de lectura y sustituye HASH por los 64 dígitos del digest. Usa equipos con la misma arquitectura.
+
+```sh
+docker pull REGISTRO/PROYECTO/tienda@sha256:HASH
+docker image inspect REGISTRO/PROYECTO/tienda@sha256:HASH --format '{{.RepoDigests}}'
+docker run -d --name catalogo --restart on-failure -e VERSION=v1-A -p 192.168.56.11:8080:8000 REGISTRO/PROYECTO/tienda@sha256:HASH
+```
+
+En B cambia v1-A por v1-B y la dirección por la de B. Prueba /salud desde el anfitrión para cada IP antes de usar el proxy. En el anfitrión Linux con HAProxy instalado valida `haproxy -c -f proxy.cfg` y ejecuta `haproxy -db -f proxy.cfg`. Consulta varias veces http://127.0.0.1:9090/catalogo y registra las versiones. Si B se detiene, espera dos comprobaciones fallidas y confirma que A responde. Las solicitudes durante la detección pueden fallar. Reinicia B y espera dos comprobaciones correctas.
+
+Para ensayar una actualización, marca el destino que vas a sustituir con la opción disabled al final de su línea, valida y reinicia el proxy de ensayo. Ese reinicio puede interrumpir conexiones. Conserva el digest anterior, sustituye solo el contenedor retirado y prueba /salud directamente antes de rehabilitar el destino. Una etiqueta inexistente reproduce un error de descarga. Recupera el digest anterior y comprueba ambos destinos. Contrasta un error de proceso con el apagado completo de una máquina. No uses una parada voluntaria como prueba de reinicio por fallo. Cierra HAProxy con Ctrl+C, retira los contenedores de ensayo y cierra sesión con `docker logout`.
