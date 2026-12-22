@@ -89,13 +89,13 @@ Si todavía no lo has descargado, ejecuta:
 
 ```bash
 git clone https://github.com/slManuel/kubernetes.git
-cd kubernetes/episodios/07-cmxtn1l5800031eiehd50yloc
+cd kubernetes/episodios/07-verificar-el-laboratorio-de-kubernetes
 ```
 
 Si ya tienes el repositorio, ejecuta el siguiente comando desde su raíz:
 
 ```bash
-cd episodios/07-cmxtn1l5800031eiehd50yloc
+cd episodios/07-verificar-el-laboratorio-de-kubernetes
 ```
 
 Si descargaste el ZIP, descomprímelo y abre la terminal en la carpeta de este episodio.
