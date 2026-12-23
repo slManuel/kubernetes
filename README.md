@@ -24,7 +24,7 @@ Abre la [guía de instalación](manolito-shop/modulo-02/README.md). Trabaja en u
 
 ### Episodio 11 · ¿Dónde se atasca la petición?
 
-[README.md](manolito-shop/modulo-02/README.md) · [tienda.py](manolito-shop/modulo-02/tienda.py) · [carga.js](manolito-shop/modulo-02/carga.js)
+[comparar-plazas.md](manolito-shop/modulo-02/comparar-plazas.md) · [comparar-plazas.py](manolito-shop/modulo-02/comparar-plazas.py) · [README.md](manolito-shop/modulo-02/README.md) · [tienda.py](manolito-shop/modulo-02/tienda.py) · [carga.js](manolito-shop/modulo-02/carga.js)
 
 ### Episodio 12 · ¿Por qué se despliega toda la tienda al cambiar el catálogo?
 
