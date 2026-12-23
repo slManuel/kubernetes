@@ -40,7 +40,7 @@ Abre la [guía de instalación](manolito-shop/modulo-02/README.md). Trabaja en u
 
 ### Episodio 15 · ¿Cuántas réplicas necesita la promoción?
 
-[README.md](manolito-shop/modulo-02/README.md) · [mediciones.md](manolito-shop/modulo-02/mediciones.md) · [promocion.py](manolito-shop/modulo-02/promocion.py)
+[capacidad-del-catalogo.md](manolito-shop/modulo-02/capacidad-del-catalogo.md) · [validar-capacidad.py](manolito-shop/modulo-02/validar-capacidad.py) · [demanda-constante.js](manolito-shop/modulo-02/demanda-constante.js) · [README.md](manolito-shop/modulo-02/README.md) · [mediciones.md](manolito-shop/modulo-02/mediciones.md) · [promocion.py](manolito-shop/modulo-02/promocion.py)
 
 ### Episodio 16 · Una sola dirección para varias copias
 
