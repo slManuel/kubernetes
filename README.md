@@ -20,7 +20,7 @@ Abre la [guía de instalación](manolito-shop/modulo-02/README.md). Trabaja en u
 
 ### Episodio 10 · El día de la promoción, la tienda sigue abierta pero tarda
 
-[promocion-catalogo.md](manolito-shop/modulo-02/promocion-catalogo.md) · [carga.js](manolito-shop/modulo-02/carga.js) · [tienda.py](manolito-shop/modulo-02/tienda.py) · [promocion.py](manolito-shop/modulo-02/promocion.py) · [medicion-base.md](manolito-shop/modulo-02/medicion-base.md)
+[comprobar-la-promocion.md](manolito-shop/modulo-02/comprobar-la-promocion.md) · [grafica.py](manolito-shop/modulo-02/grafica.py) · [promocion-catalogo.md](manolito-shop/modulo-02/promocion-catalogo.md) · [carga.js](manolito-shop/modulo-02/carga.js) · [tienda.py](manolito-shop/modulo-02/tienda.py) · [promocion.py](manolito-shop/modulo-02/promocion.py) · [medicion-base.md](manolito-shop/modulo-02/medicion-base.md)
 
 ### Episodio 11 · ¿Dónde se atasca la petición?
 
@@ -32,7 +32,7 @@ Abre la [guía de instalación](manolito-shop/modulo-02/README.md). Trabaja en u
 
 ### Episodio 13 · Escalar hacia arriba, ¿basta una máquina mayor?
 
-[README.md](manolito-shop/modulo-02/README.md) · [mediciones.md](manolito-shop/modulo-02/mediciones.md)
+[esperas-con-dos-plazas.md](manolito-shop/modulo-02/esperas-con-dos-plazas.md) · [README.md](manolito-shop/modulo-02/README.md) · [mediciones.md](manolito-shop/modulo-02/mediciones.md)
 
 ### Episodio 14 · Dos copias del monolito sin crear microservicios
 

@@ -26,7 +26,14 @@ Las consultas deben quedar sin valores. Si queda alguno, detente. Inicia con `py
 
 ## Acepta o repite la referencia
 
-En B, reúne el resumen de base.txt, las condiciones anotadas y base.json de una única ejecución. Confirma CASO ausente al medir, un usuario, la pausa sleep(1) en carga.js, 50 iteraciones, 50 verificaciones correctas y cero errores HTTP. Ejecuta `python3 grafica.py` o `py -3 grafica.py` desde la carpeta de base.json. Busca «Muestras: 50». Este número por sí solo no demuestra que el archivo sea de esa ejecución. Si falta cualquier requisito o no puedes demostrar la procedencia, conserva los archivos anteriores en otra carpeta y repite [la medición inicial](medicion-base.md). Anota las condiciones en base.txt.
+En B, reúne el resumen de base.txt, las condiciones anotadas y base.json de una única ejecución. Confirma CASO ausente al medir, un usuario, la pausa sleep(1) en carga.js, 50 iteraciones, 50 verificaciones correctas y cero errores HTTP. Ejecuta `python3 grafica.py` o `py -3 grafica.py` desde la carpeta de base.json. Busca «Muestras: 50». Este número por sí solo no demuestra que el archivo sea de esa ejecución. Si falta cualquier requisito o no puedes demostrar la procedencia, conserva los archivos anteriores en otra carpeta y repite [la medición inicial](medicion-base.md). Si debes repetir, sigue este orden.
+1. Aparta solo los resultados anteriores, antes de crear el nuevo base.txt. Abre medicion-base.md y completa la preparación de B sin ejecutar todavía la carga.
+2. En un base.txt nuevo escribe el producto, la versión observada y los ajustes de A. No muevas ese archivo nuevo. Ejecuta la medición siguiendo la guía y añade su resumen al final sin sobrescribir las condiciones.
+3. Comprueba de nuevo la gráfica, el número de muestras y el resumen. Si aceptaste la referencia anterior verifica que ya figuren las mismas condiciones en su registro.
+
+## Si se interrumpe una prueba
+
+Si solo se interrumpe la carga en B y A sigue intacta, aparta el resultado incompleto y repite esa carga. Si tuviste que detener o arrancar otra vez A, incluso al volver otro día, regresa al primer paso de esta hoja, comprueba las variables y el catálogo, y mide de nuevo la referencia y la promoción. Ver AUD-01 confirma disponibilidad, pero no prueba que se conservaron los ajustes.
 
 ## Durante y después de la promoción
 
