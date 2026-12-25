@@ -1,5 +1,7 @@
 # 008 · Una compra de referencia
 
+[Ver video](https://youtu.be/CJIJVfRKG2A)
+
 [Volver al módulo](../../README.md)
 
 ¿Cómo sabremos si la tienda sigue funcionando después de llevarla a Kubernetes? Primero necesitamos una compra que podamos repetir. Usa la VM encendida del 007. Desde el anfitrión ejecuta lo siguiente.

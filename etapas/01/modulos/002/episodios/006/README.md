@@ -1,5 +1,7 @@
 # 006 · Tu primera máquina Linux
 
+[Ver video](https://youtu.be/pD0APz1L2wc)
+
 [Volver al módulo](../../README.md)
 
 Vamos a practicar sin modificar el servidor de una tienda real. Necesitas un anfitrión Linux x86-64 con virtualización habilitada, acceso a KVM, conexión a Internet, 2 GiB de RAM disponibles para la VM y espacio para el disco virtual de hasta 12 GiB y sus copias. El ejercicio se probó con QEMU/KVM. Los puertos locales 2226 y 8086 deben estar libres.

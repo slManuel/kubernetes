@@ -1,5 +1,7 @@
 # 009 · ¿Falta el programa o está mal la ruta?
 
+[Ver video](https://youtu.be/BWZbyMoOljs)
+
 [Volver al módulo](../../README.md)
 
 Vamos a provocar un fallo en el comando manual. La aplicación administrada por el sistema sigue disponible hasta que tú la detengas. Entra desde el anfitrión con `./lab ssh`.

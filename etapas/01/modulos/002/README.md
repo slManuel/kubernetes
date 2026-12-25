@@ -4,11 +4,11 @@
 
 Ayer Ana compró unos audífonos. Hoy la tienda no arranca. ¿Cómo comprobarías si el programa desapareció o si lo estamos buscando en otra carpeta? Antes de poner la tienda en Kubernetes practicaremos con una sola máquina. Si el comando de arranque apunta a un archivo inexistente, crear más réplicas repetirá el fallo.
 
-1. [006 · Crear la máquina virtual y guardar Linux limpio](episodios/006/README.md)
-2. [007 · Encontrar tu ubicación y pedir ayuda en la terminal](episodios/007/README.md)
-3. [008 · Instalar la tienda y comprobar un pedido](episodios/008/README.md)
-4. [009 · Investigar un error de arranque sin reinstalar](episodios/009/README.md)
-5. [010 · Restaurar y comparar dos compras](episodios/010/README.md)
+1. [006 · Crear la máquina virtual y guardar Linux limpio](episodios/006/README.md) · [Ver video](https://youtu.be/pD0APz1L2wc)
+2. [007 · Encontrar tu ubicación y pedir ayuda en la terminal](episodios/007/README.md) · [Ver video](https://youtu.be/uLgxy1Xrxqg)
+3. [008 · Instalar la tienda y comprobar un pedido](episodios/008/README.md) · [Ver video](https://youtu.be/CJIJVfRKG2A)
+4. [009 · Investigar un error de arranque sin reinstalar](episodios/009/README.md) · [Ver video](https://youtu.be/BWZbyMoOljs)
+5. [010 · Restaurar y comparar dos compras](episodios/010/README.md) · [Ver video](https://youtu.be/FbZRRUK_Ekw)
 
 ## ¿Dónde trabajo?
 
@@ -19,6 +19,8 @@ El navegador se conecta al puerto local 8086. QEMU lo dirige al puerto 80 de Ngi
 El [asistente](lab/lab) guarda el disco, los puntos de retorno y la clave privada en `~/.local/share/manolito-m02` salvo que definas LAB_HOME. Mantén ese directorio privado. Ejecuta el [instalador](lab/instalar.sh) únicamente mediante `./lab instalar` en esta VM de práctica. Modifica los servicios y el sitio predeterminado de Nginx. La VM tiene salida a Internet y solo publica SSH y la tienda en la interfaz local del anfitrión.
 
 ## Cierre · ¿Qué demostraste?
+
+[Ver el cierre del módulo](https://youtu.be/KIuc72Og0V4)
 
 Sin consultar las soluciones, encuentra el ejecutable, explica quién escucha en cada puerto y muestra el estado antes y después de restaurar. ¿Qué descarta que un reintento haya causado un cobro doble? Compara el identificador del movimiento, el total y las existencias en las [pruebas del laboratorio](EVIDENCIA.md).
 

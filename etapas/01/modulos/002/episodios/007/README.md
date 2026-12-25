@@ -1,5 +1,7 @@
 # 007 · ¿En qué máquina y en qué carpeta estoy?
 
+[Ver video](https://youtu.be/uLgxy1Xrxqg)
+
 [Volver al módulo](../../README.md)
 
 Si estás en el anfitrión, entra con `./lab ssh`. Dentro de la VM comprueba dónde estás antes de crear directorios.
