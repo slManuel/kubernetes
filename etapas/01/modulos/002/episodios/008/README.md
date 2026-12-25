@@ -32,3 +32,9 @@ curl -s http://localhost/api/estado
 ```
 
 El nombre puede recuperarse sin Redis. Los pedidos y cobros permanecen en PostgreSQL. Si aparece un 502, comprueba el servicio tienda y consulta `sudo journalctl -u tienda -n 20` dentro de la VM. Si ya compraste antes de guardar lista, ese punto incluye la compra. Vuelve a limpio y realiza la instalación de nuevo. Guarda el nuevo estado con otro nombre y úsalo en el 010. Sigue con el [diagnóstico](../009/README.md).
+
+### ¿Por qué desaparece el número del pedido al consultar los registros?
+
+Al comprar, `POST /api/pedidos` devuelve el comprobante individual. En la primera compra del laboratorio verás el pedido 1048 y el movimiento MOV-731. Guarda esas referencias antes de pulsar **Consultar registros**.
+
+El navegador solicita entonces `GET /api/estado`. La respuesta resume la tienda. Verás **un pedido, un cobro, $45 y dos pares disponibles**. El número 1048 de la ilustración identifica la compra de Ana. La consulta devuelve la cantidad de pedidos, sin sus identificadores. Puedes comprobarlo en la [aplicación](../../lab/app/tienda) buscando `SELECT count(*) FROM pedidos`.
