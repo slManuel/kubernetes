@@ -2,7 +2,7 @@
 
 ¿Qué ocurre entre pulsar «Pagar» y recibir un pedido confirmado? Seguiremos una tienda desde su primera compra de prueba hasta una promoción con cientos de clientes. En cada etapa tendremos que demostrar que los cambios mejoran la tienda sin perder pedidos.
 
-**[Comenzar con la primera compra](etapas/01/modulos/001/episodios/001/README.md)** · [Recorrer el temario](TEMARIO.md) · [Consultar comandos](COMANDOS.md)
+**[¿Por qué empezamos con una tienda?](https://youtu.be/cwItYFU7Tiw)** · **[Comenzar con la primera compra](etapas/01/modulos/001/episodios/001/README.md)** · [Recorrer el temario](TEMARIO.md) · [Consultar comandos](COMANDOS.md)
 
 ## Cómo estudiar
 
@@ -11,7 +11,7 @@
 3. Si la clase usa terminal, consulta los comandos al final de la guía. La referencia común explica sus opciones, salidas y riesgos.
 4. En los laboratorios usa entornos aislados, datos ficticios y permisos mínimos.
 
-El plan contiene 12 etapas, 120 módulos y 600 episodios. Las guías disponibles están enlazadas en cada etapa.
+El plan contiene 12 etapas, 120 módulos y 600 episodios numerados. Cada módulo añade una apertura y un cierre. La apertura plantea un problema de la tienda y explica su relación con Kubernetes. El cierre te pide demostrar qué puedes hacer y dónde lo volverás a usar. Las guías disponibles están enlazadas en cada etapa.
 
 | Episodio | Pregunta que podrás responder | Material |
 |---|---|---|

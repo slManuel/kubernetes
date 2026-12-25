@@ -4,6 +4,10 @@
 
 Los niveles orientan el aprendizaje. Los episodios con guía tienen enlace. Los demás forman parte del plan.
 
+Cada módulo incluye una apertura y un cierre adicionales a las cinco clases numeradas. Empieza por la pregunta, realiza el laboratorio y vuelve a la pregunta con evidencia. Los videos disponibles tienen enlace.
+
+Las referencias a certificaciones orientan el estudio. Los módulos 1 a 17 construyen las bases. En los módulos 110 a 115 practicarás por separado fundamentos (KCNA), seguridad (KCSA), administración (CKA), desarrollo (CKAD), protección del clúster (CKS) y redes (CKNE). Consulta los [programas de la CNCF](https://github.com/cncf/curriculum) antes de preparar un examen.
+
 - [01 · Fundamentos, Linux y redes](etapas/01/README.md) · Fundamentos · 001–040 · 40 episodios
 - [02 · Docker y Compose](etapas/02/README.md) · Junior · 041–085 · 45 episodios
 - [03 · Arquitectura de Kubernetes](etapas/03/README.md) · Junior · 086–130 · 45 episodios
