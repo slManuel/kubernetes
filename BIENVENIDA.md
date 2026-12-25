@@ -1,6 +1,6 @@
 # Bienvenida a Kubernetes desde cero
 
-[Temario](TEMARIO.md) · [Comandos](COMANDOS.md) · [Abrir el módulo 1](etapas/01/README.md)
+[Ver la bienvenida en YouTube](https://youtu.be/U4cTkKxXnY8) · [Temario](TEMARIO.md) · [Comandos](COMANDOS.md) · [Abrir el módulo 1](etapas/01/README.md)
 
 Mañana empieza la promoción de Manolito Shop. Si una máquina falla mientras Ana paga, ¿qué tendría que ocurrir para que pueda completar su compra sin recibir dos cobros?
 

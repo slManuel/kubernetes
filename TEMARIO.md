@@ -4,6 +4,8 @@
 
 Los niveles orientan el aprendizaje. Los episodios con guía tienen enlace. Los demás forman parte del plan.
 
+**[Ver la bienvenida al curso](https://youtu.be/U4cTkKxXnY8)** · Conoce la metodología, los laboratorios y el proyecto final antes de empezar el módulo 1.
+
 Cada módulo incluye una apertura y un cierre adicionales a las cinco clases numeradas. Empieza por la pregunta, realiza el laboratorio y vuelve a la pregunta con evidencia. Los videos disponibles tienen enlace.
 
 Las referencias a certificaciones orientan el estudio. Los módulos 1 a 17 construyen las bases. En los módulos 110 a 115 practicarás por separado fundamentos (KCNA), seguridad (KCSA), administración (CKA), desarrollo (CKAD), protección del clúster (CKS) y redes (CKNE). Consulta los [programas de la CNCF](https://github.com/cncf/curriculum) antes de preparar un examen.
