@@ -1,0 +1,69 @@
+#!/usr/bin/python3
+"""Tienda didáctica. Los cobros son registros ficticios, sin pasarela externa."""
+import json, re
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import closing
+import psycopg2, redis
+cache=redis.Redis(host='127.0.0.1',socket_connect_timeout=.3,socket_timeout=.3,decode_responses=True)
+
+def atender(clave=None):
+    with closing(psycopg2.connect(dbname='tienda',connect_timeout=3)) as db, db, db.cursor() as cur:
+        # Una sola referencia de producto. El bloqueo serializa las compras concurrentes.
+        cur.execute('SELECT unidades FROM inventario WHERE id=1 FOR UPDATE')
+        stock=cur.fetchone()[0]
+        if clave:
+            cur.execute('SELECT id FROM pedidos WHERE clave=%s',(clave,))
+            pedido=cur.fetchone()
+            if not pedido:
+                if not stock:
+                    return 409,{'error':'Sin existencias'}
+                cur.execute('INSERT INTO pedidos(clave) VALUES (%s) RETURNING id',(clave,))
+                pedido=cur.fetchone()
+                cur.execute('INSERT INTO cobros(pedido,importe) VALUES (%s,45)',pedido)
+                cur.execute('UPDATE inventario SET unidades=unidades-1 WHERE id=1')
+                stock-=1
+        cur.execute('SELECT count(*),coalesce(sum(importe),0) FROM cobros')
+        cobros,importe=cur.fetchone()
+        cur.execute('SELECT count(*) FROM pedidos')
+        datos=dict(pedidos=cur.fetchone()[0],cobros=cobros,total=importe,pares=stock)
+        if clave:
+            cur.execute('SELECT id FROM cobros WHERE pedido=%s',pedido)
+            datos.update(pedido=pedido[0],movimiento='MOV-'+str(cur.fetchone()[0]),importe=45)
+    try:
+        producto=cache.get('producto:1')
+        if not producto:
+            producto='Audífonos azules'
+            cache.setex('producto:1',300,producto)
+        datos.update(producto=producto,cache='activa')
+    except redis.RedisError:
+        datos.update(producto='Audífonos azules',cache='sin caché')
+    return 200,datos
+
+class API(BaseHTTPRequestHandler):
+    def responder(self,code,data):
+        body=json.dumps(data,ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header('Content-Type','application/json; charset=utf-8')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Length',str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    def procesar(self,clave=None):
+        try:
+            self.responder(*atender(clave))
+        except psycopg2.Error:
+            self.responder(503,{'error':'Base de datos no disponible'})
+    def do_GET(self):
+        if self.path=='/api/estado':self.procesar()
+        else:self.responder(404,{'error':'Ruta desconocida'})
+    def do_POST(self):
+        if self.path!='/api/pedidos':return self.responder(404,{'error':'Ruta desconocida'})
+        clave=self.headers.get('Idempotency-Key','')
+        if not re.fullmatch(r'[a-zA-Z0-9-]{1,64}',clave):return self.responder(400,{'error':'Clave inválida'})
+        self.procesar(clave)
+
+if __name__=='__main__':
+    try:
+        ThreadingHTTPServer(('127.0.0.1',8080),API).serve_forever()
+    except KeyboardInterrupt:
+        pass

@@ -139,3 +139,27 @@ El tercer pod está en ejecución pero su contenedor todavía no figura listo. C
 ## Linux, Docker y otras herramientas
 
 Se añadirán cuando aparezcan en los episodios. Cada entrada incluirá la clase de origen, propósito, parámetros, salida de ejemplo, interpretación, fallos habituales y forma de revertir los cambios cuando corresponda.
+
+## Módulo 02 · Linux y recuperación
+
+[Laboratorio y requisitos](etapas/01/modulos/002/README.md). En el anfitrión ejecuta el asistente desde la carpeta lab. Dentro de la VM comprueba el nombre antes de modificar un servicio.
+
+| Dónde | Comando | Uso y resultado de referencia |
+|---|---|---|
+| Anfitrión | `test -r /dev/kvm && test -w /dev/kvm && echo OK` | OK confirma acceso de lectura y escritura |
+| Anfitrión | `./lab crear` | Verifica la imagen de Debian y prepara 12 GiB de disco virtual |
+| Anfitrión | `./lab iniciar` y `./lab ssh` | Arranca y abre una sesión en tienda-lab |
+| VM | `hostname`, `systemd-detect-virt`, `nproc` | tienda-lab, kvm y 2 |
+| VM | `pwd`, `mkdir -p laboratorio/bin laboratorio/datos`, `cd laboratorio` | Crea las dos carpetas y entra en /home/debian/laboratorio |
+| VM | `ls bin`, `echo $?`, `ls --help` | Un listado vacío puede ser correcto. El código 0 confirma éxito. La ayuda muestra las opciones |
+| VM | `cd ..`, `exit` | Sube una carpeta y cierra la sesión respectivamente |
+| Anfitrión | `./lab apagar`, `./lab guardar limpio` | Apaga y guarda Linux sin la aplicación |
+| Anfitrión | `./lab instalar` | Con la VM encendida instala la tienda y devuelve el estado inicial |
+| VM | `systemctl is-active nginx tienda postgresql redis-server` | Espera cuatro líneas active |
+| Anfitrión | `./lab guardar lista`, `./lab restaurar lista` | Con la VM apagada, guarda o recupera el estado anterior a la compra |
+| VM | `command -v tienda`, `ls bin`, `test -x ./bin/tienda && echo Ejecutable` | En /opt/tienda, distingue la búsqueda por nombre de la ruta real |
+| VM | `sudo systemctl stop tienda`, `sudo -u tienda ./bin/tienda` | Libera 8080 y ejecuta la tienda en primer plano |
+| VM | `curl -i http://127.0.0.1:8080/api/estado` | HTTP 200 indica que la API respondió |
+| VM | `sudo systemctl start tienda` | Tras Ctrl+C devuelve la aplicación a systemd |
+| Anfitrión | `curl -s http://127.0.0.1:8086/api/estado` | Consulta pedidos, cobros, total y pares a través de Nginx |
+| Anfitrión | `python3 pruebas.py` | Desde lista espera tres compras y cero pares al finalizar |

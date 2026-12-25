@@ -28,11 +28,11 @@ Kubernetes ejecutará la tienda en un contenedor dentro de un pod. En nuestro la
 
 *Bases para CKA · CKAD*
 
-- **006** · Preparar una máquina Linux aislada y guardar un punto de retorno
-- **007** · Moverse por la terminal y pedir ayuda
-- **008** · Preparar la tienda de ejemplo, su base y la caché con datos ficticios
-- **009** · Diagnóstico · Comando ausente o ruta equivocada
-- **010** · Laboratorio · Restaurar el laboratorio y repetir una compra
+- **006** · [Preparar una máquina Linux aislada y guardar un punto de retorno](modulos/002/episodios/006/README.md)
+- **007** · [Moverse por la terminal y pedir ayuda](modulos/002/episodios/007/README.md)
+- **008** · [Preparar la tienda de ejemplo, su base y la caché con datos ficticios](modulos/002/episodios/008/README.md)
+- **009** · [Diagnóstico · Comando ausente o ruta equivocada](modulos/002/episodios/009/README.md)
+- **010** · [Laboratorio · Restaurar el laboratorio y repetir una compra](modulos/002/episodios/010/README.md)
 
 **Cierre** · Cuando un contenedor se reinicie, comprobarás si el programa existe y si la aplicación lo busca en la carpeta correcta.
 

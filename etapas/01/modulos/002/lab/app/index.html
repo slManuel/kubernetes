@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manolito Shop · Laboratorio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091426;color:#edf5ff;font:17px system-ui}main{margin:6vh auto;width:min(94%,940px)}header,footer,.fila{display:flex;align-items:center;justify-content:space-between;gap:16px}header{font-size:23px;font-weight:750;margin-bottom:36px}small{color:#80dbc7;font-size:13px;letter-spacing:.06em}article{background:#13243c;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}figure{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 34%,#436491,#172942);margin:0;padding:36px}svg{width:96%}section{padding:36px}h1{font-size:34px;line-height:1.1;margin:15px 0 30px}.fila{margin:14px 0;color:#cddaf3}hr{border:0;border-top:1px solid #38516e}button{background:#86e2ca;color:#092137;border:none;border-radius:12px;font:700 17px system-ui;padding:16px;cursor:pointer;width:100%;margin-top:10px}button:disabled{opacity:.65}output{display:block;line-height:1.65;margin:18px 0;color:#9bedd7}footer{margin:20px 0;font-size:14px;color:#adbed8}footer button{margin:0;padding:10px 13px;background:#243852;color:white;width:auto;font-size:14px}@media(max-width:650px){article{grid-template-columns:1fr}figure{height:210px}svg{height:150px}section{padding:24px}main{margin:18px auto}header{margin-bottom:15px}}
+</style><main><header>Manolito Shop <small>LABORATORIO · 02</small></header>
+<article><figure><svg viewBox="0 0 360 330" role="img" aria-label="Audífonos azules"><defs><linearGradient id="g"><stop stop-color="#547fc0"/><stop offset=".46" stop-color="#bbdcff"/><stop offset="1" stop-color="#5e8fd8"/></linearGradient></defs>
+<ellipse cx="180" cy="299" rx="125" ry="11" fill="#0d1934" opacity=".5"/><path d="M52 203V149a128 128 0 0 1 256 0v54" fill="none" stroke="url(#g)" stroke-width="26"/><g id="ear" transform="rotate(-13 83 217)"><rect x="27" y="158" rx="33" width="87" height="120" fill="url(#g)"/><rect x="81" y="151" rx="21" width="44" height="133" fill="#14294c" stroke="#87e4cd" stroke-width="4"/></g><use href="#ear" transform="translate(360) scale(-1 1)"/></svg></figure>
+<section><small id="stock">Consultando inventario…</small><h1>Audífonos azules</h1><div class="fila">1 par <b>$40</b></div><div class="fila">Envío <b>$5</b></div><hr><div class="fila">Total <b>$45</b></div>
+<button id="pago" disabled>Simular compra de Ana</button><output aria-live="polite" id="resultado"></output></section></article>
+<footer><span id="estado"></span><button id="ver">Consultar registros</button></footer><p><small>Datos ficticios · No se realiza ningún cargo real</small></p></main>
+<script>
+const $=id=>document.getElementById(id)
+async function consulta(comprar=false){
+ $('pago').disabled=true
+ try{
+ const r=await fetch(comprar?'/api/pedidos':'/api/estado',comprar?{method:'POST',headers:{'Idempotency-Key':'ana-01'}}:{})
+ const d=await r.json()
+ if(!r.ok)throw Error(d.error)
+ $('stock').textContent=d.pares+' pares disponibles'
+ $('estado').textContent='Pedidos · '+d.pedidos+'   /   Cobros · '+d.cobros+'   /   Total · $'+d.total
+ if(comprar){$('resultado').textContent='Pedido '+d.pedido+' · '+d.movimiento+' · $'+d.importe+' aprobado';$('pago').textContent='Reintentar el mismo pedido'}
+ else $('resultado').textContent=''
+ $('pago').disabled=false
+ }catch(e){$('resultado').textContent='No se pudo confirmar. Consulta los registros antes de reintentar.'}
+}
+$('pago').onclick=()=>consulta(true);$('ver').onclick=()=>consulta();consulta()
+</script></html>

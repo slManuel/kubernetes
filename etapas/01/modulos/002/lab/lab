@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+here=$(cd "$(dirname "$0")" && pwd)
+home=${LAB_HOME:-"$HOME/.local/share/manolito-m02"}
+mkdir -p "$home";cd "$home"
+sshargs=(-i "$home/clave" -p 2226 -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=10 -o UserKnownHostsFile="$home/hosts" -o StrictHostKeyChecking=accept-new debian@127.0.0.1)
+running(){ test -s pid && kill -0 "$(cat pid)" 2>/dev/null; }
+off(){ if running;then echo 'Apaga la máquina con ./lab apagar';exit 1;fi; }
+disk(){ qemu-img create -q -f qcow2 -F qcow2 -b "$1" "$2"; }
+case ${1:-} in
+crear)
+ off;test ! -e activo.qcow2 || { echo 'Ya existe el laboratorio';exit 1; }
+ url=https://cloud.debian.org/images/cloud/bookworm/latest
+ if ! test -s base.qcow2;then
+ curl -fsSL "$url/SHA512SUMS" -o SHA512SUMS
+ curl -fL "$url/debian-12-genericcloud-amd64.qcow2" -o descarga
+ mv descarga base.qcow2
+ fi
+ grep '  debian-12-genericcloud-amd64.qcow2$' SHA512SUMS|sed 's/debian-12-genericcloud-amd64/base/'|sha512sum -c -
+ test -f clave || ssh-keygen -q -t ed25519 -N '' -f clave
+ printf 'instance-id: manolito02\nlocal-hostname: tienda-lab\n' >meta-data
+ printf '#cloud-config\nssh_pwauth: false\nssh_authorized_keys:\n  - %s\n' "$(cat clave.pub)" >user-data
+ xorriso -as mkisofs -quiet -V cidata -J -r -o seed.iso user-data meta-data
+ disk base.qcow2 activo.qcow2
+ qemu-img resize -q activo.qcow2 12G
+ echo 'Disco listo · 12 GiB';;
+iniciar)
+ off
+ qemu-system-x86_64 -name manolito02 -accel kvm -cpu host -m 2048 -smp 2 -display none -nodefaults -serial file:consola.log -daemonize -pidfile pid -drive file=activo.qcow2,if=virtio,format=qcow2 -cdrom seed.iso -nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:2226-:22,hostfwd=tcp:127.0.0.1:8086-:80
+ for intento in {1..70};do if ssh "${sshargs[@]}" 'cloud-init status --wait && hostname' 2>/dev/null;then exit 0;fi;sleep 2;done
+ echo "Consulta $home/consola.log";exit 1;;
+ssh) shift;exec ssh "${sshargs[@]}" "$@";;
+apagar)
+ if running;then
+ ssh "${sshargs[@]}" 'sudo shutdown -h now' || :
+ for i in {1..60};do running || break;sleep 1;done
+ fi
+ off;echo 'Máquina apagada';;
+guardar|restaurar)
+ off
+ [[ ${2:-} =~ ^[a-z][a-z0-9-]{0,30}$ ]] || exit 2
+ snapshot="punto-$2.qcow2"
+ if [[ $1 == guardar ]];then
+ test ! -e "$snapshot" || { echo 'El punto ya existe';exit 1; }
+ qemu-img convert -O qcow2 activo.qcow2 "$snapshot.tmp"
+ mv "$snapshot.tmp" "$snapshot";echo "Punto guardado: $2"
+ else
+ test -f "$snapshot"
+ disk "$snapshot" nuevo.qcow2
+ mv activo.qcow2 "antes-$(date +%s%N).qcow2";mv nuevo.qcow2 activo.qcow2
+ echo "Punto restaurado: $2"
+ fi;;
+instalar)
+ tar -C "$here" -cf - app instalar.sh | ssh "${sshargs[@]}" 'mkdir -p ~/laboratorio && cd ~/laboratorio && tar xf - && sudo bash instalar.sh';;
+*) echo 'Uso: ./lab crear | iniciar | ssh | instalar | apagar | guardar NOMBRE | restaurar NOMBRE';exit 2;;
+esac
