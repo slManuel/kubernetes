@@ -1,24 +1,28 @@
 # Bienvenida a Kubernetes desde cero
 
-[Ver la bienvenida en YouTube](https://youtu.be/U4cTkKxXnY8) · [Temario](TEMARIO.md) · [Comandos](COMANDOS.md) · [Abrir el módulo 1](etapas/01/README.md)
+[Ver la bienvenida en YouTube](https://youtu.be/JfPad434ddw) · [Temario](TEMARIO.md) · [Comandos](COMANDOS.md) · [Abrir el módulo 1](etapas/01/README.md)
 
-Mañana empieza la promoción de Manolito Shop. Si una máquina falla mientras Ana paga, ¿qué tendría que ocurrir para que pueda completar su compra sin recibir dos cobros?
+Hola, soy Manolito Aprende. Te doy la bienvenida a Kubernetes desde cero. Si una aplicación deja de responder porque se apagó su servidor, ¿quién se da cuenta y quién intenta recuperarla?
 
-Esa pregunta tiene dos partes. Kubernetes puede intentar reemplazar una copia perdida de la aplicación. Para comprobar qué ocurrió con la compra también necesitaremos consultar los registros de pedidos y de pagos. Vamos a aprender ambas cosas desde el principio.
+Kubernetes organiza aplicaciones en contenedores. Imagina que le pides mantener tres copias disponibles. Si una desaparece, el sistema detecta la diferencia e intenta reemplazarla. ¿Y si a todas les falta el mismo archivo de inicio? Repetir el intento deja pendiente la causa del fallo. En este curso vas a aprender a distinguir esos casos.
+
+Para practicar, seguiremos la evolución de Manolito Shop. Empezaremos con una tienda en un solo servidor y sin Kubernetes. En el proyecto final tendrás que desplegarla en un clúster, responder a un incidente y demostrar que cada compra produjo un único cobro.
 
 ## Cómo seguir el curso
 
 | En el video | Qué hacer |
 |---|---|
-| 00:00 · La tienda | Escribe qué tendría que seguir funcionando si falla un servidor. |
-| 00:42 · El recorrido | Ubica tu módulo en el [temario](TEMARIO.md). Cada apertura explica por qué vale la pena aprender el tema. |
-| 01:31 · El primer problema | Antes de ver la solución, predice qué pasará al reiniciar las tres copias. |
-| 02:12 · Guías y comandos | Abre la etapa y busca la clase por su número. Intenta la práctica y contrasta tu respuesta con la guía. |
-| 02:59 · El proyecto final | Elige qué mediciones guardarías antes, durante y después de una promoción. |
+| 00:00 · Bienvenida | Piensa en una aplicación que te haya dejado esperando. ¿Qué pudo fallar? |
+| 00:48 · Kubernetes | Compara cuántas copias se piden y cuántas hay disponibles al desaparecer la del centro. |
+| 01:37 · Un fallo compartido | Explica por qué crear otra copia podría repetir el mismo fallo. |
+| 01:54 · Manolito Shop | Dibuja el recorrido de un pedido desde el navegador hasta el registro del pago. |
+| 02:28 · La tienda evoluciona | Identifica qué decisión obliga a pasar de una máquina a varias. |
+| 03:22 · Guías y comandos | Abre el [temario](TEMARIO.md) y localiza la primera guía. |
+| 03:58 · Proyecto final | Elige qué mediciones guardarías antes, durante y después de una promoción. |
 
 Para comenzar basta con papel y lápiz. En el segundo módulo prepararemos un laboratorio con datos ficticios. Trabaja allí y guarda un punto de retorno antes de provocar fallos.
 
-## Tu primer diagnóstico
+## Práctica opcional para preparar el módulo 2
 
 Tres copias buscan el programa en la carpeta actual. Las tres fallan. Observa esta salida de ejemplo antes de abrir la respuesta.
 

@@ -2,7 +2,7 @@
 
 ¿Qué ocurre entre pulsar «Pagar» y recibir un pedido confirmado? Seguiremos una tienda desde su primera compra de prueba hasta una promoción con cientos de clientes. En cada etapa tendremos que demostrar que los cambios mejoran la tienda sin perder pedidos.
 
-**[Empieza aquí · Bienvenida al curso](https://youtu.be/U4cTkKxXnY8)** · [Guía y primer diagnóstico](BIENVENIDA.md)
+**[Empieza aquí · Bienvenida al curso](https://youtu.be/JfPad434ddw)** · [Guía y primer diagnóstico](BIENVENIDA.md)
 
 **[¿Por qué empezamos con una tienda?](https://youtu.be/cwItYFU7Tiw)** · **[Comenzar con la primera compra](etapas/01/modulos/001/episodios/001/README.md)** · [Recorrer el temario](TEMARIO.md) · [Consultar comandos](COMANDOS.md)
 

@@ -4,9 +4,9 @@
 
 Esta referencia crece con los episodios. Las salidas son ejemplos abreviados y simulados. Los nombres reales varían. El episodio 001 no utiliza terminal.
 
-## Linux · bienvenida al curso
+## Linux · laboratorio del módulo 2
 
-En la [primera práctica](BIENVENIDA.md) interpretamos una terminal simulada. Estos ejemplos usan Linux con GNU coreutils. Tu carpeta y tus archivos pueden ser distintos.
+En la [práctica opcional de la bienvenida](BIENVENIDA.md) interpretamos una terminal simulada. Estos ejemplos usan Linux con GNU coreutils. Tu carpeta y tus archivos pueden ser distintos.
 
 | Comando | Para qué se utilizó | Salida del ejemplo |
 |---|---|---|

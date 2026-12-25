@@ -22,9 +22,9 @@ Kubernetes puede mantener varias copias de la tienda en funcionamiento. Para sab
 
 ## 002 · El laboratorio local
 
-**[Introducción en YouTube](https://youtu.be/lZNRUahzo-Q)** · ¿Por qué aprender Linux si queremos usar Kubernetes?
+**[Introducción en YouTube](https://youtu.be/F_EBfA2QEzk)** · Ayer Ana pudo comprar. Hoy la aplicación no arranca. ¿Dónde empezarías a investigar?
 
-Si falta un archivo indispensable, las tres copias de la tienda pueden fallar igual. En un laboratorio aislado aprenderás a investigar la causa sin poner en riesgo pedidos reales.
+Kubernetes ejecutará la tienda en un contenedor dentro de un pod. En nuestro laboratorio, el contenedor compartirá el núcleo de Linux del nodo. Aprenderás a comprobar qué archivo busca la aplicación y dónde.
 
 *Bases para CKA · CKAD*
 

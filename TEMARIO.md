@@ -4,7 +4,7 @@
 
 Los niveles orientan el aprendizaje. Los episodios con guía tienen enlace. Los demás forman parte del plan.
 
-**[Ver la bienvenida al curso](https://youtu.be/U4cTkKxXnY8)** · Conoce la metodología, los laboratorios y el proyecto final antes de empezar el módulo 1.
+**[Ver la bienvenida al curso](https://youtu.be/JfPad434ddw)** · Conoce la metodología, los laboratorios y el proyecto final antes de empezar el módulo 1.
 
 Cada módulo incluye una apertura y un cierre adicionales a las cinco clases numeradas. Empieza por la pregunta, realiza el laboratorio y vuelve a la pregunta con evidencia. Los videos disponibles tienen enlace.
 
