@@ -7,7 +7,7 @@
 - **001** · [Recorrer catálogo, carrito y pago como cliente](modulos/001/episodios/001/README.md)
 - **002** · [Separar navegador, servidor y base de datos](modulos/001/episodios/002/README.md)
 - **003** · [Seguir el identificador de un pedido de prueba](modulos/001/episodios/003/README.md)
-- **004** · Diagnóstico · El pago figura dos veces tras reintentar
+- **004** · [Diagnóstico · El pago figura dos veces tras reintentar](modulos/001/episodios/004/README.md)
 - **005** · Laboratorio · Dibujar el recorrido y comprobar un único cobro simulado
 
 **Evidencia** · Dibujar el recorrido y comprobar un único cobro simulado.
