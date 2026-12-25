@@ -1,0 +1,3 @@
+caso,producto,cantidad,precio_unitario_usd,envio_usd,total_esperado_usd,pedido,referencia_movimiento,hora,importe_observado_usd,existencias_iniciales,existencias_finales,accion_siguiente
+Compra confirmada,Audífonos azules,1,40,5,,,,,,3,,
+Caso sin confirmación,,,,,,,,,,,,

@@ -1,0 +1,126 @@
+# Comandos del curso
+
+[Inicio](README.md) · [Temario](TEMARIO.md) · [Episodio 420](etapas/08/modulos/084/episodios/420/README.md)
+
+Esta referencia crece con los episodios. Las salidas son ejemplos abreviados y simulados. Los nombres reales varían. El episodio 001 no utiliza terminal.
+
+## Kubernetes · consultas del episodio 420
+
+### Identificar los nodos de trabajo
+
+```bash
+kubectl get nodes -l role=worker
+```
+
+`get` lista objetos. `nodes` consulta nodos del clúster. `-l` filtra por etiqueta. La tienda usa la etiqueta personalizada `role=worker`. No todos los clústeres la tienen.
+
+```text
+NAME      STATUS
+nodo-01   Ready
+nodo-02   Ready
+nodo-03   Ready
+```
+
+En la primera alerta los nodos están listos. Esto no demuestra que los contenedores estén sanos. Si la lista aparece vacía, comprueba el contexto y las etiquetas antes de concluir que no hay nodos.
+
+### Investigar el pod original
+
+```bash
+kubectl describe pod -n tienda shop-2
+```
+
+`describe` detalla un recurso y los eventos disponibles. `pod` es el tipo, `-n tienda` selecciona el namespace y `shop-2` es el nombre. En la primera alerta buscamos el último estado del contenedor.
+
+```text
+Last State: Terminated
+  Reason: OOMKilled
+```
+
+El proceso anterior terminó por falta de memoria. Contrasta el límite configurado, el consumo y los eventos del nodo. En la segunda alerta la misma consulta muestra otro problema.
+
+```text
+Node:    nodo-02
+Status:  Failed
+Reason:  Evicted
+Message: Pod ephemeral local storage usage exceeds limit: 100Mi
+```
+
+El pod terminó por almacenamiento efímero. Limitar la RAM no borra los archivos conservados en emptyDir tras reiniciar un contenedor. Si el objeto ya se eliminó, la consulta puede devolver NotFound.
+
+### Seguir el reemplazo
+
+```bash
+kubectl describe pod -n tienda shop-4
+```
+
+Cambia el nombre consultado. Primero interesa la razón por la que el scheduler no puede asignarlo.
+
+```text
+Node:   <none>
+Status: Pending
+Warning  FailedScheduling  0/3 nodes are available:
+1 node(s) were unschedulable, 2 Insufficient memory.
+```
+
+Tras recuperar capacidad en el nodo 03, repite la consulta.
+
+```text
+Node: nodo-03
+Scheduled   Assigned to nodo-03
+Pulled      Image available
+Created     Container pedidos
+Started     Container pedidos
+```
+
+El proceso arrancó. Comprueba después la condición Ready y el recorrido de una compra. El evento Started por sí solo no garantiza disponibilidad.
+
+## Kubernetes · acciones del episodio 420
+
+Usa solo un laboratorio que administras. Verifica el contexto y anota el estado inicial. No habilites un nodo que otro operador haya retirado.
+
+### Suspender nuevas asignaciones ordinarias
+
+```bash
+kubectl cordon nodo-02
+```
+
+```text
+node/nodo-02 cordoned
+```
+
+Marca el nodo como no programable. No apaga el servidor ni expulsa los pods existentes. Un nodo puede seguir Ready y mostrar SchedulingDisabled. En el episodio se aísla para revisar el disco.
+
+### Volver a habilitar el nodo
+
+```bash
+kubectl uncordon nodo-02
+```
+
+```text
+node/nodo-02 uncordoned
+```
+
+Después de verificar disco, salud y versión de la aplicación, vuelve a admitir asignaciones. Comprueba el estado con la primera consulta. Esto no mueve automáticamente shop-4 desde el nodo 03.
+
+## Ejemplo adicional · listar pods por namespace
+
+Complemento de la guía, fuera de la terminal del video.
+
+```bash
+kubectl get pods -n tienda
+```
+
+`kubectl` es el cliente de Kubernetes. `get pods` lista pods. `-n` abrevia `--namespace` y requiere un nombre, en este caso `tienda`. Si lo omites se usa el namespace del contexto activo o default.
+
+```text
+NAME     READY   STATUS    RESTARTS   AGE
+shop-1   1/1     Running   0          20m
+shop-3   1/1     Running   0          20m
+shop-4   0/1     Running   0          8s
+```
+
+El tercer pod está en ejecución pero su contenedor todavía no figura listo. Contrasta la columna READY con STATUS y consulta el detalle de shop-4. Una lista vacía, un error de permisos y un objeto inesperado son síntomas distintos.
+
+## Linux, Docker y otras herramientas
+
+Se añadirán cuando aparezcan en los episodios. Cada entrada incluirá la clase de origen, propósito, parámetros, salida de ejemplo, interpretación, fallos habituales y forma de revertir los cambios cuando corresponda.
