@@ -4,6 +4,21 @@
 
 Esta referencia crece con los episodios. Las salidas son ejemplos abreviados y simulados. Los nombres reales varían. El episodio 001 no utiliza terminal.
 
+## Linux · bienvenida al curso
+
+En la [primera práctica](BIENVENIDA.md) interpretamos una terminal simulada. Estos ejemplos usan Linux con GNU coreutils. Tu carpeta y tus archivos pueden ser distintos.
+
+| Comando | Para qué se utilizó | Salida del ejemplo |
+|---|---|---|
+| `pwd` | Averiguar desde dónde se busca el programa. | `/home/ana/laboratorio` |
+| `ls` | Consultar los nombres visibles en la carpeta actual. | `bin    datos` |
+| `ls bin` | Revisar la carpeta `bin` sin cambiar de ubicación. | `tienda` |
+| `ls --help` | Leer cómo usar `ls`. | La ayuda comienza con la sintaxis del comando y enumera opciones. |
+| `./tienda` | En la simulación se intentó iniciar el programa en la carpeta actual. | Archivo no encontrado. |
+
+El prefijo `./` indica la carpeta actual. En el ejemplo, el archivo aparece en `./bin/tienda`. La bienvenida solo pide interpretar la salida. No hace falta instalar ni ejecutar programas para resolverla.
+
+
 ## Kubernetes · consultas del episodio 420
 
 ### Identificar los nodos de trabajo

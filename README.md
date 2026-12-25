@@ -4,6 +4,8 @@
 
 **[¿Por qué empezamos con una tienda?](https://youtu.be/cwItYFU7Tiw)** · **[Comenzar con la primera compra](etapas/01/modulos/001/episodios/001/README.md)** · [Recorrer el temario](TEMARIO.md) · [Consultar comandos](COMANDOS.md)
 
+[Guía de bienvenida y primer diagnóstico](BIENVENIDA.md)
+
 ## Cómo estudiar
 
 1. Abre la guía del episodio que estás viendo. Prueba el ejercicio antes de consultar la solución.
