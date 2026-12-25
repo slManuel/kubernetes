@@ -11,11 +11,12 @@
 3. Si la clase usa terminal, consulta los comandos al final de la guía. La referencia común explica sus opciones, salidas y riesgos.
 4. En los laboratorios usa entornos aislados, datos ficticios y permisos mínimos.
 
-El plan contiene 12 etapas, 120 módulos y 600 episodios. Hay dos guías disponibles en esta edición.
+El plan contiene 12 etapas, 120 módulos y 600 episodios. Las guías disponibles están enlazadas en cada etapa.
 
 | Episodio | Pregunta que podrás responder | Material |
 |---|---|---|
 | 001 | ¿Cómo sé si la compra salió bien? | [Guía y práctica](etapas/01/modulos/001/episodios/001/README.md) |
+| 002 | El viaje de un pedido | [Guía y práctica](etapas/01/modulos/001/episodios/002/README.md) |
 | 420 · piloto avanzado | ¿Por qué a veces cambia el contenedor y otras veces cambia el pod? | [Incidentes, eventos y comandos](etapas/08/modulos/084/episodios/420/README.md) |
 
 ## Otras ediciones
