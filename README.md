@@ -19,6 +19,7 @@ El plan contiene 12 etapas, 120 módulos y 600 episodios. Las guías disponibles
 | 002 | El viaje de un pedido | [Guía y práctica](etapas/01/modulos/001/episodios/002/README.md) |
 | 003 | Cómo seguir un pedido por su número | [Guía y práctica](etapas/01/modulos/001/episodios/003/README.md) |
 | 004 | ¿Por qué se cobró dos veces? | [Guía y práctica](etapas/01/modulos/001/episodios/004/README.md) |
+| 005 | Laboratorio · Una compra, un cobro | [Guía y práctica](etapas/01/modulos/001/episodios/005/README.md) |
 | 420 · piloto avanzado | ¿Por qué a veces cambia el contenedor y otras veces cambia el pod? | [Incidentes, eventos y comandos](etapas/08/modulos/084/episodios/420/README.md) |
 
 ## Otras ediciones

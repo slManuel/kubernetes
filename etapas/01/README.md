@@ -8,7 +8,7 @@
 - **002** · [Separar navegador, servidor y base de datos](modulos/001/episodios/002/README.md)
 - **003** · [Seguir el identificador de un pedido de prueba](modulos/001/episodios/003/README.md)
 - **004** · [Diagnóstico · El pago figura dos veces tras reintentar](modulos/001/episodios/004/README.md)
-- **005** · Laboratorio · Dibujar el recorrido y comprobar un único cobro simulado
+- **005** · [Laboratorio · Dibujar el recorrido y comprobar un único cobro simulado](modulos/001/episodios/005/README.md)
 
 **Evidencia** · Dibujar el recorrido y comprobar un único cobro simulado.
 
