@@ -1,6 +1,6 @@
 # 008 · Una compra de referencia
 
-[Ver video](https://youtu.be/CJIJVfRKG2A)
+[Ver video](https://youtu.be/hkz31k0Y4zc)
 
 [Volver al módulo](../../README.md)
 

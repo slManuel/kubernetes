@@ -1,6 +1,6 @@
 # 009 · ¿Falta el programa o está mal la ruta?
 
-[Ver video](https://youtu.be/BWZbyMoOljs)
+[Ver video](https://youtu.be/aS-qEFifE3A)
 
 [Volver al módulo](../../README.md)
 

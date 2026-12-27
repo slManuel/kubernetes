@@ -1,6 +1,6 @@
 # 010 · Restaurar y repetir una compra
 
-[Ver video](https://youtu.be/FbZRRUK_Ekw)
+[Ver video](https://youtu.be/1RBOWWiC7Yc)
 
 [Volver al módulo](../../README.md)
 

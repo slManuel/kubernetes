@@ -29,12 +29,12 @@ Kubernetes ejecutará la tienda en un contenedor dentro de un pod. En nuestro la
 *Bases para CKA · CKAD*
 
 - **006** · [Preparar una máquina Linux aislada y guardar un punto de retorno](modulos/002/episodios/006/README.md) · [1. Anfitrión](https://youtu.be/7edZWYmBwLA) · [2. Arranque de Debian](https://youtu.be/_c-uItFIXmc) · [3. SSH y copia limpia](https://youtu.be/pxMkltfeqoE)
-- **007** · [Moverse por la terminal y pedir ayuda](modulos/002/episodios/007/README.md) · [Ver video](https://youtu.be/uLgxy1Xrxqg)
-- **008** · [Preparar la tienda de ejemplo, su base y la caché con datos ficticios](modulos/002/episodios/008/README.md) · [Ver video](https://youtu.be/CJIJVfRKG2A)
-- **009** · [Diagnóstico · Comando ausente o ruta equivocada](modulos/002/episodios/009/README.md) · [Ver video](https://youtu.be/BWZbyMoOljs)
-- **010** · [Laboratorio · Restaurar el laboratorio y repetir una compra](modulos/002/episodios/010/README.md) · [Ver video](https://youtu.be/FbZRRUK_Ekw)
+- **007** · [Moverse por la terminal y pedir ayuda](modulos/002/episodios/007/README.md) · [Ver video](https://youtu.be/aaevllJToKQ)
+- **008** · [Preparar la tienda de ejemplo, su base y la caché con datos ficticios](modulos/002/episodios/008/README.md) · [Ver video](https://youtu.be/hkz31k0Y4zc)
+- **009** · [Diagnóstico · Comando ausente o ruta equivocada](modulos/002/episodios/009/README.md) · [Ver video](https://youtu.be/aS-qEFifE3A)
+- **010** · [Laboratorio · Restaurar el laboratorio y repetir una compra](modulos/002/episodios/010/README.md) · [Ver video](https://youtu.be/1RBOWWiC7Yc)
 
-**[Cierre en YouTube](https://youtu.be/KIuc72Og0V4)** · Cuando un contenedor se reinicie, comprobarás si el programa existe y si la aplicación lo busca en la carpeta correcta.
+**[Cierre en YouTube](https://youtu.be/-YUEljZZjoA)** · Cuando un contenedor se reinicie, comprobarás si el programa existe y si la aplicación lo busca en la carpeta correcta.
 
 **Evidencia** · Restaurar el laboratorio y repetir una compra.
 

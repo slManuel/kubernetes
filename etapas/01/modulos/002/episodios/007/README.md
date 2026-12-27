@@ -1,6 +1,6 @@
 # 007 · ¿En qué máquina y en qué carpeta estoy?
 
-[Ver video](https://youtu.be/uLgxy1Xrxqg)
+[Ver video](https://youtu.be/aaevllJToKQ)
 
 [Volver al módulo](../../README.md)
 

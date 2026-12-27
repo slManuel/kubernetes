@@ -5,10 +5,10 @@
 Ayer Ana compró unos audífonos. Hoy la tienda no arranca. ¿Cómo comprobarías si el programa desapareció o si lo estamos buscando en otra carpeta? Antes de poner la tienda en Kubernetes practicaremos con una sola máquina. Si el comando de arranque apunta a un archivo inexistente, crear más réplicas repetirá el fallo.
 
 1. [006 · Crear la máquina virtual y guardar Linux limpio](episodios/006/README.md) · [1. Anfitrión](https://youtu.be/7edZWYmBwLA) · [2. Arranque de Debian](https://youtu.be/_c-uItFIXmc) · [3. SSH y copia limpia](https://youtu.be/pxMkltfeqoE)
-2. [007 · Encontrar tu ubicación y pedir ayuda en la terminal](episodios/007/README.md) · [Ver video](https://youtu.be/uLgxy1Xrxqg)
-3. [008 · Instalar la tienda y comprobar un pedido](episodios/008/README.md) · [Ver video](https://youtu.be/CJIJVfRKG2A)
-4. [009 · Investigar un error de arranque sin reinstalar](episodios/009/README.md) · [Ver video](https://youtu.be/BWZbyMoOljs)
-5. [010 · Restaurar y comparar dos compras](episodios/010/README.md) · [Ver video](https://youtu.be/FbZRRUK_Ekw)
+2. [007 · Encontrar tu ubicación y pedir ayuda en la terminal](episodios/007/README.md) · [Ver video](https://youtu.be/aaevllJToKQ)
+3. [008 · Instalar la tienda y comprobar un pedido](episodios/008/README.md) · [Ver video](https://youtu.be/hkz31k0Y4zc)
+4. [009 · Investigar un error de arranque sin reinstalar](episodios/009/README.md) · [Ver video](https://youtu.be/aS-qEFifE3A)
+5. [010 · Restaurar y comparar dos compras](episodios/010/README.md) · [Ver video](https://youtu.be/1RBOWWiC7Yc)
 
 ## ¿Dónde trabajo?
 
@@ -20,7 +20,7 @@ El [asistente](lab/lab) guarda el disco, los puntos de retorno y la clave privad
 
 ## Cierre · ¿Qué demostraste?
 
-[Ver el cierre del módulo](https://youtu.be/KIuc72Og0V4)
+[Ver el cierre del módulo](https://youtu.be/-YUEljZZjoA)
 
 Sin consultar las soluciones, encuentra el ejecutable, explica quién escucha en cada puerto y muestra el estado antes y después de restaurar. ¿Qué descarta que un reintento haya causado un cobro doble? Compara el identificador del movimiento, el total y las existencias en las [pruebas del laboratorio](EVIDENCIA.md).
 
