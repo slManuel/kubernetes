@@ -1,6 +1,6 @@
 # 006 · Tu primera máquina Linux
 
-[Ver video](https://youtu.be/pD0APz1L2wc)
+[1. Anfitrión](https://youtu.be/7edZWYmBwLA) · [2. Arranque de Debian](https://youtu.be/_c-uItFIXmc) · [3. SSH y copia limpia](https://youtu.be/pxMkltfeqoE)
 
 [Volver al módulo](../../README.md)
 

@@ -22,13 +22,13 @@ Kubernetes puede mantener varias copias de la tienda en funcionamiento. Para sab
 
 ## 002 · El laboratorio local
 
-**[Introducción en YouTube](https://youtu.be/F_EBfA2QEzk)** · Ayer Ana pudo comprar. Hoy la aplicación no arranca. ¿Dónde empezarías a investigar?
+**[Introducción en YouTube](https://youtu.be/LaNaCgFUaO0)** · Ayer Ana pudo comprar. Hoy la aplicación no arranca. ¿Dónde empezarías a investigar?
 
 Kubernetes ejecutará la tienda en un contenedor dentro de un pod. En nuestro laboratorio, el contenedor compartirá el núcleo de Linux del nodo. Aprenderás a comprobar qué archivo busca la aplicación y dónde.
 
 *Bases para CKA · CKAD*
 
-- **006** · [Preparar una máquina Linux aislada y guardar un punto de retorno](modulos/002/episodios/006/README.md) · [Ver video](https://youtu.be/pD0APz1L2wc)
+- **006** · [Preparar una máquina Linux aislada y guardar un punto de retorno](modulos/002/episodios/006/README.md) · [1. Anfitrión](https://youtu.be/7edZWYmBwLA) · [2. Arranque de Debian](https://youtu.be/_c-uItFIXmc) · [3. SSH y copia limpia](https://youtu.be/pxMkltfeqoE)
 - **007** · [Moverse por la terminal y pedir ayuda](modulos/002/episodios/007/README.md) · [Ver video](https://youtu.be/uLgxy1Xrxqg)
 - **008** · [Preparar la tienda de ejemplo, su base y la caché con datos ficticios](modulos/002/episodios/008/README.md) · [Ver video](https://youtu.be/CJIJVfRKG2A)
 - **009** · [Diagnóstico · Comando ausente o ruta equivocada](modulos/002/episodios/009/README.md) · [Ver video](https://youtu.be/BWZbyMoOljs)

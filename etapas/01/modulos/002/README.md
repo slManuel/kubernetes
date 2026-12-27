@@ -1,10 +1,10 @@
 # Módulo 02 · El laboratorio local
 
-[Ver la introducción](https://youtu.be/F_EBfA2QEzk) · [Ruta del curso](../../README.md) · [Comandos](../../../../COMANDOS.md)
+[Ver la introducción](https://youtu.be/LaNaCgFUaO0) · [Ruta del curso](../../README.md) · [Comandos](../../../../COMANDOS.md)
 
 Ayer Ana compró unos audífonos. Hoy la tienda no arranca. ¿Cómo comprobarías si el programa desapareció o si lo estamos buscando en otra carpeta? Antes de poner la tienda en Kubernetes practicaremos con una sola máquina. Si el comando de arranque apunta a un archivo inexistente, crear más réplicas repetirá el fallo.
 
-1. [006 · Crear la máquina virtual y guardar Linux limpio](episodios/006/README.md) · [Ver video](https://youtu.be/pD0APz1L2wc)
+1. [006 · Crear la máquina virtual y guardar Linux limpio](episodios/006/README.md) · [1. Anfitrión](https://youtu.be/7edZWYmBwLA) · [2. Arranque de Debian](https://youtu.be/_c-uItFIXmc) · [3. SSH y copia limpia](https://youtu.be/pxMkltfeqoE)
 2. [007 · Encontrar tu ubicación y pedir ayuda en la terminal](episodios/007/README.md) · [Ver video](https://youtu.be/uLgxy1Xrxqg)
 3. [008 · Instalar la tienda y comprobar un pedido](episodios/008/README.md) · [Ver video](https://youtu.be/CJIJVfRKG2A)
 4. [009 · Investigar un error de arranque sin reinstalar](episodios/009/README.md) · [Ver video](https://youtu.be/BWZbyMoOljs)
