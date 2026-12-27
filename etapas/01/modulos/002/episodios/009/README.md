@@ -49,3 +49,14 @@ exit
 ```
 
 La segunda consulta pasa por Nginx en el puerto 80. Si solo funciona la primera, comprueba Nginx. Si ves «Address already in use», verifica si otra instancia ya escucha en 8080 antes de arrancar una más. Si el archivo existe pero el arranque falla, revisa permisos y el intérprete de la primera línea. En Kubernetes comprobarás también la ruta y el directorio de trabajo configurados para el contenedor. [Continúa al 010](../010/README.md).
+
+### El servicio figura activo y aún recibo 502
+
+En Debian, prueba una lectura con reintentos acotados mientras termina el arranque.
+
+```bash
+curl -fsS --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/api/estado
+echo $?
+```
+
+Con una respuesta correcta verás el resumen y código de salida 0. Si persiste el fallo, compara la lectura directa del puerto 8080 con la entrada de Nginx por el 80 y consulta el diario de tienda. Una unidad activa puede estar inicializándose. No repitas una compra para medir disponibilidad.

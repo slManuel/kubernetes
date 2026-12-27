@@ -2,6 +2,8 @@
 
 [Volver al inicio](README.md) · [Referencia de comandos](COMANDOS.md)
 
+[Contrastar los 120 módulos con seis programas de certificación](RUTA-DE-EVALUACION.md)
+
 Los niveles orientan el aprendizaje. Los episodios con guía tienen enlace. Los demás forman parte del plan.
 
 **[Ver la bienvenida al curso](https://youtu.be/JfPad434ddw)** · Conoce la metodología, los laboratorios y el proyecto final antes de empezar el módulo 1.

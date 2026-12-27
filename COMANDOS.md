@@ -163,3 +163,7 @@ Se añadirán cuando aparezcan en los episodios. Cada entrada incluirá la clase
 | VM | `sudo systemctl start tienda` | Tras Ctrl+C devuelve la aplicación a systemd |
 | Anfitrión | `curl -s http://127.0.0.1:8086/api/estado` | Consulta pedidos, cobros, total y pares a través de Nginx |
 | Anfitrión | `python3 pruebas.py` | Desde lista espera tres compras y cero pares al finalizar |
+
+### 009 · Disponibilidad tras el arranque
+
+Dentro de Debian, ejecuta `curl -fsS --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/api/estado`. La opción `-f` marca como fallo las respuestas HTTP de error, `-sS` oculta el progreso y conserva los errores. Se permiten cinco reintentos de errores transitorios con un segundo de espera y se incluye el rechazo de conexión. Un resultado correcto muestra el resumen de la tienda. Consulta `echo $?` enseguida. El 0 confirma que curl terminó correctamente. Compara también las cifras de la respuesta.

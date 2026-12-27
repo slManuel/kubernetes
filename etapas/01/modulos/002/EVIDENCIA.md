@@ -39,3 +39,14 @@ Después de iniciar Redis, el campo cache volvió a «activa». El resto de los 
 | Después de repetir la compra | | | | | |
 
 Para comprobar la recuperación compara los datos de la primera y la tercera fila. En la segunda fila debes poder explicar por qué ya no aparece el pedido anterior. Todos los pagos de este laboratorio son locales y ficticios. Restaurar un disco no anula un pago enviado a un proveedor externo.
+
+## Segunda ejecución aislada · 27 de diciembre de 2026
+
+Se creó un disco nuevo con Debian 12, QEMU y KVM a partir de la imagen local verificada. Para evitar conflictos se usaron los puertos de anfitrión 29226 y 29086 en esta repetición. Los ejemplos de la guía mantienen 2226 y 8086. No se repitió la descarga de la imagen.
+
+- **006–007.** Dos CPU virtuales, disco virtual de 12 GiB y nombre tienda-lab. El listado vacío devolvió 0. La carpeta inexistente devolvió 2.
+- **008.** En el navegador, el primer envío y su reintento devolvieron 1048 y MOV-731. Los dos resúmenes indicaron dos pares y un cobro ficticio de $45. Redis inactivo cambió la señal de caché. El respaldo del nombre está en el código de la aplicación.
+- **009.** Una lectura hecha justo después de arrancar el servicio devolvió 502 y al segundo siguiente 200. Comprueba la respuesta HTTP además del estado de la unidad.
+- **010.** Restaurar lista recuperó tres pares y cero cobros. Tras otra restauración, diez envíos de Ana con la misma clave dieron un pedido. De cinco compradores nuevos solo dos obtuvieron producto. Los otros tres recibieron 409. Al final se registraron tres cobros por $135 y cero pares.
+
+Se apagó la máquina temporal. Los cobros son simulados.
