@@ -8,6 +8,8 @@
 
 **[Módulo 02 · Instala Manolito Shop en una máquina virtual](etapas/01/modulos/002/README.md)** · [Resultados del laboratorio](etapas/01/modulos/002/EVIDENCIA.md)
 
+**[Módulo 04 · Procesos y servicios](etapas/01/modulos/004/README.md)** · Laboratorio de señales y recuperación
+
 ## Cómo estudiar
 
 1. Abre la guía del episodio que estás viendo. Prueba el ejercicio antes de consultar la solución.

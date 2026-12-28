@@ -167,3 +167,22 @@ Se añadirán cuando aparezcan en los episodios. Cada entrada incluirá la clase
 ### 009 · Disponibilidad tras el arranque
 
 Dentro de Debian, ejecuta `curl -fsS --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/api/estado`. La opción `-f` marca como fallo las respuestas HTTP de error, `-sS` oculta el progreso y conserva los errores. Se permiten cinco reintentos de errores transitorios con un segundo de espera y se incluye el rechazo de conexión. Un resultado correcto muestra el resumen de la tienda. Consulta `echo $?` enseguida. El 0 confirma que curl terminó correctamente. Compara también las cifras de la respuesta.
+
+## Procesos y servicios · [Módulo 04](etapas/01/modulos/004/README.md)
+
+Las salidas de esta sección son extractos del ensayo en Debian. El PID puede variar. Las variables de unidad se crean dentro de ensayo.sh.
+
+| Orden o fragmento | Cómo se lee | Resultado observado |
+|---|---|---|
+| `systemctl cat tienda` | Abre la definición de la unidad. | User=tienda y ExecStart=/opt/tienda/bin/tienda |
+| `systemctl is-active tienda` | Consulta si la unidad está activa. | active |
+| `systemctl show tienda -p MainPID` | Selecciona la propiedad del proceso principal. | MainPID=497 |
+| `ps -p 497 -o pid,user,comm,args` | Elige tu PID y las columnas de identidad y argumentos. | Python ejecuta el archivo tienda con la cuenta tienda. |
+| `sudo ss -ltnp '( sport = :8080 )'` | Escuchas TCP, números, procesos y filtro por puerto local. | LISTEN en 127.0.0.1:8080, pid=497, fd=3 |
+| `curl -i -sS http://127.0.0.1:8080/api/estado` | Incluye cabeceras y conserva los errores sin progreso. | HTTP/1.0 200 OK y el inventario |
+| `systemd-run` | El ayudante crea una unidad temporal con Type=exec y User=tienda. | Started no garantiza que el puerto ya esté listo. |
+| `sudo systemctl kill --kill-whom=main --signal=SIGTERM "$unit.service"` | Solicita la salida del proceso principal de la práctica. | El diario confirma la señal y el cierre. |
+| `sudo journalctl --no-pager -u "$unit.service" -n 6 -o cat` | Últimos seis mensajes de esa unidad sin paginador ni prefijos. | Se esperaba el puerto de ensayo 18080 |
+| `systemctl is-failed "$unit.service"` | Consulta si la unidad falló. | failed |
+| `sudo systemctl reset-failed "$unit.service"` | Limpia el estado fallido. | Hay que corregir el argumento al crear de nuevo la unidad. |
+| `sudo systemctl restart "$unit.service"` | Reinicia la unidad de ensayo ya corregida. | Se verifica con get y MainPID. |

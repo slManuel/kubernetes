@@ -1,0 +1,30 @@
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 2 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+{"pedidos": 0, "cobros": 0, "total": 0, "pares": 3, "producto": "Audífonos azules", "cache": "activa"}
+MainPID=13977
+ActiveState=active
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=13977,fd=3))
+Started practica-m04-T2ZGnu.service - /usr/bin/python3 /srv/m04-T2ZGnu/consulta.py 18080.
+127.0.0.1 - - [28/Dec/2026 08:37:15] "GET /api/estado HTTP/1.1" 200 -
+practica-m04-T2ZGnu.service: Sent signal SIGTERM to main process 13977 (python3) on client request.
+SIGTERM recibido. Cerrando la escucha.
+Escucha cerrada.
+practica-m04-T2ZGnu.service: Deactivated successfully.
+practica-m04-T2ZGnu.service: Consumed 3.283s CPU time.
+failed
+practica-m04-T2ZGnu.service: Consumed 3.283s CPU time.
+Starting practica-m04-T2ZGnu.service - /usr/bin/python3 /srv/m04-T2ZGnu/consulta.py 18081...
+Started practica-m04-T2ZGnu.service - /usr/bin/python3 /srv/m04-T2ZGnu/consulta.py 18081.
+Se esperaba el puerto de ensayo 18080
+practica-m04-T2ZGnu.service: Main process exited, code=exited, status=1/FAILURE
+practica-m04-T2ZGnu.service: Failed with result 'exit-code'.
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+{"pedidos": 0, "cobros": 0, "total": 0, "pares": 3, "producto": "Audífonos azules", "cache": "activa"}
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 9 ms: Couldn't connect to server
+{"pedidos": 0, "cobros": 0, "total": 0, "pares": 3, "producto": "Audífonos azules", "cache": "activa"}
+MainPID=14020
+ActiveState=active
+{"pedidos": 0, "cobros": 0, "total": 0, "pares": 3, "producto": "Audífonos azules", "cache": "activa"}

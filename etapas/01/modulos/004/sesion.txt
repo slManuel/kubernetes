@@ -1,0 +1,31 @@
+tienda-lab
+debian
+active
+MainPID=497
+ExecStart={ path=/opt/tienda/bin/tienda ; argv[]=/opt/tienda/bin/tienda ; ignore_errors=no ; start_time=[Fri 2026-12-25 22:07:59 UTC] ; stop_time=[n/a] ; pid=497 ; code=(null) ; status=0/0 }
+WorkingDirectory=/opt/tienda
+User=tienda
+    PID USER     COMMAND         COMMAND
+    497 tienda   tienda          /usr/bin/python3 /opt/tienda/bin/tienda
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("tienda",pid=497,fd=3))
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.11.2
+Date: Mon, 28 Dec 2026 08:24:02 GMT
+Content-Type: application/json; charset=utf-8
+Cache-Control: no-store
+Content-Length: 103
+
+{"pedidos": 0, "cobros": 0, "total": 0, "pares": 3, "producto": "Audífonos azules", "cache": "activa"}
+# /etc/systemd/system/tienda.service
+[Unit]
+Description=Manolito Shop
+After=postgresql.service redis-server.service
+[Service]
+User=tienda
+WorkingDirectory=/opt/tienda
+ExecStart=/opt/tienda/bin/tienda
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
