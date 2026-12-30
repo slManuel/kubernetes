@@ -28,7 +28,7 @@ Pedido | Movimiento | Importe | Estado
 - 01:13 1 · Enviar la compra
 - 02:07 6 · Guardar pedido y descontar un par
 - 02:41 Cuatro peticiones y cuatro respuestas
-- 03:17 Tienda · sinrespuesta
+- 03:17 Simulación de la respuesta perdida
 - 03:29 Prueba real del reintento con la misma clave
 - 04:05 Regreso al mapa con evidencia
 
