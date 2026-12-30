@@ -4,6 +4,29 @@
 
 Esta referencia crece con los episodios. Las salidas son ejemplos abreviados y simulados. Los nombres reales varían. El episodio 001 no utiliza terminal.
 
+## Manolito Shop · Módulo 1
+
+### Consulta de un pedido y su movimiento
+
+En el [episodio 003](etapas/01/modulos/001/episodios/003/README.md) ejecutamos esta consulta de lectura sobre los registros de prueba.
+
+```sql
+SELECT p.id AS pedido, c.id AS cobro, c.importe
+FROM pedidos p JOIN cobros c ON c.pedido=p.id
+ORDER BY p.id;
+```
+
+`SELECT` elige las columnas que devuelve PostgreSQL. `p` y `c` son alias para las tablas de pedidos y cobros. `JOIN ... ON c.pedido=p.id` enlaza cada movimiento con su pedido. `ORDER BY p.id` ordena las filas por número de pedido. En la salida de la práctica, `1048 | 731 | 45` vincula el pedido 1048 con el cobro 731 por $45. La aplicación presenta esa última referencia como `MOV-731`.
+
+### Peticiones HTTP del laboratorio de compra
+
+| Petición | Cómo se lee | Resultado del ensayo |
+|---|---|---|
+| `GET /api/estado` | Pide el resumen de registros de la tienda. | Después de la compra de Ana, un pedido, un cobro y dos pares en inventario. |
+| `POST /api/pedidos` con `Idempotency-Key: ana-01` | Envía la intención de compra. Repetir la misma clave permite reconocer la intención anterior. | Los dos intentos devolvieron `200 OK`, pedido `1048` y `MOV-731`. El resumen final conserva un solo cobro ficticio. |
+
+Consulta los [datos crudos del ensayo](etapas/01/modulos/001/episodios/003/evidencia.json) y el [ejercicio del episodio 005](etapas/01/modulos/001/episodios/005/README.md). La ruta de catálogo mostrada en la recreación pertenece al ejemplo visual.
+
 ## Linux · laboratorio del módulo 2
 
 En la [práctica opcional de la bienvenida](BIENVENIDA.md) interpretamos una terminal simulada. Estos ejemplos usan Linux con GNU coreutils. Tu carpeta y tus archivos pueden ser distintos.

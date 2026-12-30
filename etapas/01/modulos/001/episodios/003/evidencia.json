@@ -1,0 +1,124 @@
+{
+  "fuente": "Kubernetes · módulo 002 · lab/app/tienda",
+  "fuente_sha256": "05d05adcda9af77040bdb2da48ea5d88729666db26b54795218e9068db784bfd",
+  "inicial": {
+    "metodo": "GET",
+    "ruta": "/api/estado",
+    "codigo": 200,
+    "razon": "OK",
+    "json": {
+      "pedidos": 0,
+      "cobros": 0,
+      "total": 0,
+      "pares": 3,
+      "producto": "Audífonos azules",
+      "cache": "sin caché"
+    }
+  },
+  "primera": {
+    "metodo": "POST",
+    "ruta": "/api/pedidos",
+    "clave": "ana-01",
+    "codigo": 200,
+    "razon": "OK",
+    "json": {
+      "pedidos": 1,
+      "cobros": 1,
+      "total": 45,
+      "pares": 2,
+      "pedido": 1048,
+      "movimiento": "MOV-731",
+      "importe": 45,
+      "producto": "Audífonos azules",
+      "cache": "sin caché"
+    }
+  },
+  "despues_primera": {
+    "metodo": "GET",
+    "ruta": "/api/estado",
+    "codigo": 200,
+    "razon": "OK",
+    "json": {
+      "pedidos": 1,
+      "cobros": 1,
+      "total": 45,
+      "pares": 2,
+      "producto": "Audífonos azules",
+      "cache": "sin caché"
+    }
+  },
+  "reintento": {
+    "metodo": "POST",
+    "ruta": "/api/pedidos",
+    "clave": "ana-01",
+    "codigo": 200,
+    "razon": "OK",
+    "json": {
+      "pedidos": 1,
+      "cobros": 1,
+      "total": 45,
+      "pares": 2,
+      "pedido": 1048,
+      "movimiento": "MOV-731",
+      "importe": 45,
+      "producto": "Audífonos azules",
+      "cache": "sin caché"
+    }
+  },
+  "despues_reintento": {
+    "metodo": "GET",
+    "ruta": "/api/estado",
+    "codigo": 200,
+    "razon": "OK",
+    "json": {
+      "pedidos": 1,
+      "cobros": 1,
+      "total": 45,
+      "pares": 2,
+      "producto": "Audífonos azules",
+      "cache": "sin caché"
+    }
+  },
+  "otras_compras": [
+    {
+      "metodo": "POST",
+      "ruta": "/api/pedidos",
+      "clave": "luis-01",
+      "codigo": 200,
+      "razon": "OK",
+      "json": {
+        "pedidos": 2,
+        "cobros": 2,
+        "total": 90,
+        "pares": 1,
+        "pedido": 1049,
+        "movimiento": "MOV-732",
+        "importe": 45,
+        "producto": "Audífonos azules",
+        "cache": "sin caché"
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/pedidos",
+      "clave": "ines-01",
+      "codigo": 200,
+      "razon": "OK",
+      "json": {
+        "pedidos": 3,
+        "cobros": 3,
+        "total": 135,
+        "pares": 0,
+        "pedido": 1050,
+        "movimiento": "MOV-733",
+        "importe": 45,
+        "producto": "Audífonos azules",
+        "cache": "sin caché"
+      }
+    }
+  ],
+  "tabla": {
+    "sql": "SELECT p.id AS pedido, c.id AS cobro, c.importe FROM pedidos p JOIN cobros c ON c.pedido=p.id ORDER BY p.id;",
+    "salida": "pedido | cobro | importe \n--------+-------+---------\n   1048 |   731 |      45\n   1049 |   732 |      45\n   1050 |   733 |      45\n(3 rows)"
+  }
+}

@@ -10,25 +10,28 @@ Dibuja la compra de Ana. Numera las ocho flechas. Comprueba el importe, el pedid
 
 Pedido | Movimiento | Importe | Estado
 ---|---|---|---
-1047 | MOV-730 | $45 | Aprobado
-1048 | MOV-731 | $45 | Aprobado
-1049 | MOV-732 | $60 | Aprobado
+1048 | MOV-731 | $45 | Registrado
+1049 | MOV-732 | $45 | Registrado
+1050 | MOV-733 | $45 | Registrado
 
 <details>
 <summary>Comprobar la respuesta</summary>
 
-1. Navegador → aplicación, pedir la compra. 2. Aplicación → datos, consultar. 3. Datos → aplicación, 40 dólares y tres unidades. 4. Aplicación → pagos, cobrar 45 con el envío. 5. Pagos → aplicación, MOV-731 aprobado. 6. Aplicación → datos, guardar el pedido 1048 y descontar un par. 7. Datos → aplicación, guardado y dos pares disponibles. 8. Aplicación → navegador, confirmar. Si se pierde el último mensaje, consulta Mis pedidos y el movimiento antes de reintentar.
+1. Navegador → aplicación, pedir la compra. 2. Aplicación → datos, consultar. 3. Datos → aplicación, 40 dólares y tres unidades. 4. Aplicación → pagos, cobrar 45 con el envío. 5. Pagos → aplicación, MOV-731 aprobado. 6. Aplicación → datos, guardar el pedido 1048 y descontar un par. 7. Datos → aplicación, guardado y dos pares disponibles. 8. Aplicación → navegador, confirmar. Si se pierde el último mensaje, consulta los registros antes de volver a pagar. El laboratorio permite consultar el resumen mediante GET /api/estado.
 
 </details>
 
 ## Recorrido del episodio
 
-- 00:00 El laboratorio de Manolito Shop
-- 00:31 Dibuja las cuatro piezas
-- 01:05 Anota el resultado de la consulta
-- 01:38 Guarda el pedido y el movimiento
-- 02:15 Compara tu dibujo con el mapa
-- 02:53 Variante sin confirmación
+- 00:00 Prueba de un único cobro
+- 00:37 Separar recorrido y pruebas
+- 01:13 1 · Enviar la compra
+- 02:07 6 · Guardar pedido y descontar un par
+- 02:41 Cuatro peticiones y cuatro respuestas
+- 03:17 Tienda · sinrespuesta
+- 03:29 La prueba permanece sin la confirmación
+- 04:05 Regreso al mapa con evidencia
+
 
 ## Notas para repasar
 
@@ -58,15 +61,15 @@ Traza la última flecha desde la aplicación hasta el navegador. Ana recibe la c
 
 Compara tu hoja con el mapa. Debes tener cuatro solicitudes y cuatro respuestas. La aplicación se comunica con los otros tres componentes. El navegador nunca consulta directamente la base de datos.
 
-Ahora revisa los registros simulados de esta prueba. Dos pedidos tienen el mismo importe. ¿Qué referencia corresponde a Ana y cuántos movimientos aprobados pertenecen a su pedido?
+Ahora revisa los registros de prueba. Varias compras tienen el mismo importe. ¿Qué referencia corresponde a Ana y cuántos movimientos aprobados pertenecen a su pedido?
 
 Para el pedido mil cuarenta y ocho encontramos un único movimiento aprobado, el setecientos treinta y uno. Su importe coincide con los cuarenta y cinco dólares esperados.
 
 Cambiemos solamente el último paso de la simulación. La tienda guarda la compra, pero la confirmación se pierde antes de llegar al navegador. ¿Qué comprobarías antes de intentar pagar nuevamente?
 
-Consulta Mis pedidos y compara el registro con los movimientos simulados del servicio de pago. Encontramos el pedido mil cuarenta y ocho y un solo cobro aprobado. Podemos recuperar la confirmación sin volver a pagar.
+En una base temporal se ejecutaron dos POST a /api/pedidos con la misma clave ana-01. Las respuestas devolvieron 1048 y MOV-731. GET /api/estado confirmó un pedido, un cobro y dos pares después de ambos POST. La pérdida de la confirmación pertenece a la simulación visual. Puedes cotejar la prueba en el [registro del laboratorio del 003](../003/evidencia.json).
 
-Conserva tu dibujo y la tabla de comprobación. Ya sabes qué verificar cuando una compra termina correctamente. En el próximo episodio prepararemos un laboratorio aislado de Linux para continuar las pruebas.
+Conserva tu dibujo y la tabla de comprobación. Ya sabes qué verificar cuando una compra termina correctamente. En el cierre del módulo usarás la prueba para explicar qué comprobar si no llega una confirmación. El laboratorio aislado de Linux se prepara en el módulo 2.
 
 ## Comandos
 

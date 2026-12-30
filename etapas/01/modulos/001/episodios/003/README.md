@@ -1,73 +1,68 @@
 # 003 · Seguir el identificador de un pedido de prueba
 
-[Volver al módulo](../../../../README.md) · [Temario](../../../../../../TEMARIO.md)
+[Volver a la etapa](../../../../README.md) · [Temario](../../../../../../TEMARIO.md)
 
-## Ejercicio
+## Del inicio al catálogo
 
-Simulación con datos ficticios. No realices pagos reales.
+En la recreación de Manolito Shop, «Ver catálogo» envía `GET /api/catalogo` desde el navegador. Esa ruta pertenece al ejemplo visual. El laboratorio del curso tiene `GET /api/estado` para consultar el resumen de la tienda.
 
-Compara los registros de abajo. ¿Cuál corresponde a Ana si su comprobante dice 1048? ¿Bastaría con filtrar por 45 dólares?
+1. El navegador muestra la página inicial y envía la solicitud al pulsar «Ver catálogo».
+2. La aplicación consulta a PostgreSQL y recibe la fila del producto. El ejemplo usa audífonos azules, $40 y tres pares disponibles al comienzo.
+3. La aplicación prepara el mensaje de respuesta. El navegador recibe el estado 200 y construye el catálogo visible a partir de los datos.
 
-Pedido | Movimiento | Importe | Estado
----|---|---|---
-1047 | MOV-730 | $45 | Aprobado
-1048 | MOV-731 | $45 | Aprobado
-1049 | MOV-732 | $60 | Aprobado
+```mermaid
+sequenceDiagram
+    participant N as Navegador
+    participant A as Aplicación de la tienda
+    participant D as PostgreSQL
+    N->>A: GET /api/catalogo
+    A->>D: Consultar productos disponibles
+    D-->>A: Audífonos azules, $40, 3 pares
+    A-->>N: 200 OK, datos del catálogo
+    Note over N: El navegador muestra los productos
+```
+
+## Ejercicio con registros de prueba
+
+Encuentra la compra de Ana si el comprobante dice 1048. ¿Basta con filtrar por $45?
+
+| Pedido | Movimiento en pantalla | Importe |
+| --- | --- | --- |
+| 1048 | MOV-731 | $45 |
+| 1049 | MOV-732 | $45 |
+| 1050 | MOV-733 | $45 |
+
+En esta práctica, `GET /api/estado` devuelve totales. La comprobación de una fila concreta se hace en PostgreSQL. La consulta vincula `c.pedido` con `p.id`, devuelve 1048 y su cobro 731, y permite contrastarla con MOV-731 en el comprobante. La cuenta de un cliente y la autorización para ver pedidos son conceptos de una tienda real que el video presenta aparte.
 
 <details>
 <summary>Comprobar la respuesta</summary>
 
-El pedido 1048 apunta a MOV-731. El pedido 1047 tiene el mismo total y corresponde a otro movimiento. Antes de mostrar detalles, la aplicación verifica que la cuenta pueda ver ese pedido.
+El pedido 1048 corresponde a MOV-731. El importe coincide con las otras dos filas. El número del pedido y el movimiento asociado permiten elegir su registro.
 
 </details>
 
+## Servidor, programa y proceso
+
+El [archivo tienda](../../../002/lab/app/tienda) contiene el código de Manolito Shop. Su primera línea identifica Python 3 como intérprete. Al ejecutarse, el programa es un proceso de software dentro del servidor. Cuando el navegador solicita información, el proceso atiende la petición y prepara la respuesta. El diagrama usa el mismo símbolo para localizarlo y para abrir el detalle dentro del servidor.
+
+## Evidencia
+
+El [registro del laboratorio](evidencia.json) incluye respuestas HTTP y la consulta que produjo la tabla. Las compras son de prueba y se ejecutaron en una base temporal. Repite la consulta de lectura en el laboratorio local una vez que lo prepares en el módulo 2.
+
+```sql
+SELECT p.id AS pedido, c.id AS cobro, c.importe
+FROM pedidos p JOIN cobros c ON c.pedido=p.id
+ORDER BY p.id;
+```
+
+`JOIN` relaciona el cobro con el pedido. `ORDER BY p.id` ordena por número de pedido. En la salida, `1048 | 731 | 45` corresponde a la compra de Ana.
+
 ## Recorrido del episodio
 
-- 00:00 Una compra entre muchas
-- 00:36 Qué es un identificador
-- 01:05 El número viaja en la petición
-- 01:38 Recuperar los detalles
-- 02:13 Relacionar pedido y movimiento
-- 02:46 Comprobar la respuesta
-
-## Notas para repasar
-
-Mientras preparamos la promoción de Manolito Shop, simulamos varias compras al mismo tiempo. Dos clientes eligieron los mismos audífonos. ¿Cómo encontramos exactamente la compra de Ana?
-
-Observa estos tres pedidos. Dos tienen un total de cuarenta y cinco dólares. Si buscamos solamente por el importe, ¿cómo sabremos cuál debemos revisar?
-
-Volvamos al comprobante de Ana. Encima del producto aparece un dato que habíamos dejado pendiente. Es el número de pedido mil cuarenta y ocho.
-
-Un identificador es un valor que permite distinguir un registro de los demás. En nuestra tienda, dos pedidos diferentes nunca reciben el mismo número.
-
-Recorre la primera columna de la tabla y busca mil cuarenta y ocho. Ya podemos separar la compra de Ana, aunque otra tenga exactamente el mismo precio.
-
-Ana quiere comprobar qué compró. Dentro de nuestra tienda simulada, abre Mis pedidos y selecciona el número mil cuarenta y ocho para consultar sus detalles.
-
-El navegador envía una petición a la aplicación. Esta vez incluye el número del pedido que queremos consultar. Así indicamos exactamente qué información necesitamos recuperar.
-
-Imagina que alguien conoce el número de otra compra. ¿Debería poder verla? El identificador nos ayuda a encontrarla, pero todavía necesitamos comprobar quién está autorizado.
-
-La aplicación identifica a Ana mediante su sesión y consulta la base de datos. Busca un pedido que coincida tanto con su cuenta como con el número solicitado.
-
-La base de datos devuelve el registro correspondiente. Encontramos el importe, el estado pagado y otra referencia que merece atención. Es el movimiento setecientos treinta y uno.
-
-La aplicación devuelve los detalles al navegador. Ana reconoce los audífonos y los cinco dólares del envío. El número sigue siendo el mismo que aparece en su comprobante.
-
-Ahora revisemos el registro simulado del servicio de pago. Este servicio utiliza su propia referencia para identificar el cobro. Aquí aparece como movimiento setecientos treinta y uno.
-
-¿Cómo sabemos que ese cobro corresponde a la compra de Ana? La aplicación guardó la referencia del movimiento dentro del registro del pedido cuando confirmó la compra.
-
-Observa el pedido mil cuarenta y siete. También cuesta cuarenta y cinco dólares, pero está relacionado con otro movimiento. Ahora entendemos por qué el importe resulta insuficiente.
-
-Toma una hoja y escribe el número del pedido de Ana. Busca su referencia de pago en la tabla. ¿Qué movimiento consultarías para comprobar el cobro?
-
-La respuesta es el movimiento setecientos treinta y uno. Para el pedido mil cuarenta y ocho encontramos un único cobro aprobado de cuarenta y cinco dólares.
-
-Ya tenemos un método para investigar una compra entre muchas. Primero localizamos el pedido, después seguimos su referencia de pago y finalmente comprobamos el movimiento registrado.
-
-En la siguiente prueba perderemos una respuesta y alguien intentará pagar otra vez. Investigaremos cómo un solo pedido puede terminar relacionado con dos cobros aprobados.
-
-## Comandos
-
-La práctica no requiere terminal. [Referencia del curso](../../../../../../COMANDOS.md).
+- 00:00 El identificador del pedido
+- 00:35 De inicio a la petición del catálogo
+- 01:57 Pedidos del mismo importe
+- 03:15 Unir pedido y cobro en PostgreSQL
+- 03:49 Contrastar la fila con el comprobante
+- 05:01 Reconstruir la consulta
+- 05:23 Regreso al mapa con evidencia

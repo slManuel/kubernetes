@@ -4,7 +4,7 @@
 
 ## Ejercicio
 
-Simulación con datos ficticios. No realices pagos reales.
+Este incidente es un modelo con datos de prueba. La clave C-52 ilustra una solución con proveedor de pagos. El laboratorio del módulo 2 utiliza ana-01 con un cobro ficticio guardado localmente.
 
 El pedido 1052 debía costar 45 dólares. Se perdió la primera respuesta y el cliente reintentó. ¿Qué evidencias permiten calcular el exceso? ¿Cómo lo evitarías?
 
@@ -22,12 +22,14 @@ Dos movimientos distintos aprobados por 45 dólares suman 90. El exceso es de 45
 
 ## Recorrido del episodio
 
-- 00:00 Un pedido y dos cobros
-- 00:34 El primer intento
-- 01:05 Guardar el resultado
-- 01:38 El cliente vuelve a intentarlo
-- 02:11 Reconstruir el incidente
-- 02:50 Reconocer el reintento
+- 00:00 El pago figura dos veces
+- 01:03 Tienda · total
+- 01:33 Guardar la referencia
+- 01:54 ¿El aviso demuestra un rechazo?
+- 02:40 Exceso de $45
+- 02:54 Identificar la intención con C-52
+- 03:55 Regreso al mapa con evidencia
+
 
 ## Notas para repasar
 
