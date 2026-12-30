@@ -29,7 +29,7 @@ Pedido | Movimiento | Importe | Estado
 - 02:07 6 · Guardar pedido y descontar un par
 - 02:41 Cuatro peticiones y cuatro respuestas
 - 03:17 Tienda · sinrespuesta
-- 03:29 La prueba permanece sin la confirmación
+- 03:29 Prueba real del reintento con la misma clave
 - 04:05 Regreso al mapa con evidencia
 
 
